@@ -81,37 +81,43 @@ const corePages = [
   "/guides/severance",
   "/minimum-wage",
   "/articles/insurance-deduction-examples",
-  "/articles/overtime-calculation-examples",
+  "/articles/overtime-pay-guide",
   "/articles/severance-calculation-complete",
   "/articles/holiday-overtime-complete",
-  "/articles/labor-insurance-bracket-2026",
   "/articles/labor-nhi-bracket-guide",
-  "/articles/labor-pension-6-percent",
+  "/articles/pension-voluntary",
   "/articles/involuntary-separation-certificate",
 ];
 
-// Template pages consolidated into pillar articles: still reachable for visitors,
-// but noindex and out of the sitemap. Read the full list from the content policy
-// so every consolidated route stays covered.
-function readConsolidatedPages() {
-  const policy = readFileSync(new URL("../src/lib/content-policy.ts", import.meta.url), "utf8");
-  const block = policy.match(/CONSOLIDATED_ARTICLES[^=]*=\s*\{([\s\S]*?)\n\};/u)?.[1] ?? "";
-  return [...block.matchAll(/^\s*"([a-z0-9-]+)":/gmu)].map((match) => `/articles/${match[1]}`);
+// Overlapping and number-template articles were merged into pillar pages and now
+// permanently redirect (src/lib/article-redirects.ts, wired in next.config.ts).
+// Read the full map so every retired URL stays covered.
+function readArticleRedirects() {
+  const source = readFileSync(new URL("../src/lib/article-redirects.ts", import.meta.url), "utf8");
+  return [...source.matchAll(/^\s*"([a-z0-9-]+)":\s*"([^"]+)"/gmu)].map((match) => ({
+    from: `/articles/${match[1]}`,
+    to: match[2],
+  }));
 }
-const consolidatedPages = readConsolidatedPages();
-assert.ok(consolidatedPages.length >= 29, `expected consolidated routes, found ${consolidatedPages.length}`);
+const articleRedirects = readArticleRedirects();
+assert.ok(articleRedirects.length >= 29, `expected article redirects, found ${articleRedirects.length}`);
 const noindexUtilityPages = ["/growth-dashboard", "/newsletter"];
 
 for (const path of corePages) {
   await fetchText(baseUrl, path);
 }
-for (const path of [...consolidatedPages, ...noindexUtilityPages]) {
+for (const { from, to } of articleRedirects) {
+  const response = await fetch(`${baseUrl}${from}`, {
+    redirect: "manual",
+    headers: { "user-agent": "twlabor-smoke-check/1.0" },
+  });
+  assert.ok([301, 308].includes(response.status), `${from} should permanently redirect, got ${response.status}`);
+  const location = new URL(response.headers.get("location") ?? "", baseUrl).pathname;
+  assert.equal(location, to, `${from} should redirect to ${to}`);
+}
+for (const path of noindexUtilityPages) {
   const html = await fetchText(baseUrl, path);
   assert.match(html, /<meta name="robots" content="noindex, follow"/, `${path} should be noindex`);
-}
-for (const path of consolidatedPages) {
-  const html = await fetchText(baseUrl, path);
-  assertIncludes(html, "這篇是單一情境的試算", `${path} pillar notice`);
 }
 
 const adsTxt = await fetchText(baseUrl, "/ads.txt");
@@ -130,15 +136,15 @@ assert.ok(
   getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/articles/salary-slip-explained`).startsWith("2026-04-07"),
   "sitemap should keep older article lastmod stable"
 );
-for (const path of [...consolidatedPages, ...noindexUtilityPages]) {
-  assert.ok(!sitemapXml.includes(`${expectedSiteUrl}${path}<`), `sitemap should not list noindex page ${path}`);
+for (const path of [...articleRedirects.map((redirect) => redirect.from), ...noindexUtilityPages]) {
+  assert.ok(!sitemapXml.includes(`${expectedSiteUrl}${path}<`), `sitemap should not list ${path}`);
 }
 assert.ok(
-  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/articles/insurance-deduction-examples`).startsWith("2026-10-19"),
+  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/articles/insurance-deduction-examples`) >= "2026-10-19",
   "sitemap should expose the rewritten pillar article lastmod"
 );
 assert.ok(
-  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/questions`).startsWith("2026-10-19"),
+  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/questions`) >= "2026-10-19",
   "sitemap should expose questions hub lastmod"
 );
 
