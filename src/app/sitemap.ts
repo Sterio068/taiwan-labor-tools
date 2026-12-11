@@ -7,10 +7,11 @@ import { SITE_URL } from "@/lib/seo";
 const UPDATED_2026_05_10 = "2026-05-10";
 const UPDATED_2026_04_30 = "2026-04-30";
 const UPDATED_2026_10_19 = "2026-10-19";
+const UPDATED_2026_12_11 = "2026-12-11";
 
 const STATIC_LASTMOD: Record<string, string> = {
   "/": UPDATED_2026_05_10,
-  "/tools": UPDATED_2026_10_19,
+  "/tools": UPDATED_2026_12_11,
   "/questions": UPDATED_2026_10_19,
   "/scenarios": UPDATED_2026_10_19,
   "/guides": UPDATED_2026_10_19,
@@ -26,6 +27,12 @@ const STATIC_LASTMOD: Record<string, string> = {
   "/contact": UPDATED_2026_10_19,
   "/editorial-policy": UPDATED_2026_10_19,
   "/checklists": UPDATED_2026_10_19,
+};
+
+const TOOL_LASTMOD: Record<string, string> = {
+  "/tools/nhi-supplement": UPDATED_2026_12_11,
+  "/tools/year-end-bonus-tax": UPDATED_2026_12_11,
+  "/tools/unemployment-benefit": UPDATED_2026_12_11,
 };
 
 const COMPARE_LASTMOD: Record<string, string> = {
@@ -90,7 +97,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
     url: `${SITE_URL}${tool.href}`,
-    lastModified: UPDATED_2026_10_19,
+    lastModified: TOOL_LASTMOD[tool.href] ?? UPDATED_2026_10_19,
     changeFrequency: "monthly" as const,
     priority: 0.9,
   }));

@@ -89,6 +89,21 @@ export const TOOL_RELATED_ARTICLES: Record<string, RelatedLink[]> = {
     { label: "強迫加班違法嗎？加班費爭議解析", href: "/articles/forced-overtime-illegal" },
     { label: "加班費怎麼算？平日/休息日/國定假日完整圖解", href: "/articles/overtime-pay-guide" },
   ],
+  "nhi-supplement": [
+    { label: "二代健保補充保費完全攻略", href: "/articles/nhi-supplement-premium" },
+    { label: "年終獎金是法定的嗎？", href: "/articles/year-end-bonus" },
+    { label: "2026 勞保投保級距怎麼看？投保薪資低報檢查", href: "/articles/labor-nhi-bracket-guide" },
+  ],
+  "year-end-bonus-tax": [
+    { label: "年終獎金是法定的嗎？", href: "/articles/year-end-bonus" },
+    { label: "二代健保補充保費完全攻略", href: "/articles/nhi-supplement-premium" },
+    { label: "2026 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
+  ],
+  "unemployment-benefit": [
+    { label: "失業給付怎麼領？資格金額期限全解析", href: "/articles/unemployment-benefits" },
+    { label: "被資遣了怎麼辦？該拿的錢與流程全攻略", href: "/articles/fired-what-to-do" },
+    { label: "非自願離職證明拿不到怎麼辦？被資遣文件清單", href: "/articles/involuntary-separation-certificate" },
+  ],
 };
 
 export const TOOL_RELATED_TOOLS: Record<string, RelatedLink[]> = {
@@ -103,6 +118,7 @@ export const TOOL_RELATED_TOOLS: Record<string, RelatedLink[]> = {
   ],
   severance: [
     { label: "離職預告期計算", href: "/tools/notice-period" },
+    { label: "失業給付試算", href: "/tools/unemployment-benefit" },
     { label: "薪資明細計算機", href: "/tools/salary" },
   ],
   "annual-leave": [
@@ -111,6 +127,7 @@ export const TOOL_RELATED_TOOLS: Record<string, RelatedLink[]> = {
   ],
   "insurance-premium": [
     { label: "投保級距查詢", href: "/tools/insurance-bracket" },
+    { label: "二代健保補充保費計算機", href: "/tools/nhi-supplement" },
     { label: "薪資明細計算機", href: "/tools/salary" },
   ],
   pension: [
@@ -136,9 +153,10 @@ export const TOOL_RELATED_TOOLS: Record<string, RelatedLink[]> = {
     { label: "勞退退休金試算", href: "/tools/pension" },
   ],
   bonus: [
+    { label: "年終獎金扣繳試算", href: "/tools/year-end-bonus-tax" },
+    { label: "二代健保補充保費計算機", href: "/tools/nhi-supplement" },
     { label: "薪資明細計算機", href: "/tools/salary" },
     { label: "薪資比較器", href: "/tools/salary-compare" },
-    { label: "離職預告期計算", href: "/tools/notice-period" },
   ],
   "notice-period": [
     { label: "資遣費計算機", href: "/tools/severance" },
@@ -166,5 +184,20 @@ export const TOOL_RELATED_TOOLS: Record<string, RelatedLink[]> = {
     { label: "加班費計算機", href: "/tools/overtime" },
     { label: "勞工權益健檢", href: "/tools/rights-check" },
     { label: "薪資明細計算機", href: "/tools/salary" },
+  ],
+  "nhi-supplement": [
+    { label: "年終獎金扣繳試算", href: "/tools/year-end-bonus-tax" },
+    { label: "勞健保保費計算", href: "/tools/insurance-premium" },
+    { label: "投保級距查詢", href: "/tools/insurance-bracket" },
+  ],
+  "year-end-bonus-tax": [
+    { label: "年終獎金計算機", href: "/tools/bonus" },
+    { label: "二代健保補充保費計算機", href: "/tools/nhi-supplement" },
+    { label: "薪資明細計算機", href: "/tools/salary" },
+  ],
+  "unemployment-benefit": [
+    { label: "資遣費計算機", href: "/tools/severance" },
+    { label: "離職預告期計算", href: "/tools/notice-period" },
+    { label: "投保級距查詢", href: "/tools/insurance-bracket" },
   ],
 };
