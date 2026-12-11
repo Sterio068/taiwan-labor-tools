@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -19,7 +20,7 @@ export default function PrivacyPage() {
       <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">
         隱私權政策
       </h1>
-      <p className="text-sm text-slate-400 mb-8">最後更新：2026 年 5 月 7 日</p>
+      <p className="text-sm text-slate-400 mb-8">最後更新：2026 年 12 月 12 日</p>
 
       <div className="space-y-8 text-slate-700 leading-relaxed">
         <section>
@@ -35,8 +36,8 @@ export default function PrivacyPage() {
             工具事件只記錄工具名稱、是否完成與互動類型。
           </p>
           <p className="mt-3">
-            本站沒有會員系統，也不要求登入。若您透過 email 回報問題，信件中提供的頁面網址、問題描述與聯絡資訊只會用於處理該次回報。
-            請避免寄送完整身分證字號、未遮蔽薪資單、醫療資料或公司內部機密。
+            本站沒有會員系統，也不要求登入。回報問題是透過 GitHub 公開議題區提出，內容會公開顯示，只會用於處理該次回報。
+            請不要在回報中提供姓名、完整身分證字號、未遮蔽薪資單、醫療資料或公司內部機密。
           </p>
         </section>
 
@@ -155,7 +156,7 @@ export default function PrivacyPage() {
           </p>
           <p className="mt-3">
             網站透過 HTTPS 提供服務，並避免在前端程式碼、公開頁面或分析事件中放入個人敏感資訊。
-            但網際網路傳輸仍無法保證絕對安全，請不要在回報表單或 email 中提供不必要的個資。
+            但網際網路傳輸仍無法保證絕對安全，請不要在公開回報中提供不必要的個資。
           </p>
         </section>
 
@@ -174,11 +175,11 @@ export default function PrivacyPage() {
             八、聯繫方式
           </h2>
           <p>
-            如對本站隱私權政策有任何疑問，歡迎來信{" "}
-            <a href="mailto:sterio068@gmail.com" className="text-brand-600 underline underline-offset-2">
-              sterio068@gmail.com
-            </a>
-            。
+            如對本站隱私權政策有任何疑問，請透過
+            <Link href="/contact" className="mx-1 text-brand-600 underline underline-offset-2">
+              聯絡與回饋頁
+            </Link>
+            提出；回報內容會公開顯示，請勿附上個人資料。
           </p>
         </section>
       </div>

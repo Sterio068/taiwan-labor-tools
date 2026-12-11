@@ -35,8 +35,8 @@ export const GUIDE_HUBS: GuideHub[] = [
     ],
     articles: [
       { title: "2026 薪資單完全解讀", href: "/articles/salary-slip-explained" },
-      { title: "最低工資 29,500：2026 新制影響", href: "/minimum-wage" },
-      { title: "勞健保自付額與實領速查表（月薪 29,500～60,000）", href: "/articles/insurance-deduction-examples" },
+      { title: "最低工資 30,900：2027 新制影響", href: "/minimum-wage" },
+      { title: "勞健保自付額與實領速查表（月薪 30,900～60,000）", href: "/articles/insurance-deduction-examples" },
       { title: "2026 勞健保投保級距對照", href: "/articles/labor-nhi-bracket-guide" },
       { title: "勞退自提 6% 值得嗎？", href: "/articles/pension-voluntary" },
       { title: "減薪合法嗎？", href: "/articles/salary-cut-rights" },

@@ -25,7 +25,7 @@ export default function NewsletterPage() {
           勞工權益更新提醒
         </h1>
         <p className="text-lg text-slate-600 leading-relaxed">
-          掌握基本工資、勞健保費率、勞退、特休與熱門工具更新。本站目前以信件開啟訂閱意願，不在網站伺服器儲存你的 email。
+          掌握基本工資、勞健保費率、勞退、特休與熱門工具更新。不用留 Email：用 RSS 閱讀器訂閱，或定期查看更新紀錄。
         </p>
       </header>
       <NewsletterSignup />

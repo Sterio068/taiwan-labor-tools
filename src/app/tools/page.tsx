@@ -90,7 +90,7 @@ export default function ToolsPage() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
           <div>
             <p className="mb-3 inline-flex rounded-full border border-brand-200 bg-surface px-3 py-1 text-xs font-bold text-brand-700">
-              16 個免費工具
+              {TOOLS.length} 個免費工具
             </p>
             <h1 className="text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl">
               <span className="block">先選情境，</span>

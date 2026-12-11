@@ -144,10 +144,6 @@ export default function AboutPage() {
           <Link href="/contact" className="mx-1 font-semibold text-brand-600 underline underline-offset-2">
             聯絡與回饋頁
           </Link>
-          或來信{" "}
-          <a href="mailto:sterio068@gmail.com" className="font-semibold text-brand-600 underline underline-offset-2">
-            sterio068@gmail.com
-          </a>
           ，附上頁面網址和你看到的官方資料，會優先處理影響金額判斷的問題。
         </p>
       </section>

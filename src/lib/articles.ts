@@ -20,7 +20,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "overtime",
     keywords: ["加班費", "加班費計算", "休息日加班", "國定假日加班", "加班補休", "勞基法第24條"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-11-17",
+    updatedAt: "2026-12-12",
     readingMinutes: 12,
   },
   {
@@ -52,7 +52,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "insurance",
     keywords: ["勞保", "國保", "農保", "社會保險", "投保資格", "保險比較"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-12",
     readingMinutes: 7,
   },
   {
@@ -63,7 +63,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "pension",
     keywords: ["勞退6%", "勞退自提", "自願提繳", "勞退扣薪", "節稅", "勞退提繳級距"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-11-17",
+    updatedAt: "2026-12-12",
     readingMinutes: 10,
   },
   {
@@ -84,6 +84,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "rights",
     keywords: ["試用期", "試用期勞保", "試用期資遣", "新人權益"],
     publishedAt: "2026-04-07",
+    updatedAt: "2026-12-12",
     readingMinutes: 5,
   },
   {
@@ -100,11 +101,11 @@ const RAW_ARTICLES: ArticleMeta[] = [
     slug: "part-time-rights",
     title: "時薪制勞工權益懶人包",
     description:
-      "打工族必看：2026 最低時薪 196 元、加班費、勞健保、特休假、國定假日出勤等權益完整整理。",
+      "打工族必看：2027 最低時薪 205 元、加班費、勞健保、特休假、國定假日出勤等權益完整整理。",
     category: "rights",
     keywords: ["時薪", "打工", "兼職", "基本時薪", "打工權益"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-12",
     readingMinutes: 7,
   },
   {
@@ -177,6 +178,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "freelance",
     keywords: ["自由工作者", "工會投保", "職業工會", "自由接案", "勞保"],
     publishedAt: "2026-04-07",
+    updatedAt: "2026-12-12",
     readingMinutes: 6,
   },
   {
@@ -229,16 +231,18 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "rights",
     keywords: ["欠薪", "遲發薪水", "催討薪資", "積欠工資", "老闆不發薪水"],
     publishedAt: "2026-04-07",
+    updatedAt: "2026-12-12",
     readingMinutes: 7,
   },
   {
     slug: "nhi-supplement-premium",
     title: "二代健保補充保費完全攻略：什麼時候要繳？怎麼算？",
     description:
-      "補充保費的觸發條件（獎金、租金、利息、股利）、費率 2.11%、計算方式與免扣門檻完整解說。",
+      "補充保費的觸發條件（獎金、兼職、租金、利息、股利）、費率 2.11%、計算方式與各項起扣點（兼職看最低工資、其他多為單次 2 萬元）完整解說。",
     category: "insurance",
     keywords: ["補充保費", "二代健保", "獎金扣補充保費", "健保補充保費"],
     publishedAt: "2026-04-07",
+    updatedAt: "2026-12-12",
     readingMinutes: 6,
   },
   {
@@ -259,7 +263,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "freelance",
     keywords: ["副業報稅", "兼職", "斜槓", "副業勞保", "兼職所得稅"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-12",
     readingMinutes: 7,
   },
   {
@@ -432,6 +436,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "salary",
     keywords: ["薪資談判", "談薪水", "薪資歧視", "薪資底線", "基本工資談判"],
     publishedAt: "2026-04-10",
+    updatedAt: "2026-12-12",
     readingMinutes: 6,
   },
   {
@@ -447,13 +452,13 @@ const RAW_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: "labor-nhi-bracket-guide",
-    title: "2026 勞健保投保級距表與低報處理",
+    title: "2027 勞健保投保級距表與低報處理",
     description:
-      "2026 年勞保（含就保）29,500～45,800 元、健保 29,500～219,500 元、勞退 1,500～150,000 元的分級表，說明級距怎麼套、被低報會少領多少，以及向公司與勞保局要求更正的方式。",
+      "2027 年起勞保（含就保）30,900～45,800 元、健保 30,900～219,500 元、勞退 1,500～150,000 元的分級表，說明級距怎麼套、被低報會少領多少，以及向公司與勞保局要求更正的方式。",
     category: "insurance",
     keywords: ["勞保級距", "健保級距", "投保薪資", "低報", "勞保費率", "投保金額"],
     publishedAt: "2026-07-03",
-    updatedAt: "2026-11-17",
+    updatedAt: "2026-12-12",
     readingMinutes: 10,
   },
   // — 第六批文章：原創深度文章 —
@@ -470,13 +475,13 @@ const RAW_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: "insurance-deduction-examples",
-    title: "勞健保自付額計算：2026 各級距扣款與實領速查表",
+    title: "勞健保自付額計算：2027 各級距扣款與實領速查表",
     description:
-      "2026 年勞保（含就保）12.5%、健保 5.17%，列出各投保級距的勞工與雇主負擔、眷屬加保保費，以及月薪 29,500 到 60,000 元的實領速查表。",
+      "2026 年勞保（含就保）12.5%、健保 5.17%，列出各投保級距的勞工與雇主負擔、眷屬加保保費，以及月薪 30,900 到 60,000 元的實領速查表。",
     category: "insurance",
     keywords: ["勞保自付額", "健保自付額", "勞健保扣款", "薪資單核對", "勞保級距", "健保級距", "實領金額"],
     publishedAt: "2026-07-03",
-    updatedAt: "2026-11-17",
+    updatedAt: "2026-12-12",
     readingMinutes: 7,
   },
 ];

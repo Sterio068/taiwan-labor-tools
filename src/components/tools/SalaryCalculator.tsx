@@ -13,7 +13,7 @@ import { trackEvent } from "@/lib/analytics";
 import { formatMoney } from "@/lib/format";
 
 const SALARY_PRESETS = [
-  { id: "minimum_wage", label: "基本工資", salary: "29500", dependents: "0", pensionRate: "0" },
+  { id: "minimum_wage", label: "最低工資", salary: "30900", dependents: "0", pensionRate: "0" },
   { id: "monthly_35000", label: "月薪 35000", salary: "35000", dependents: "0", pensionRate: "0" },
   { id: "monthly_50000", label: "月薪 50000", salary: "50000", dependents: "0", pensionRate: "0" },
   { id: "voluntary_pension_6", label: "自提 6%", salary: "45000", dependents: "0", pensionRate: "6" },

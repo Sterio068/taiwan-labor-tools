@@ -115,7 +115,7 @@ export default function GrowthDashboardPage() {
       <section className="mt-10 rounded-[16px] border border-brand-100 bg-brand-50 p-5 md:p-6">
         <h2 className="text-xl font-bold text-slate-900 mb-3">追蹤事件命名</h2>
         <p className="text-slate-700 leading-relaxed mb-4">
-          GA4 事件包含 page_context_viewed、tool_started、tool_completed、tool_preset_applied、tool_result_shared、content_shared、content_scroll_depth_reached、site_search_performed、site_search_result_clicked、question_article_clicked、scenario_primary_tool_clicked、cta_clicked、tool_next_step_clicked、tool_result_next_step_clicked、newsletter_intent_submitted 與 checklist_print_clicked。
+          GA4 事件包含 page_context_viewed、tool_started、tool_completed、tool_preset_applied、tool_result_shared、content_shared、content_scroll_depth_reached、site_search_performed、site_search_result_clicked、question_article_clicked、scenario_primary_tool_clicked、cta_clicked、tool_next_step_clicked、tool_result_next_step_clicked、newsletter_rss_clicked 與 checklist_print_clicked。
           事件參數只描述頁面、工具名稱與互動類型，不上傳薪資、年資、到職日等敏感輸入。
         </p>
         <Link href="/privacy" className="font-semibold text-brand-700 hover:text-brand-800">

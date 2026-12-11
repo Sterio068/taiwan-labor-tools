@@ -33,7 +33,7 @@ const salary60k = calculateSalaryBreakdown(60_000, 0, 0.06);
 const salary: ToolExplainerContent = {
   heading: "薪資明細計算機算的是什麼",
   intro: [
-    "輸入稅前月薪、健保眷屬人數與勞退自提比例，計算機會依 2026 年的投保級距與費率，拆出勞保、就業保險、健保自付額與勞退自提，算出每月實際入帳金額，同時列出雇主為你負擔的保險費與 6% 勞退，讓你看懂公司的人事成本。",
+    "輸入稅前月薪、健保眷屬人數與勞退自提比例，計算機會依 2027 年 1 月起的投保級距與現行費率，拆出勞保、就業保險、健保自付額與勞退自提，算出每月實際入帳金額，同時列出雇主為你負擔的保險費與 6% 勞退，讓你看懂公司的人事成本。",
     `勞保與就保合計費率 ${liRate}（普通事故保險 11.5% 加就業保險 1%），一般受僱勞工自付 20%、雇主 70%、政府 10%；健保費率 ${nhiRate}，本人與每位眷屬各自付 30%，眷屬超過 3 口以 3 口計。這些保費不是用實際月薪直接相乘，而是先對照投保薪資分級表，找到大於或等於月薪的最近一級。`,
     "雇主每月另依勞退月提繳分級表提繳 6% 到你的勞退個人專戶，這筆錢不從薪水扣；你也可以自願提繳 0% 至 6%，自提金額不計入當年度薪資所得課稅。所得稅預扣、補充保費、福利金、借支等項目因人而異，計算機沒有納入。",
   ],
@@ -121,7 +121,7 @@ const insurancePremium: ToolExplainerContent = {
   heading: "勞健保保費計算機算的是什麼",
   intro: [
     "這個工具把勞保（含就業保險）與健保拆開計算，同時列出勞工、雇主與政府各負擔多少。適合核對薪資單扣款、估算眷屬加保後的變化，或是在談薪時了解公司的實際保費成本。",
-    `2026 年勞保投保薪資最低一級為 ${formatMoney(LABOR_CONSTANTS.laborInsuranceBrackets[0])} 元、最高 ${formatMoney(liMax)} 元；健保投保金額最高 ${formatMoney(nhiMax)} 元。月薪超過勞保上限時，勞保費固定在上限計算，但健保仍會隨薪資級距往上調。`,
+    `2027 年起勞保投保薪資最低一級為 ${formatMoney(LABOR_CONSTANTS.laborInsuranceBrackets[0])} 元、最高 ${formatMoney(liMax)} 元；健保投保金額最高 ${formatMoney(nhiMax)} 元。月薪超過勞保上限時，勞保費固定在上限計算，但健保仍會隨薪資級距往上調。`,
     `雇主的健保負擔不是按你實際的眷屬人數計算，而是乘上健保署公告的平均眷口數（目前為 ${LABOR_CONSTANTS.nhiAverageDependentCount}）。職業災害保險費則全部由雇主負擔，費率依行業別不同，這個工具沒有列入勞工自付額。`,
   ],
   legalBasis: [
@@ -192,7 +192,7 @@ const insuranceBracket: ToolExplainerContent = {
   heading: "投保級距查詢工具算的是什麼",
   intro: [
     "輸入月薪，工具會同時找出勞保（含就保）、健保與勞退三種分級表中對應的級距。三張表的級距與上限不同，所以同一份薪水在三種保險可能落在不同金額。",
-    `級距的規則是「找到大於或等於月薪的最近一級」。2026 年勞保最高 ${formatMoney(liMax)} 元、健保最高 ${formatMoney(nhiMax)} 元、勞退月提繳工資最高 ${formatMoney(pensionMax)} 元。最低一級與最低工資 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元連動，全時勞工不能低於這一級。`,
+    `級距的規則是「找到大於或等於月薪的最近一級」。2027 年勞保最高 ${formatMoney(liMax)} 元、健保最高 ${formatMoney(nhiMax)} 元、勞退月提繳工資最高 ${formatMoney(pensionMax)} 元。最低一級與最低工資 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元連動，全時勞工不能低於這一級。`,
     "月薪資總額包含本薪與每月經常性給付的津貼、加給。查到的級距若明顯低於薪資單上的實際薪資，就要留意是否有低報投保薪資的情形。每年 1 月最低工資調整時，最低級距也會跟著調整，原本投保在最低級距的人，公司應一併辦理調整。",
   ],
   legalBasis: [
