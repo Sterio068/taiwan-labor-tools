@@ -14,7 +14,7 @@ const rightsCheck: ToolExplainerContent = {
   heading: "勞工權益健檢在檢查什麼",
   intro: [
     "健檢用幾個是非題，快速比對你目前的勞動條件是否低於勞基法與相關法令的最低標準，例如薪資是否低於最低工資、加班有沒有加班費、特休天數是否足夠、勞健保是否依實際薪資投保、離職時有沒有拿到資遣費與服務證明。每一題都對應到一條法律與一個可以進一步試算的工具。",
-    `勞基法是最低標準：公司可以給得更好，不能給得更少。2026 年月最低工資 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元、時薪 ${formatMoney(LABOR_CONSTANTS.minimumHourlyWage)} 元；正常工時每日 8 小時、每週 40 小時；每 7 日應有 1 日例假、1 日休息日；勞工到職滿 6 個月起就有特休。只要有一題答「否」，就值得進一步確認。`,
+    `勞基法是最低標準：公司可以給得更好，不能給得更少。${LABOR_CONSTANTS.year} 年月最低工資 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元、時薪 ${formatMoney(LABOR_CONSTANTS.minimumHourlyWage)} 元；正常工時每日 8 小時、每週 40 小時；每 7 日應有 1 日例假、1 日休息日；勞工到職滿 6 個月起就有特休。只要有一題答「否」，就值得進一步確認。`,
     "健檢結果不是法律判斷，而是幫你把問題整理清楚。若發現疑似違法，可以先蒐集薪資單、打卡紀錄與對話紀錄，再向雇主反映、撥打勞動部 1955 專線諮詢，或向工作地的縣市勞工局申訴與申請調解。",
   ],
   legalBasis: [

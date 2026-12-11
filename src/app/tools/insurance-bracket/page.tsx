@@ -10,6 +10,7 @@ import { ShareButtons } from "@/components/seo/ShareButtons";
 import { InsuranceBracketLookup } from "@/components/tools/InsuranceBracketLookup";
 import { TOOL_FAQS } from "@/data/tool-faqs";
 import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
+import { RateYearNotice } from "@/components/tools/RateYearNotice";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "投保級距查詢 — 2026 勞保/健保/勞退級距表",
@@ -56,9 +57,10 @@ export default function InsuranceBracketPage() {
         投保級距查詢
       </h1>
       <p className="text-slate-500 mb-8">
-        輸入每月薪資，一次查出勞保、健保、勞退三種投保級距，並提供完整級距對照表。2026 年最新資料。
+        輸入每月薪資，一次查出勞保、健保、勞退三種投保級距，並提供完整級距對照表。已更新為 2027 年 1 月 1 日起的級距。
       </p>
 
+      <RateYearNotice />
       <InsuranceBracketLookup />
 
       <AdBanner slot="tool-result" />

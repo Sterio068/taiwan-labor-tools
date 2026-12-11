@@ -27,6 +27,7 @@ export const PAGE_SOURCES: Record<string, OfficialSourceLink[]> = {
   ],
   "compare/monthly-vs-hourly": [
     { label: "最低工資法第 5 條", url: lawArticleUrl(PCODE.minimumWage, "5"), note: "約定工資不得低於最低工資。" },
+    { label: "行政院院會：116 年最低工資", url: "https://www.ey.gov.tw/Page/448DE008087A1971/f56b115b-b12c-4ccd-b15f-816c42bfb1d7", note: "自 2027 年 1 月 1 日起月最低工資 30,900 元、時最低工資 205 元。" },
     { label: "勞動部 115 年最低工資公告", url: MOL_MINIMUM_WAGE, note: "2026 年月最低工資 29,500 元、時最低工資 196 元。" },
     { label: "勞動部 107 年 9 月 14 日說明", url: MOL_HOURLY_BASE, note: "月薪 ÷ 30 ÷ 8 為平日每小時工資額。" },
     { label: "勞動基準法第 39 條", url: lsa("39"), note: "例假、休息日、國定假日與特休工資照給，國定假日出勤加倍。" },

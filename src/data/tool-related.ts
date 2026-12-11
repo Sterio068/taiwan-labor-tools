@@ -14,7 +14,7 @@ export const TOOL_RELATED_ARTICLES: Record<string, RelatedLink[]> = {
     { label: "2026 薪資單完全解讀：每一項扣款是什麼？", href: "/articles/salary-slip-explained" },
     { label: "月薪 42,000 實領多少？2026 級距與扣款試算", href: "/articles/insurance-deduction-examples" },
     { label: "2026 薪資報稅完全指南：稅級表、扣除額、節稅方法", href: "/articles/salary-tax-guide-2026" },
-    { label: "最低工資 29,500：2026 新制影響", href: "/minimum-wage" },
+    { label: "最低工資 30,900：2027 新制影響", href: "/minimum-wage" },
   ],
   overtime: [
     { label: "加班費怎麼算？平日/休息日/國定假日完整圖解", href: "/articles/overtime-pay-guide" },
@@ -45,7 +45,7 @@ export const TOOL_RELATED_ARTICLES: Record<string, RelatedLink[]> = {
   ],
   "hourly-monthly": [
     { label: "時薪制勞工權益懶人包", href: "/articles/part-time-rights" },
-    { label: "最低工資 29,500：2026 新制影響", href: "/minimum-wage" },
+    { label: "最低工資 30,900：2027 新制影響", href: "/minimum-wage" },
   ],
   maternity: [
     { label: "產假、陪產假、育嬰假一次搞懂", href: "/articles/maternity-leave-guide" },

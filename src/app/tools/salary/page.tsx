@@ -8,11 +8,12 @@ import { LABOR_CONSTANTS } from "@/data/constants";
 import { TOOL_FAQS } from "@/data/tool-faqs";
 import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
 import { formatMoney } from "@/lib/format";
+import { RateYearNotice } from "@/components/tools/RateYearNotice";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "薪資明細計算機：2026 實領薪水一秒算出",
   description:
-    "輸入月薪、眷屬人數與勞退自提比例，依 2026 年投保級距與費率算出勞保、健保扣款、實領金額與雇主總成本，附月薪 45,000 與 60,000 元試算範例。",
+    "輸入月薪、眷屬人數與勞退自提比例，依 2027 年 1 月起投保級距與現行費率算出勞保、健保扣款、實領金額與雇主總成本，附月薪 45,000 與 60,000 元試算範例。",
   keywords: ["薪資計算", "實領薪水", "勞健保扣多少", "薪資明細", "薪水計算機"],
   path: "/tools/salary",
 });
@@ -30,7 +31,7 @@ export default function SalaryPage() {
       <JsonLd data={faqSchema(TOOL_FAQS["salary"])} />
       <JsonLd data={howToSchema({
         name: "如何計算每月實領薪資（勞健保扣款）",
-        description: "依 2026 年費率，計算月薪扣除勞保、健保、勞退後的實領金額",
+        description: "依 2027 年投保級距與現行費率，計算月薪扣除勞保、健保、勞退後的實領金額",
         totalTime: "PT2M",
         steps: [
           { name: "輸入月薪", text: "在計算機填入你的月薪（底薪加上各項固定津貼）" },
@@ -47,7 +48,7 @@ export default function SalaryPage() {
       <ToolPageShell
         title="薪資明細計算機"
         eyebrow="Salary calculator"
-        description="輸入每月薪資，先看實領金額，再核對勞保、健保、勞退與雇主成本。依 2026 年費率與投保級距估算。"
+        description="輸入每月薪資，先看實領金額，再核對勞保、健保、勞退與雇主成本。依 2027 年 1 月起投保級距與現行費率估算。"
         breadcrumbLabel="薪資明細計算機"
         facts={[
           { label: "月薪基本工資", value: `$${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)}` },
@@ -78,6 +79,7 @@ export default function SalaryPage() {
         sharePath="/tools/salary"
         article={<ToolExplainer slug="salary" />}
       >
+        <RateYearNotice />
         <SalaryCalculator />
       </ToolPageShell>
     </>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { buildFeedbackIssueUrl } from "@/data/contact";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -12,8 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ContactPage() {
-  const subject = encodeURIComponent("勞工權益站回饋");
-  const body = encodeURIComponent("頁面網址：\n問題描述：\n參考來源：\n");
+  const issueUrl = buildFeedbackIssueUrl();
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -22,7 +22,7 @@ export default function ContactPage() {
         聯絡與回饋
       </h1>
       <p className="text-lg text-slate-600 leading-relaxed mb-8">
-        歡迎回報資料勘誤、工具計算問題、文章更新建議或合作需求。為了保護隱私，請避免在信件中提供完整身分證字號、公司內部機密或未遮蔽的薪資單。
+        歡迎回報資料勘誤、工具計算問題、文章更新建議或合作需求。回報會建立在本站的 GitHub 公開議題區，任何人都看得到，請不要寫入姓名、身分證字號、公司內部資料或未遮蔽的薪資單。
       </p>
 
       <section className="rounded-[16px] border border-slate-200 bg-white p-5 md:p-6 mb-8">
@@ -70,21 +70,23 @@ export default function ContactPage() {
 
       <section className="rounded-[16px] border border-amber-200 bg-amber-50 p-5 md:p-6 mb-8">
         <h2 className="text-xl font-bold text-amber-950 mb-3">
-          回信與資料保護
+          公開回報與資料保護
         </h2>
         <p className="text-amber-900 leading-relaxed">
-          來信只會用於處理你的回報或合作洽詢。請不要寄送完整身分證字號、完整薪資單、醫療資料、公司內部文件或任何未遮蔽個資。
-          若需要說明案例，建議移除姓名、公司名稱、員工編號與可識別個人的資訊。
+          回報內容會公開顯示，只用於處理勘誤、工具問題或合作洽詢。請不要提供完整身分證字號、完整薪資單、醫療資料、公司內部文件或任何未遮蔽個資。
+          若需要說明案例，請移除姓名、公司名稱、員工編號與可識別個人的資訊；個案爭議請改用上方的 1955 專線或地方勞工局。
         </p>
       </section>
 
       <a
-        href={`mailto:sterio068@gmail.com?subject=${subject}&body=${body}`}
-        data-track="contact_email_clicked"
-        data-track-label="聯絡信箱"
+        href={issueUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="contact_issue_clicked"
+        data-track-label="GitHub 回報"
         className="inline-flex items-center justify-center rounded-[12px] bg-brand-500 px-6 py-3 font-bold text-white hover:bg-brand-600 transition-colors"
       >
-        寄信給勞工權益站
+        到 GitHub 公開回報（需 GitHub 帳號）
       </a>
     </div>
   );

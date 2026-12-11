@@ -27,6 +27,16 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     lastChecked: "2026-10-19",
   },
   {
+    id: "minimum-wage-2027",
+    title: "116 年最低工資調整（行政院核定）",
+    agency: "行政院",
+    url: "https://www.ey.gov.tw/Page/448DE008087A1971/f56b115b-b12c-4ccd-b15f-816c42bfb1d7",
+    description:
+      "自 2027 年 1 月 1 日起，月最低工資由 29,500 元調整為 30,900 元、時最低工資由 196 元調整為 205 元。勞動部同步修正勞保、勞退分級表最低一級。",
+    topics: ["salary", "minimum-wage", "hourly", "insurance"],
+    lastChecked: "2026-12-12",
+  },
+  {
     id: "minimum-wage-2026",
     title: "115 年最低工資調整公告",
     agency: "勞動部",
@@ -174,6 +184,13 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
 ];
 
 export const DATA_UPDATE_LOG: UpdateRecord[] = [
+  {
+    date: "2026-12-12",
+    title: "更新 2027 年最低工資與投保級距",
+    summary:
+      "依行政院 115 年 10 月 1 日院會通過的最低工資調整，計算工具改用 2027 年 1 月 1 日起月薪 30,900 元、時薪 205 元；勞保第 1 級改為 30,900 元並刪除 30,300 元級，勞退分級表與健保最低級距同步調整。",
+    affectedPages: ["/minimum-wage", "/tools/*", "/articles/*", "/compare/*", "/guides/*"],
+  },
   {
     date: "2026-11-17",
     title: "合併重疊文章、補上作者與查核日期",

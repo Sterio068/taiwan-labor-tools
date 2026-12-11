@@ -187,7 +187,7 @@ export function HourlyMonthlyConverter() {
                 低於基本工資
               </p>
               <p className="text-sm text-danger-600 mt-1">
-                2026 年基本工資為月薪 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元、時薪 {LABOR_CONSTANTS.minimumHourlyWage} 元。
+                {LABOR_CONSTANTS.year} 年起最低工資為月薪 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元、時薪 {LABOR_CONSTANTS.minimumHourlyWage} 元。
                 目前換算時薪 ${formatMoneyDecimal(result.hourlySalary)} 元低於法定最低時薪，雇主可能違反勞基法第 21 條。
               </p>
             </div>

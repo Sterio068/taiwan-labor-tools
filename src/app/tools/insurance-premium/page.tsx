@@ -6,11 +6,12 @@ import { InsurancePremiumCalculator } from "@/components/tools/InsurancePremiumC
 import { ToolPageShell } from "@/components/tools/ToolPageShell";
 import { TOOL_FAQS } from "@/data/tool-faqs";
 import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
+import { RateYearNotice } from "@/components/tools/RateYearNotice";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "勞健保保費計算機：2026 最新費率",
   description:
-    "輸入月薪與眷屬人數，依 2026 年勞保 11.5% 加就保 1%、健保 5.17% 計算勞工自付額、雇主負擔與政府補助，附級距規則與勞保局、健保署來源。",
+    "輸入月薪與眷屬人數，依 2027 年 1 月起投保級距與勞保 11.5% 加就保 1%、健保 5.17% 計算勞工自付額、雇主負擔與政府補助，附級距規則與勞保局、健保署來源。",
   keywords: ["勞保自付額", "健保費計算", "勞保費率", "健保費率", "投保級距"],
   path: "/tools/insurance-premium",
 });
@@ -28,7 +29,7 @@ export default function InsurancePremiumPage() {
       <JsonLd data={faqSchema(TOOL_FAQS["insurance-premium"])} />
       <JsonLd data={howToSchema({
         name: "如何計算勞健保保費自付額",
-        description: "依 2026 年費率計算勞保與健保每月自付額",
+        description: "依 2027 年投保級距與現行費率計算勞保與健保每月自付額",
         totalTime: "PT1M",
         steps: [
           { name: "輸入月薪", text: "填入每月薪資，系統自動對應勞保、健保、勞退各自的投保級距" },
@@ -75,6 +76,7 @@ export default function InsurancePremiumPage() {
         sharePath="/tools/insurance-premium"
         article={<ToolExplainer slug="insurance-premium" />}
       >
+        <RateYearNotice />
         <InsurancePremiumCalculator />
       </ToolPageShell>
     </>

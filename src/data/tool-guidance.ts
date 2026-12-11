@@ -67,7 +67,7 @@ export const TOOL_GUIDANCE: Record<string, ToolGuidance> = {
     presets: [
       { label: "月薪 45,000 平日 2 小時", href: "/tools/overtime?w=45000&h=2&ot=weekday", description: "最常見加班情境" },
       { label: "月薪 45,000 休息日 4 小時", href: "/tools/overtime?w=45000&h=4&ot=rest-day", description: "休息日依實際時數另再加給" },
-      { label: "月薪 29,500 國定假日 8 小時", href: "/tools/overtime?w=29500&h=8&ot=holiday", description: "月最低工資假日出勤" },
+      { label: "月薪 30,900 國定假日 8 小時", href: "/tools/overtime?w=30900&h=8&ot=holiday", description: "月最低工資假日出勤" },
     ],
   },
   severance: {
