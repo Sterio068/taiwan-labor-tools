@@ -10,6 +10,7 @@ import { ShareButtons } from "@/components/seo/ShareButtons";
 import { HourlyMonthlyConverter } from "@/components/tools/HourlyMonthlyConverter";
 import { TOOL_FAQS } from "@/data/tool-faqs";
 import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
+import { RateYearNotice } from "@/components/tools/RateYearNotice";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "時薪月薪換算器 — 2027 最低工資即時檢核",
@@ -59,6 +60,7 @@ export default function HourlyMonthlyPage() {
         月薪換時薪、時薪估算月薪。依勞基法公式計算，自動檢查是否符合 2027 年最低工資標準。
       </p>
 
+      <RateYearNotice />
       <HourlyMonthlyConverter />
 
       <AdBanner slot="tool-result" />

@@ -6,6 +6,7 @@ import { InsurancePremiumCalculator } from "@/components/tools/InsurancePremiumC
 import { ToolPageShell } from "@/components/tools/ToolPageShell";
 import { TOOL_FAQS } from "@/data/tool-faqs";
 import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
+import { RateYearNotice } from "@/components/tools/RateYearNotice";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "勞健保保費計算機：2026 最新費率",
@@ -75,6 +76,7 @@ export default function InsurancePremiumPage() {
         sharePath="/tools/insurance-premium"
         article={<ToolExplainer slug="insurance-premium" />}
       >
+        <RateYearNotice />
         <InsurancePremiumCalculator />
       </ToolPageShell>
     </>

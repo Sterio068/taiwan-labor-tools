@@ -109,11 +109,11 @@ export default function HomePage() {
               </div>
               <dl className="mt-9 grid gap-3 rounded-[20px] border border-slate-200 bg-surface p-3 shadow-[0_1px_3px_rgba(15,23,42,0.05)] sm:max-w-2xl sm:grid-cols-3">
                 <div className="rounded-[14px] bg-slate-50 p-4">
-                  <dt className="text-xs font-bold text-slate-500">{LABOR_CONSTANTS.year} 最低月薪</dt>
+                  <dt className="text-xs font-bold text-slate-500">{LABOR_CONSTANTS.year}/1/1 起最低月薪</dt>
                   <dd className="mt-1 text-xl font-extrabold text-slate-950">${LABOR_CONSTANTS.minimumMonthlyWage.toLocaleString("zh-TW")}</dd>
                 </div>
                 <div className="rounded-[14px] bg-slate-50 p-4">
-                  <dt className="text-xs font-bold text-slate-500">{LABOR_CONSTANTS.year} 最低時薪</dt>
+                  <dt className="text-xs font-bold text-slate-500">{LABOR_CONSTANTS.year}/1/1 起最低時薪</dt>
                   <dd className="mt-1 text-xl font-extrabold text-slate-950">${LABOR_CONSTANTS.minimumHourlyWage}</dd>
                 </div>
                 <div className="rounded-[14px] bg-slate-50 p-4">

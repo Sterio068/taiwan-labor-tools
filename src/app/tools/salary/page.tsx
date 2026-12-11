@@ -8,6 +8,7 @@ import { LABOR_CONSTANTS } from "@/data/constants";
 import { TOOL_FAQS } from "@/data/tool-faqs";
 import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
 import { formatMoney } from "@/lib/format";
+import { RateYearNotice } from "@/components/tools/RateYearNotice";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "薪資明細計算機：2026 實領薪水一秒算出",
@@ -78,6 +79,7 @@ export default function SalaryPage() {
         sharePath="/tools/salary"
         article={<ToolExplainer slug="salary" />}
       >
+        <RateYearNotice />
         <SalaryCalculator />
       </ToolPageShell>
     </>
