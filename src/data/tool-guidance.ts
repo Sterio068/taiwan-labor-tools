@@ -146,6 +146,77 @@ export const TOOL_GUIDANCE: Record<string, ToolGuidance> = {
       { label: "規劃退休年齡", href: "/tools/retirement-planner" },
     ],
   },
+  "nhi-supplement": {
+    title: "二代健保補充保費計算機",
+    summary:
+      "依健保署補充保險費計算公式，判斷六種所得是否達起扣門檻，並以 2.11% 算出補充保費。",
+    formula: [
+      "補充保費 = 計費金額 × 2.11%，以元為單位四捨五入",
+      "獎金計費金額 = min(本次獎金, 當年度累計獎金 − 給付當月投保金額 × 4)",
+      "兼職薪資：單次給付達當年度月最低工資，全額計收",
+      "執行業務、股利、利息、租金：單次給付達 2 萬元，全額計收",
+      "單次給付超過 1,000 萬元的部分免扣",
+    ],
+    useCases: ["核對年終、績效獎金被扣的補充保費", "兼職或接案前估算實拿金額", "估算租金、股利入帳金額"],
+    limitations: [
+      "第二類被保險人薪資、以執行業務所得投保者的執行業務收入、已列入投保金額的股利另有免扣規定",
+      "投保單位（雇主）負擔的補充保費不在本工具範圍",
+    ],
+    mistakes: ["以為獎金只看同一個月", "以為兼職只扣超過最低工資的部分", "忘記同一年度先發的獎金也要累計"],
+    sourceTopics: ["nhi-supplement"],
+    nextSteps: [
+      { label: "閱讀補充保費完全攻略", href: "/articles/nhi-supplement-premium" },
+      { label: "試算年終扣稅與實領", href: "/tools/year-end-bonus-tax" },
+      { label: "查投保級距", href: "/tools/insurance-bracket" },
+    ],
+  },
+  "year-end-bonus-tax": {
+    title: "年終獎金扣繳試算",
+    summary:
+      "依薪資所得扣繳辦法與財政部公告的起扣點判斷年終是否預扣 5%，再加上二代健保補充保費，估算實際入帳金額。",
+    formula: [
+      "單次年終 ≥ 財政部公告起扣點：預扣稅 = 年終 × 5%",
+      "補充保費 = min(年終, 當年度累計獎金 − 投保金額 × 4) × 2.11%",
+      "實際入帳 = 年終 − 預扣稅 − 補充保費",
+    ],
+    useCases: ["發年終前估算入帳金額", "核對薪資單上的年終扣款", "跨年度發放時確認起扣點年度"],
+    limitations: [
+      "起扣點依財政部每年公告，本工具採最新已公告年度並標示",
+      "非居住者、員工另有其他扣款約定時不適用",
+      "5% 為預扣，最終稅額以綜合所得稅結算申報為準",
+    ],
+    mistakes: ["把 5% 當成最終稅率", "用每月薪資扣繳稅額表判斷年終", "跨年度發放沒注意適用年度"],
+    sourceTopics: ["bonus-tax"],
+    nextSteps: [
+      { label: "閱讀年終獎金法律規定", href: "/articles/year-end-bonus" },
+      { label: "算按比例年終", href: "/tools/bonus" },
+      { label: "閱讀薪資報稅指南", href: "/articles/salary-tax-guide-2026" },
+    ],
+  },
+  "unemployment-benefit": {
+    title: "失業給付試算",
+    summary:
+      "依就業保險法第 16 條與第 19 條之 1，用離職前 6 個月平均月投保薪資估算每月失業給付與最長請領月數。",
+    formula: [
+      "平均月投保薪資 = 退保當月起前 6 個月月投保薪資合計 ÷ 6（上限為投保薪資分級表最高一級）",
+      "每月失業給付 = 平均月投保薪資 × 60%",
+      "眷屬加給 = 平均月投保薪資 × 10% × 人數，最多 20%",
+      "最長 6 個月；退保時年滿 45 歲或領有身心障礙證明者最長 9 個月",
+    ],
+    useCases: ["被資遣後估算失業期間收入", "確認眷屬加給與可領月數", "檢查投保薪資是否被低報"],
+    limitations: [
+      "須符合非自願離職、保險年資與求職登記等資格",
+      "請領期間另有工作收入、領滿後 2 年內再次請領等情形，金額或月數會不同",
+      "實際以勞動部勞動力發展署及勞保局核定為準",
+    ],
+    mistakes: ["用實際月薪直接乘 60%", "自請離職也以為能領", "忘記眷屬加給最多 20%"],
+    sourceTopics: ["unemployment"],
+    nextSteps: [
+      { label: "閱讀失業給付請領攻略", href: "/articles/unemployment-benefits" },
+      { label: "算資遣費", href: "/tools/severance" },
+      { label: "閱讀資遣與離職指南", href: "/guides/severance" },
+    ],
+  },
 };
 
 export function getToolGuidance(slug: string) {

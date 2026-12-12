@@ -181,6 +181,64 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     topics: ["insurance", "retirement"],
     lastChecked: "2026-10-19",
   },
+  {
+    id: "nhi-supplement-formula",
+    title: "補充保險費計算公式",
+    agency: "衛生福利部中央健康保險署",
+    url: "https://www.nhi.gov.tw/ch/cp-4516-74b0f-2613-1.html",
+    description:
+      "補充保險費率 2.11%；獎金為全年累計逾當月投保金額 4 倍部分，兼職薪資起扣點為最低工資，執行業務、股利、利息、租金單次 2 萬元，單次上限 1,000 萬元。",
+    topics: ["nhi-supplement", "bonus-tax", "insurance", "nhi"],
+    lastChecked: "2026-12-11",
+  },
+  {
+    id: "nhi-supplement-handbook",
+    title: "全民健康保險扣取及繳納補充保險費實務手冊（115.01 版）",
+    agency: "衛生福利部中央健康保險署",
+    url: "https://www.nhi.gov.tw/ch/dl-64814-5f26c2b955c24ebbbbf1479877ecfb7e-1.pdf",
+    description:
+      "補充保險費率自 110 年 1 月 1 日起 2.11%、獎金累計超過 4 倍投保金額的計算範例、各項起扣點與四捨五入規則。",
+    topics: ["nhi-supplement", "bonus-tax"],
+    lastChecked: "2026-12-11",
+  },
+  {
+    id: "year-end-bonus-withholding",
+    title: "年終獎金，領多少要先扣稅？",
+    agency: "財政部",
+    url: "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1d6facbaae674fb7b1e15161df56768e",
+    description:
+      "年終、三節獎金單次發放達薪資所得扣繳稅額表無配偶及受扶養親屬者起扣標準（115 年度 90,501 元）時，按給付額扣取 5%。",
+    topics: ["bonus-tax", "tax"],
+    lastChecked: "2026-12-11",
+  },
+  {
+    id: "salary-withholding-rules",
+    title: "薪資所得扣繳辦法",
+    agency: "財政部主管法規共用系統",
+    url: "https://law-out.mof.gov.tw/LawContent.aspx?id=FL005945",
+    description: "非每月給付之薪資按給付額扣取 5%；每次給付未達扣繳稅額表起扣點者免予扣繳。",
+    topics: ["bonus-tax", "tax"],
+    lastChecked: "2026-12-11",
+  },
+  {
+    id: "unemployment-benefit-standard",
+    title: "失業給付給付標準及期限",
+    agency: "勞動部勞工保險局",
+    url: "https://www.bli.gov.tw/0005071.html",
+    description:
+      "按退保當月起前 6 個月平均月投保薪資 60% 發給，最長 6 個月（45 歲以上或身障 9 個月），受扶養眷屬每人加給 10%、最多 20%。",
+    topics: ["unemployment"],
+    lastChecked: "2026-12-11",
+  },
+  {
+    id: "employment-insurance-act",
+    title: "就業保險法",
+    agency: "法務部全國法規資料庫",
+    url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050021",
+    description: "失業給付請領資格（第 11 條）、給付標準與期間（第 16 條）與眷屬加給（第 19 條之 1）。",
+    topics: ["unemployment", "severance"],
+    lastChecked: "2026-12-11",
+  },
 ];
 
 export const DATA_UPDATE_LOG: UpdateRecord[] = [
@@ -190,6 +248,13 @@ export const DATA_UPDATE_LOG: UpdateRecord[] = [
     summary:
       "依行政院 115 年 10 月 1 日院會通過的最低工資調整，計算工具改用 2027 年 1 月 1 日起月薪 30,900 元、時薪 205 元；勞保第 1 級改為 30,900 元並刪除 30,300 元級，勞退分級表與健保最低級距同步調整。",
     affectedPages: ["/minimum-wage", "/tools/*", "/articles/*", "/compare/*", "/guides/*"],
+  },
+  {
+    date: "2026-12-11",
+    title: "新增二代健保補充保費、年終獎金扣繳與失業給付三個試算工具",
+    summary:
+      "依健保署補充保險費計算公式與實務手冊（費率 2.11%、獎金 4 倍門檻、兼職看最低工資、其他項目單次 2 萬元）、財政部公告的 115 年度非每月薪資扣繳起扣點 90,501 元，以及就業保險法第 16 條、第 19 條之 1，新增三個計算工具；116 年度扣繳起扣點公告後再更新。",
+    affectedPages: ["/tools/nhi-supplement", "/tools/year-end-bonus-tax", "/tools/unemployment-benefit", "/tools"],
   },
   {
     date: "2026-11-17",

@@ -48,6 +48,7 @@ export const ARTICLE_TOOLS: Record<string, ArticleTool[]> = {
     { label: "勞資爭議檢查器", href: "/tools/dispute-checker", desc: "了解申訴與調解流程" },
   ],
   "unemployment-benefits": [
+    { label: "失業給付試算", href: "/tools/unemployment-benefit", desc: "每月給付、眷屬加給與可領月數" },
     { label: "資遣費計算機", href: "/tools/severance", desc: "確認你應得的資遣費" },
   ],
   "exempt-employee": [
@@ -64,9 +65,11 @@ export const ARTICLE_TOOLS: Record<string, ArticleTool[]> = {
   ],
   "salary-tax-guide-2026": [
     { label: "薪資明細計算機", href: "/tools/salary", desc: "試算含稅前後的薪資明細" },
+    { label: "年終獎金扣繳試算", href: "/tools/year-end-bonus-tax", desc: "年終預扣 5% 與補充保費試算" },
   ],
   "year-end-bonus": [
     { label: "年終獎金計算機", href: "/tools/bonus", desc: "依在職月數計算年終" },
+    { label: "年終獎金扣繳試算", href: "/tools/year-end-bonus-tax", desc: "扣 5% 稅與補充保費後實領多少" },
     { label: "薪資比較器", href: "/tools/salary-compare", desc: "含年終的年度收入比較" },
   ],
   "freelancer-insurance": [
@@ -85,6 +88,7 @@ export const ARTICLE_TOOLS: Record<string, ArticleTool[]> = {
     { label: "退休年齡規劃", href: "/tools/retirement-planner", desc: "整合規劃退休收入" },
   ],
   "nhi-supplement-premium": [
+    { label: "二代健保補充保費計算機", href: "/tools/nhi-supplement", desc: "獎金、兼職、租金、股利補充保費試算" },
     { label: "勞健保保費計算", href: "/tools/insurance-premium", desc: "計算每月健保費" },
     { label: "薪資明細計算機", href: "/tools/salary", desc: "含補充保費的試算" },
   ],
