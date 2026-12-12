@@ -35,10 +35,13 @@ export default async function OG() {
             lineHeight: 1.15,
           }}
         >
-          {TOOLS.length} 個免費勞工計算工具
+          {`${TOOLS.length} 個免費勞工計算工具`}
         </div>
         <div
           style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
             fontSize: 32,
             marginTop: 32,
             opacity: 0.85,
@@ -46,9 +49,8 @@ export default async function OG() {
             lineHeight: 1.4,
           }}
         >
-          依據 2026 勞基法最新費率
-          <br />
-          薪資、加班費、資遣費一秒算清楚
+          <div>依據 2026 勞基法最新費率</div>
+          <div>薪資、加班費、資遣費一秒算清楚</div>
         </div>
         <div
           style={{
