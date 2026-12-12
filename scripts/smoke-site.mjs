@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 const DEFAULT_BASE_URL = "https://twlabor.org";
 
@@ -78,39 +79,45 @@ const corePages = [
   "/guides/salary",
   "/guides/overtime",
   "/guides/severance",
-  "/growth-dashboard",
-  "/articles/salary-35000-take-home",
-  "/articles/labor-insurance-bracket-2026",
-  "/articles/health-insurance-bracket-2026",
-  "/articles/labor-pension-6-percent",
-  "/articles/unused-annual-leave-wage",
+  "/minimum-wage",
+  "/articles/insurance-deduction-examples",
+  "/articles/overtime-pay-guide",
+  "/articles/severance-calculation-complete",
+  "/articles/holiday-overtime-complete",
+  "/articles/labor-nhi-bracket-guide",
+  "/articles/pension-voluntary",
   "/articles/involuntary-separation-certificate",
-  "/articles/salary-40000-take-home",
-  "/articles/salary-50000-take-home",
-  "/articles/salary-60000-take-home",
-  "/articles/salary-38000-take-home",
-  "/articles/salary-42000-take-home",
-  "/articles/salary-55000-take-home",
-  "/articles/overtime-1hour-calculation",
-  "/articles/overtime-1-5hours-calculation",
-  "/articles/overtime-2-5hours-calculation",
-  "/articles/overtime-3hours-calculation",
-  "/articles/overtime-4hours-calculation",
-  "/articles/holiday-overtime-8hours",
-  "/articles/overtime-evidence-checklist",
-  "/articles/severance-6months",
-  "/articles/severance-1year",
-  "/articles/severance-18months",
-  "/articles/severance-2years",
-  "/articles/severance-4years",
-  "/articles/severance-5years",
-  "/articles/severance-10years",
-  "/articles/annual-leave-resignation-payout-example",
-  "/articles/labor-insurance-underreporting-complaint",
 ];
+
+// Overlapping and number-template articles were merged into pillar pages and now
+// permanently redirect (src/lib/article-redirects.ts, wired in next.config.ts).
+// Read the full map so every retired URL stays covered.
+function readArticleRedirects() {
+  const source = readFileSync(new URL("../src/lib/article-redirects.ts", import.meta.url), "utf8");
+  return [...source.matchAll(/^\s*"([a-z0-9-]+)":\s*"([^"]+)"/gmu)].map((match) => ({
+    from: `/articles/${match[1]}`,
+    to: match[2],
+  }));
+}
+const articleRedirects = readArticleRedirects();
+assert.ok(articleRedirects.length >= 29, `expected article redirects, found ${articleRedirects.length}`);
+const noindexUtilityPages = ["/growth-dashboard", "/newsletter"];
 
 for (const path of corePages) {
   await fetchText(baseUrl, path);
+}
+for (const { from, to } of articleRedirects) {
+  const response = await fetch(`${baseUrl}${from}`, {
+    redirect: "manual",
+    headers: { "user-agent": "twlabor-smoke-check/1.0" },
+  });
+  assert.ok([301, 308].includes(response.status), `${from} should permanently redirect, got ${response.status}`);
+  const location = new URL(response.headers.get("location") ?? "", baseUrl).pathname;
+  assert.equal(location, to, `${from} should redirect to ${to}`);
+}
+for (const path of noindexUtilityPages) {
+  const html = await fetchText(baseUrl, path);
+  assert.match(html, /<meta name="robots" content="noindex, follow"/, `${path} should be noindex`);
 }
 
 const adsTxt = await fetchText(baseUrl, "/ads.txt");
@@ -129,24 +136,15 @@ assert.ok(
   getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/articles/salary-slip-explained`).startsWith("2026-04-07"),
   "sitemap should keep older article lastmod stable"
 );
+for (const path of [...articleRedirects.map((redirect) => redirect.from), ...noindexUtilityPages]) {
+  assert.ok(!sitemapXml.includes(`${expectedSiteUrl}${path}<`), `sitemap should not list ${path}`);
+}
 assert.ok(
-  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/articles/salary-50000-take-home`).startsWith("2026-05-09"),
-  "sitemap should expose new article lastmod"
+  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/articles/insurance-deduction-examples`) >= "2026-10-19",
+  "sitemap should expose the rewritten pillar article lastmod"
 );
 assert.ok(
-  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/articles/salary-35000-take-home`).startsWith("2026-05-10"),
-  "sitemap should expose latest long-tail article lastmod"
-);
-assert.ok(
-  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/articles/salary-38000-take-home`).startsWith("2026-05-10"),
-  "sitemap should expose new salary long-tail article lastmod"
-);
-assert.ok(
-  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/articles/overtime-evidence-checklist`).startsWith("2026-05-10"),
-  "sitemap should expose new evidence article lastmod"
-);
-assert.ok(
-  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/questions`).startsWith("2026-05-10"),
+  getSitemapLastMod(sitemapXml, `${expectedSiteUrl}/questions`) >= "2026-10-19",
   "sitemap should expose questions hub lastmod"
 );
 
@@ -159,13 +157,13 @@ assertIncludes(salaryTool, "application/ld+json", "schema JSON-LD");
 assertIncludes(salaryTool, "算完下一步", "tool next-step panel");
 assertIncludes(salaryTool, `${expectedSiteUrl}/tools/salary`, "canonical");
 
-const highIntentArticle = await fetchText(baseUrl, "/articles/salary-60000-take-home");
-assertIncludes(highIntentArticle, "月薪 60000 實領多少", "high intent article title");
+const highIntentArticle = await fetchText(baseUrl, "/articles/insurance-deduction-examples");
+assertIncludes(highIntentArticle, "實領速查表", "pillar article title");
 assertIncludes(highIntentArticle, "application/ld+json", "article schema JSON-LD");
 
-const evidenceArticle = await fetchText(baseUrl, "/articles/overtime-evidence-checklist");
-assertIncludes(evidenceArticle, "加班費爭議證據清單", "evidence article title");
-assertIncludes(evidenceArticle, "application/ld+json", "evidence article schema JSON-LD");
+const overtimeTool = await fetchText(baseUrl, "/tools/overtime");
+assertIncludes(overtimeTool, "法源依據", "tool explainer legal basis");
+assertIncludes(overtimeTool, "law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001", "tool explainer law citation");
 
 const questionsHub = await fetchText(baseUrl, "/questions");
 assertIncludes(questionsHub, "勞工權益熱門問題", "questions hub title");
