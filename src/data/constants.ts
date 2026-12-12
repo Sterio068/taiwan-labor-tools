@@ -1,16 +1,25 @@
 /**
  * 台灣勞動法規常數
- * 最後更新：115年(2026年) 1月1日起適用
+ * 最後更新：116年(2027年) 1月1日起適用
+ * - 最低工資：勞動部最低工資審議會 2026-09-24 決議、行政院 2026-10-01 院會，
+ *   自 116 年 1 月 1 日起月 30,900 元、時 205 元
+ * - 勞保／勞退級距：勞動部公告自 116 年 1 月 1 日起第 1 級改為 30,900 元、刪除 30,300 元級
+ * - 健保級距：健保署說明第 1、2 級合併（58 級減為 57 級），比照第 1 級 30,900 元
  *
- * 每年 1 月需更新：基本工資、費率、級距表
+ * 每年 1 月需更新：最低工資、費率、級距表
  */
 
 export const LABOR_CONSTANTS = {
-  year: 2026,
+  year: 2027,
 
-  // 基本工資
-  minimumMonthlyWage: 29_500,
-  minimumHourlyWage: 196,
+  // 最低工資（最低工資法；116 年 1 月 1 日起）
+  minimumMonthlyWage: 30_900,
+  minimumHourlyWage: 205,
+  minimumWageEffectiveDate: "2027-01-01",
+  // 前一年度數字，用於「2026 年底前」說明與歷年表
+  previousYear: 2026,
+  previousMinimumMonthlyWage: 29_500,
+  previousMinimumHourlyWage: 196,
 
   // 月薪制每小時工資計算基礎
   monthlyWorkHours: 240, // 30 天 × 8 小時（勞基法施行細則第 7 條）
@@ -66,9 +75,31 @@ export const LABOR_CONSTANTS = {
     { minYears: 3, maxYears: Infinity, days: 30 },
   ],
 
-  // 勞保投保薪資級距表（2026 年）
+  // 二代健保補充保險費（全民健康保險法第 31、33 條；健保署「補充保險費計算公式」與
+  // 《扣取及繳納補充保險費實務手冊》115.01 版：費率自 110 年 1 月 1 日起 2.11%）
+  nhiSupplementRate: 0.0211,
+  nhiSupplementBonusMultiple: 4, // 全年累計逾給付當月投保金額 4 倍部分之獎金
+  nhiSupplementSingleThreshold: 20_000, // 執行業務、股利、利息、租金：單次給付達 2 萬元
+  nhiSupplementPerPaymentCap: 10_000_000, // 單次給付逾 1,000 萬元之部分免扣
+
+  // 非每月給付之薪資（年終、三節獎金）扣繳：薪資所得扣繳辦法第 6、7 條
+  // 單次給付達「薪資所得扣繳稅額表」無配偶及受扶養親屬者之起扣點，按給付額扣取 5%
+  // 起扣點每年由財政部公告；116 年度數字尚未查得官方公告，暫用 115 年度 90,501 元
+  nonFixedSalaryWithholdingRate: 0.05,
+  nonFixedSalaryWithholdingThreshold: 90_501,
+  nonFixedSalaryWithholdingThresholdYear: 2026,
+
+  // 就業保險失業給付（就業保險法第 16 條、第 19 條之 1）
+  unemploymentBenefitRate: 0.6,
+  unemploymentBenefitMonths: 6,
+  unemploymentBenefitExtendedMonths: 9, // 退保時年滿 45 歲或領有身心障礙證明
+  unemploymentBenefitExtendedAge: 45,
+  unemploymentDependentRate: 0.1, // 每 1 名無工作收入受扶養眷屬加給 10%
+  unemploymentDependentMaxCount: 2, // 最多計至 20%
+
+  // 勞保投保薪資級距表（2027 年起：第 1 級 30,900 元，原 30,300 元級刪除）
   laborInsuranceBrackets: [
-    29_500, 30_300, 31_800, 33_300, 34_800,
+    30_900, 31_800, 33_300, 34_800,
     36_300, 38_200, 40_100, 42_000, 43_900, 45_800,
   ],
 
@@ -77,7 +108,7 @@ export const LABOR_CONSTANTS = {
     1_500, 3_000, 4_500, 6_000, 7_500, 8_700, 9_900,
     11_100, 12_540, 13_500, 15_000, 16_500, 18_300,
     19_200, 20_100, 21_000, 21_900, 22_800, 24_000,
-    25_200, 26_400, 27_600, 28_800, 29_500, 30_300,
+    25_200, 26_400, 27_600, 28_800, 29_500, 30_900,
     31_800, 33_300, 34_800, 36_300, 38_200, 40_100,
     42_000, 43_900, 45_800, 48_200, 50_600, 53_000,
     55_400, 57_800, 60_800, 63_800, 66_800, 69_800,
@@ -89,7 +120,7 @@ export const LABOR_CONSTANTS = {
 
   // 健保投保金額表（一般被保險人常用級距）
   nhiBrackets: [
-    29_500, 30_300, 31_800, 33_300, 34_800,
+    30_900, 31_800, 33_300, 34_800,
     36_300, 38_200, 40_100, 42_000, 43_900, 45_800,
     48_200, 50_600, 53_000, 55_400, 57_800,
     60_800, 63_800, 66_800, 69_800, 72_800,
@@ -229,5 +260,26 @@ export const TOOLS: {
     href: "/tools/typhoon",
     icon: "shield",
     keywords: ["颱風假薪資", "颱風出勤加給", "颱風假扣薪"],
+  },
+  {
+    name: "二代健保補充保費計算機",
+    description: "獎金、兼職薪資、租金、股利、利息與執行業務收入，算出要扣多少補充保費",
+    href: "/tools/nhi-supplement",
+    icon: "shield",
+    keywords: ["補充保費計算", "二代健保", "獎金補充保費", "兼職補充保費"],
+  },
+  {
+    name: "年終獎金扣繳試算",
+    description: "年終要先扣 5% 稅嗎？連同二代健保補充保費，算出年終實際入帳金額",
+    href: "/tools/year-end-bonus-tax",
+    icon: "gift",
+    keywords: ["年終扣稅", "年終獎金扣繳", "年終補充保費", "年終實領"],
+  },
+  {
+    name: "失業給付試算",
+    description: "依離職前 6 個月平均月投保薪資，估算每月失業給付、眷屬加給與可領月數",
+    href: "/tools/unemployment-benefit",
+    icon: "briefcase",
+    keywords: ["失業給付", "失業給付怎麼算", "失業給付多少", "就業保險"],
   },
 ];

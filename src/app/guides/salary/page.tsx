@@ -60,10 +60,10 @@ const SALARY_TOOLS = [
 
 const SALARY_ARTICLES = [
   { title: "2026 薪資單完全解讀", href: "/articles/salary-slip-explained" },
-  { title: "實領速查表：月薪 29,500～60,000 各扣多少", href: "/articles/insurance-deduction-examples" },
+  { title: "實領速查表：月薪 30,900～60,000 各扣多少", href: "/articles/insurance-deduction-examples" },
   { title: "2026 勞健保投保級距對照表", href: "/articles/labor-nhi-bracket-guide" },
   { title: "2026 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
-  { title: "最低工資 29,500：2026 新制影響", href: "/minimum-wage" },
+  { title: "最低工資 30,900：2027 新制影響", href: "/minimum-wage" },
   { title: "加班費速查表：平日、休息日、國定假日", href: "/articles/overtime-pay-guide" },
   { title: "責任制加班合法嗎？", href: "/articles/exempt-employee" },
   { title: "老闆欠薪怎麼辦？7 步驟催討", href: "/articles/wage-theft-what-to-do" },
@@ -184,7 +184,7 @@ export default function SalaryGuidePage() {
 
         <h3 className="text-xl font-bold text-slate-900 mt-8 mb-3">加班費與基本工資連動</h3>
         <p className="text-slate-700 leading-relaxed my-4">
-          月薪制勞工的加班費時薪基數 = 月薪 ÷ 30 ÷ 8。2026 年月薪基本工資 $29,500，代表時薪基數至少 $123。平日加班前 2 小時 × 4/3 倍，第 3 小時起 × 5/3 倍。
+          月薪制勞工的加班費時薪基數 = 月薪 ÷ 30 ÷ 8。2027 年月薪最低工資 $30,900，代表時薪基數至少約 $129。平日加班前 2 小時 × 4/3 倍，第 3 小時起 × 5/3 倍。
           許多雇主會刻意將月薪拆成「底薪 + 全勤 + 伙食」來壓低加班費基數，但法律規定工資總額都要計入。
         </p>
 
@@ -196,7 +196,7 @@ export default function SalaryGuidePage() {
 
         <h3 className="text-xl font-bold text-slate-900 mt-8 mb-3">常見月薪的實領對照</h3>
         <p className="text-slate-700 leading-relaxed my-4">
-          以 2026 年費率、沒有眷屬加保、沒有勞退自提計算：月薪 $29,500 實領約 $28,304；月薪 $35,000 實領約 $33,529；
+          以 2027 年 1 月起的投保級距、現行費率、沒有眷屬加保、沒有勞退自提計算：月薪 $30,900 實領約 $29,648；月薪 $35,000 實領約 $33,529；
           月薪 $40,000 實領約 $38,375；月薪 $45,000 實領約 $43,145；月薪 $50,000 實領約 $48,070；月薪 $60,000 實領約 $57,912。
           月薪超過 $45,800 後勞保停在上限，扣款增加主要來自健保。每多加保一位眷屬，就多一份與本人相同的健保費，最多計 3 口。
           完整的級距與眷屬保費表見<Link href="/articles/insurance-deduction-examples" className="text-brand-600 underline-offset-2 hover:underline">勞健保自付額速查表</Link>。
@@ -206,7 +206,7 @@ export default function SalaryGuidePage() {
         <p className="text-slate-700 leading-relaxed my-4">
           勞基法第 22 條規定工資應全額直接給付勞工；第 23 條規定每月至少定期發給 2 次（約定按月預付者除外），並要提供各項目計算方式的明細，雇主應置備工資清冊保存 5 年。
           第 26 條禁止雇主預扣工資作為違約金或賠償費用。所以「離職沒交接就扣最後一個月薪水」「遲到一次扣 500 元」這類做法，都可能違法。
-          工資也不得低於最低工資：2026 年月薪 {formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元、時薪 {LABOR_CONSTANTS.minimumHourlyWage} 元，約定低於最低工資的部分，依最低工資法以最低工資為準。
+          工資也不得低於最低工資：{LABOR_CONSTANTS.year} 年月薪 {formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元、時薪 {LABOR_CONSTANTS.minimumHourlyWage} 元，約定低於最低工資的部分，依最低工資法以最低工資為準。
         </p>
 
         <h3 className="text-xl font-bold text-slate-900 mt-8 mb-3">如何自我檢查薪資單？</h3>

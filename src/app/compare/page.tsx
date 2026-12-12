@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LongformSections } from "@/components/guides/LongformSections";
 import { HUB_LONGFORM } from "@/data/hub-longform";
+import { TOOLS } from "@/data/constants";
 import Link from "next/link";
 import { buildPageMetadata, collectionPageSchema, SITE_URL } from "@/lib/seo";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
@@ -129,7 +130,7 @@ export default function CompareIndexPage() {
         <div className="mt-12 grid gap-4 sm:grid-cols-3">
           {[
             { href: "/guides", title: "深度指南", desc: "六大主題完整攻略" },
-            { href: "/tools", title: "計算工具", desc: "16+ 個免費工具" },
+            { href: "/tools", title: "計算工具", desc: `${TOOLS.length} 個免費工具` },
             { href: "/articles", title: "權益文章", desc: "持續更新的知識庫" },
           ].map((item) => (
             <Link

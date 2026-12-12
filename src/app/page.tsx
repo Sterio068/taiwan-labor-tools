@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TOOLS } from "@/data/constants";
+import { LABOR_CONSTANTS, TOOLS } from "@/data/constants";
 import { GUIDE_HUBS } from "@/data/guide-hubs";
 import { GROWTH_QUESTIONS, SCENARIO_ENTRIES } from "@/data/growth-entrypoints";
 import { getIndexableArticles } from "@/lib/articles";
@@ -109,16 +109,16 @@ export default function HomePage() {
               </div>
               <dl className="mt-9 grid gap-3 rounded-[20px] border border-slate-200 bg-surface p-3 shadow-[0_1px_3px_rgba(15,23,42,0.05)] sm:max-w-2xl sm:grid-cols-3">
                 <div className="rounded-[14px] bg-slate-50 p-4">
-                  <dt className="text-xs font-bold text-slate-500">基本工資</dt>
-                  <dd className="mt-1 text-xl font-extrabold text-slate-950">$29,500</dd>
+                  <dt className="text-xs font-bold text-slate-500">{LABOR_CONSTANTS.year}/1/1 起最低月薪</dt>
+                  <dd className="mt-1 text-xl font-extrabold text-slate-950">${LABOR_CONSTANTS.minimumMonthlyWage.toLocaleString("zh-TW")}</dd>
                 </div>
                 <div className="rounded-[14px] bg-slate-50 p-4">
-                  <dt className="text-xs font-bold text-slate-500">時薪下限</dt>
-                  <dd className="mt-1 text-xl font-extrabold text-slate-950">$196</dd>
+                  <dt className="text-xs font-bold text-slate-500">{LABOR_CONSTANTS.year}/1/1 起最低時薪</dt>
+                  <dd className="mt-1 text-xl font-extrabold text-slate-950">${LABOR_CONSTANTS.minimumHourlyWage}</dd>
                 </div>
                 <div className="rounded-[14px] bg-slate-50 p-4">
                   <dt className="text-xs font-bold text-slate-500">免費工具</dt>
-                  <dd className="mt-1 text-xl font-extrabold text-slate-950">16+</dd>
+                  <dd className="mt-1 text-xl font-extrabold text-slate-950">{TOOLS.length}</dd>
                 </div>
               </dl>
             </div>

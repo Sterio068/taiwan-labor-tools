@@ -229,7 +229,7 @@ const hourlyMonthly: ToolExplainerContent = {
   heading: "時薪月薪換算器算的是什麼",
   intro: [
     "這個換算器做兩件事：月薪換時薪時，依勞動部說明用「月薪 ÷ 30 ÷ 8」算出平日每小時工資額，這也是加班費、請假扣薪的計算基礎；時薪換月薪時，用「時薪 × 每日工時 × 每月出勤天數」估算一個月大約能領多少，方便比較打工與正職 offer。",
-    `2026 年最低工資為月薪 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元、時薪 ${formatMoney(LABOR_CONSTANTS.minimumHourlyWage)} 元。兩者不能直接互換：月最低工資換算成每小時約 ${formatMoneyDecimal(minimumMonthlyAsHourly.hourlySalary)} 元，低於時薪最低工資，原因是時薪最低工資審議時，已把按時計酬者例假與休息日應得的工資納入，所以時薪制不會再另外領例假、休息日工資。`,
+    `${LABOR_CONSTANTS.year} 年最低工資為月薪 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元、時薪 ${formatMoney(LABOR_CONSTANTS.minimumHourlyWage)} 元。兩者不能直接互換：月最低工資換算成每小時約 ${formatMoneyDecimal(minimumMonthlyAsHourly.hourlySalary)} 元，低於時薪最低工資，原因是時薪最低工資審議時，已把按時計酬者例假與休息日應得的工資納入，所以時薪制不會再另外領例假、休息日工資。`,
     "部分工時（兼職、工讀）同樣適用勞基法，加班費、國定假日出勤加倍、特休與勞健保都有保障。時薪制勞工休息日出勤，即使當週工時未滿 40 小時，仍要依休息日加給標準計算。",
   ],
   legalBasis: [
@@ -240,7 +240,7 @@ const hourlyMonthly: ToolExplainerContent = {
     },
     {
       label: "勞動部 115 年最低工資調整公告",
-      text: `自 2026 年 1 月 1 日起，月最低工資 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元、時最低工資 ${formatMoney(LABOR_CONSTANTS.minimumHourlyWage)} 元。`,
+      text: `自 ${LABOR_CONSTANTS.year} 年 1 月 1 日起，月最低工資 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元、時最低工資 ${formatMoney(LABOR_CONSTANTS.minimumHourlyWage)} 元。`,
       url: MOL_MINIMUM_WAGE_URL,
     },
     {
@@ -265,10 +265,10 @@ const hourlyMonthly: ToolExplainerContent = {
       result: `時薪基數 ${formatMoney(sampleHourly.hourlySalary)} 元；平日加班前 2 小時每小時至少 ${formatMoney(sampleHourly.hourlySalary * 4 / 3)} 元。`,
     },
     {
-      title: "試算範例二：時薪 196 元，每天 8 小時、每月 22 天",
+      title: "試算範例二：時薪 205 元，每天 8 小時、每月 22 天",
       scenario: "比較全職打工與月薪工作的收入差距。",
       steps: [
-        `一日工資：196 × 8 = ${formatMoney(minimumHourlyAsMonthly.dailySalary)} 元。`,
+        `一日工資：205 × 8 = ${formatMoney(minimumHourlyAsMonthly.dailySalary)} 元。`,
         `每月估算：${formatMoney(minimumHourlyAsMonthly.dailySalary)} × 22 = ${formatMoney(minimumHourlyAsMonthly.monthlySalary)} 元。`,
         "實際天數依排班而定，國定假日放假是否有薪、是否投保勞健保，都會影響實領。",
       ],
@@ -277,8 +277,8 @@ const hourlyMonthly: ToolExplainerContent = {
   ],
   mistakes: [
     {
-      title: "用 2026 月最低工資推算時薪低於 196 元",
-      body: `29,500 ÷ 240 約 ${formatMoneyDecimal(minimumMonthlyAsHourly.hourlySalary)} 元，只能用來算月薪制的加班與請假基數；按時計酬的工作，每小時不得低於 196 元。`,
+      title: "用 2027 月最低工資推算時薪低於 205 元",
+      body: `30,900 ÷ 240 約 ${formatMoneyDecimal(minimumMonthlyAsHourly.hourlySalary)} 元，只能用來算月薪制的加班與請假基數；按時計酬的工作，每小時不得低於 205 元。`,
     },
     {
       title: "把月薪 ÷ 22 天當成日薪",
@@ -299,7 +299,7 @@ const hourlyMonthly: ToolExplainerContent = {
   ],
   prepare: ["勞動契約約定的計薪方式（月薪、日薪或時薪）。", "近一個月排班表與實際出勤時數。", "薪資單上的加給與扣款項目。"],
   readNext: [
-    { label: "2026 時薪最低工資 196 元說明", href: "/minimum-wage" },
+    { label: "2027 時薪最低工資 205 元說明", href: "/minimum-wage" },
     { label: "兼職打工的勞動權益", href: "/articles/part-time-rights" },
     { label: "月薪制與時薪制比較", href: "/compare/monthly-vs-hourly" },
   ],

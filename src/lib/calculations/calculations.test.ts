@@ -8,32 +8,38 @@ import { calculateSalaryBreakdown } from "./salary-breakdown";
 import { calculateSeverance } from "./severance";
 
 describe("labor calculation regressions", () => {
-  it("uses the 2026 minimum monthly wage and brackets for salary breakdown", () => {
-    expect(LABOR_CONSTANTS.year).toBe(2026);
-    expect(LABOR_CONSTANTS.minimumMonthlyWage).toBe(29_500);
-    expect(LABOR_CONSTANTS.minimumHourlyWage).toBe(196);
+  it("uses the 2027 minimum monthly wage and brackets for salary breakdown", () => {
+    // 116 年 1 月 1 日起：月最低工資 30,900 元、時最低工資 205 元；勞保、健保、勞退第 1 級 30,900 元
+    expect(LABOR_CONSTANTS.year).toBe(2027);
+    expect(LABOR_CONSTANTS.minimumMonthlyWage).toBe(30_900);
+    expect(LABOR_CONSTANTS.minimumHourlyWage).toBe(205);
+    expect(LABOR_CONSTANTS.laborInsuranceBrackets[0]).toBe(30_900);
+    expect(LABOR_CONSTANTS.laborInsuranceBrackets).not.toContain(30_300);
+    expect(LABOR_CONSTANTS.nhiBrackets[0]).toBe(30_900);
+    expect(LABOR_CONSTANTS.pensionBrackets).toContain(30_900);
+    expect(LABOR_CONSTANTS.pensionBrackets).not.toContain(30_300);
 
-    const result = calculateSalaryBreakdown(29_500, 1, 0.06);
+    const result = calculateSalaryBreakdown(30_900, 1, 0.06);
 
     expect(result).toMatchObject({
-      grossSalary: 29_500,
-      laborInsuranceBracket: 29_500,
-      laborInsurance: 738,
-      nhiBracket: 29_500,
-      nhi: 916,
+      grossSalary: 30_900,
+      laborInsuranceBracket: 30_900,
+      laborInsurance: 773,
+      nhiBracket: 30_900,
+      nhi: 958,
       nhiDependents: 1,
-      pensionBracket: 29_500,
-      pensionEmployer: 1_770,
-      pensionWorker: 1_770,
-      totalDeductions: 3_424,
-      netSalary: 26_076,
-      employerCost: 35_280,
+      pensionBracket: 30_900,
+      pensionEmployer: 1_854,
+      pensionWorker: 1_854,
+      totalDeductions: 3_585,
+      netSalary: 27_315,
+      employerCost: 36_953,
     });
   });
 
-  it("matches the 115-year NHI employer share table", () => {
-    // 健保 115.1.1 起負擔金額表：投保金額 29,500 元，個人 458 元、雇主 1,428 元
-    expect(calculateNhi(29_500, 0)).toMatchObject({ workerShare: 458, employerShare: 1_428 });
+  it("applies the 2027 NHI premium formula at the lowest and labor-insurance-cap brackets", () => {
+    // 30,900 × 5.17% = 1,598；個人 30% = 479；雇主 × 60% × (1 + 0.56) = 1,495
+    expect(calculateNhi(30_900, 0)).toMatchObject({ workerShare: 479, employerShare: 1_495 });
     expect(calculateNhi(45_800, 0)).toMatchObject({ workerShare: 710, employerShare: 2_216 });
   });
 

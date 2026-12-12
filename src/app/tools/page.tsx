@@ -27,14 +27,21 @@ export const metadata: Metadata = buildPageMetadata({
 const TOOL_GROUPS = [
   {
     title: "薪資與工時",
-    description: "先確認實領、加班、時薪月薪與年終，避免薪資單只看最後一行。",
-    hrefs: ["/tools/salary", "/tools/overtime", "/tools/hourly-monthly", "/tools/bonus"],
+    description: "先確認實領、加班、時薪月薪、年終與年終扣稅，避免薪資單只看最後一行。",
+    hrefs: [
+      "/tools/salary",
+      "/tools/overtime",
+      "/tools/hourly-monthly",
+      "/tools/bonus",
+      "/tools/year-end-bonus-tax",
+    ],
   },
   {
     title: "離職、資遣與職場狀況",
-    description: "處理被資遣、離職預告、職災、颱風出勤與權益健檢。",
+    description: "處理被資遣、失業給付、離職預告、職災、颱風出勤與權益健檢。",
     hrefs: [
       "/tools/severance",
+      "/tools/unemployment-benefit",
       "/tools/notice-period",
       "/tools/work-injury",
       "/tools/typhoon",
@@ -44,10 +51,11 @@ const TOOL_GROUPS = [
   },
   {
     title: "保險、勞退與退休",
-    description: "核對勞保、健保、勞退級距，估算未來退休金與雇主負擔。",
+    description: "核對勞保、健保、勞退級距與二代健保補充保費，估算未來退休金與雇主負擔。",
     hrefs: [
       "/tools/insurance-premium",
       "/tools/insurance-bracket",
+      "/tools/nhi-supplement",
       "/tools/pension",
       "/tools/retirement-planner",
     ],
@@ -90,7 +98,7 @@ export default function ToolsPage() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
           <div>
             <p className="mb-3 inline-flex rounded-full border border-brand-200 bg-surface px-3 py-1 text-xs font-bold text-brand-700">
-              16 個免費工具
+              {TOOLS.length} 個免費工具
             </p>
             <h1 className="text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl">
               <span className="block">先選情境，</span>

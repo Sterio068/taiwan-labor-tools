@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { TOOLS } from "@/data/constants";
 
 export const runtime = "edge";
 
@@ -34,7 +35,7 @@ export default async function OG() {
             lineHeight: 1.15,
           }}
         >
-          16 個免費勞工計算工具
+          {TOOLS.length} 個免費勞工計算工具
         </div>
         <div
           style={{

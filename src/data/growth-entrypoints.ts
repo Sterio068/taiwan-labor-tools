@@ -192,7 +192,7 @@ const RAW_SCENARIO_ENTRIES: ScenarioEntry[] = [
     primaryLabel: "換算時薪月薪",
     steps: ["確認時薪是否低於最低工資", "核對國定假日或休息日出勤", "保留排班與打卡紀錄"],
     links: [
-      { label: "時薪 196 元合理嗎", href: "/minimum-wage" },
+      { label: "時薪 205 元合理嗎", href: "/minimum-wage" },
       { label: "打工族權益懶人包", href: "/articles/part-time-rights" },
       { label: "國定假日加班費", href: "/articles/holiday-overtime-complete" },
     ],

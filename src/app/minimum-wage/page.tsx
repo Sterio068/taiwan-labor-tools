@@ -10,19 +10,24 @@ import { formatMoney, formatMoneyDecimal } from "@/lib/format";
 import { breadcrumbSchema, buildPageMetadata, faqSchema, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "2026 最低工資：月薪 29,500、時薪 196 元完整解說",
+  title: "2027 最低工資：月薪 30,900、時薪 205 元完整解說",
   description:
-    "2026 年最低工資月薪 29,500 元、時薪 196 元。依最低工資法整理適用對象、月薪與時薪怎麼看、哪些項目可以算進最低工資、實領試算、歷年調整與違法申訴方式。",
-  keywords: ["2026最低工資", "最低薪資2026", "基本工資月薪", "時薪196", "最低工資法"],
+    "2027 年 1 月 1 日起最低工資月薪 30,900 元、時薪 205 元（2026 年為 29,500 元、196 元）。依最低工資法整理適用對象、月薪與時薪怎麼看、哪些項目可以算進最低工資、實領試算、歷年調整與違法申訴方式。",
+  keywords: ["2027最低工資", "最低薪資2027", "116年最低工資", "基本工資月薪", "時薪205", "最低工資法"],
   path: "/minimum-wage",
 });
 
+const YEAR = LABOR_CONSTANTS.year;
 const MONTHLY = LABOR_CONSTANTS.minimumMonthlyWage;
 const HOURLY = LABOR_CONSTANTS.minimumHourlyWage;
+const PREV_YEAR = LABOR_CONSTANTS.previousYear;
+const PREV_MONTHLY = LABOR_CONSTANTS.previousMinimumMonthlyWage;
+const PREV_HOURLY = LABOR_CONSTANTS.previousMinimumHourlyWage;
 const monthlyAsHourly = MONTHLY / LABOR_CONSTANTS.monthlyWorkHours;
 const takeHome = calculateSalaryBreakdown(MONTHLY, 0, 0);
 
 const HISTORY = [
+  { year: "2027", monthly: 30_900, hourly: 205 },
   { year: "2026", monthly: 29_500, hourly: 196 },
   { year: "2025", monthly: 28_590, hourly: 190 },
   { year: "2024", monthly: 27_470, hourly: 183 },
@@ -40,12 +45,16 @@ const HOURLY_SCENARIOS = [
 
 const FAQ_ITEMS = [
   {
-    question: "2026 年最低工資是多少？",
-    answer: `自 2026 年 1 月 1 日起，每月最低工資 ${formatMoney(MONTHLY)} 元、每小時最低工資 ${HOURLY} 元。`,
+    question: `${YEAR} 年最低工資是多少？`,
+    answer: `自 ${YEAR} 年 1 月 1 日起，每月最低工資 ${formatMoney(MONTHLY)} 元、每小時最低工資 ${HOURLY} 元。${PREV_YEAR} 年 12 月 31 日以前仍適用每月 ${formatMoney(PREV_MONTHLY)} 元、每小時 ${PREV_HOURLY} 元。`,
   },
   {
-    question: "月薪 29,500 元換算時薪不到 196 元，違法嗎？",
-    answer: `不違法。月薪制看的是每月最低工資 ${formatMoney(MONTHLY)} 元；29,500 ÷ 30 ÷ 8 約 ${formatMoneyDecimal(monthlyAsHourly)} 元，是計算加班費與請假扣薪的時薪基數。時薪 ${HOURLY} 元是給按時計酬的工作使用，時薪最低工資已把例假與休息日的工資考量在內。`,
+    question: `${YEAR} 年最低工資調多少？`,
+    answer: `月薪由 ${formatMoney(PREV_MONTHLY)} 元調為 ${formatMoney(MONTHLY)} 元，多 ${formatMoney(MONTHLY - PREV_MONTHLY)} 元；時薪由 ${PREV_HOURLY} 元調為 ${HOURLY} 元，多 ${HOURLY - PREV_HOURLY} 元。勞保、勞退與健保的最低一級也一起調到 ${formatMoney(MONTHLY)} 元。`,
+  },
+  {
+    question: `月薪 ${formatMoney(MONTHLY)} 元換算時薪不到 ${HOURLY} 元，違法嗎？`,
+    answer: `不違法。月薪制看的是每月最低工資 ${formatMoney(MONTHLY)} 元；${formatMoney(MONTHLY)} ÷ 30 ÷ 8 約 ${formatMoneyDecimal(monthlyAsHourly)} 元，是計算加班費與請假扣薪的時薪基數。時薪 ${HOURLY} 元是給按時計酬的工作使用，時薪最低工資已把例假與休息日的工資考量在內。`,
   },
   {
     question: "試用期薪資可以低於最低工資嗎？",
@@ -65,6 +74,9 @@ const SOURCES: OfficialSourceLink[] = [
   { label: "最低工資法第 3、5 條", url: lawArticleUrl(PCODE.minimumWage, "5"), note: "適用於所有適用勞基法的勞工；約定工資低於最低工資者，以最低工資為準。" },
   { label: "最低工資法第 9、14 條", url: lawArticleUrl(PCODE.minimumWage, "9"), note: "審議參採消費者物價指數年增率等指標，核定後原則自次年 1 月 1 日實施。" },
   { label: "最低工資法第 17 條", url: lawArticleUrl(PCODE.minimumWage, "17"), note: "低於最低工資者，處雇主 2 萬元以上 100 萬元以下罰鍰。" },
+  { label: "勞動部：116 年最低工資審議結果", url: "https://www.mol.gov.tw/1607/1632/1633/99195/", note: "審議會決定自 116 年 1 月 1 日起，每月 30,900 元、每小時 205 元。" },
+  { label: "行政院院會：最低工資調整", url: "https://www.ey.gov.tw/Page/448DE008087A1971/f56b115b-b12c-4ccd-b15f-816c42bfb1d7", note: "自 116 年 1 月 1 日起，每月由 29,500 元調整至 30,900 元，每小時由 196 元調整至 205 元。" },
+  { label: "勞動部：116 年勞保、勞退分級表修正", url: "https://www.mol.gov.tw/1607/1632/1633/101409/", note: "勞保第 1 級改為 30,900 元並刪除 30,300 元級；勞退第 26 級上限改為 30,900 元。" },
   { label: "勞動部 115 年最低工資公告", url: "https://www.mol.gov.tw/1607/1632/1633/84947/", note: "2026 年月最低工資 29,500 元、時最低工資 196 元。" },
 ];
 
@@ -75,16 +87,16 @@ export default function MinimumWagePage() {
       <JsonLd
         data={breadcrumbSchema([
           { name: "首頁", url: SITE_URL },
-          { name: "2026 最低工資", url: `${SITE_URL}/minimum-wage` },
+          { name: `${YEAR} 最低工資`, url: `${SITE_URL}/minimum-wage` },
         ])}
       />
-      <Breadcrumb jsonLd={false} items={[{ label: "首頁", href: "/" }, { label: "2026 最低工資" }]} />
+      <Breadcrumb jsonLd={false} items={[{ label: "首頁", href: "/" }, { label: `${YEAR} 最低工資` }]} />
 
       <header className="mb-10">
-        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">2026 最低工資</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">{YEAR} 最低工資</h1>
         <p className="text-slate-600 text-lg leading-8 mb-8">
-          最低工資法自 2025 年起取代勞基法的「基本工資」規定。勞動部公告自 2026 年 1 月 1 日起，月薪制最低 {formatMoney(MONTHLY)} 元、時薪制最低 {HOURLY} 元；
-          雙方約定的工資低於這個數字，依法以最低工資為準。
+          最低工資法自 2025 年起取代勞基法的「基本工資」規定。最低工資審議會決議、行政院院會通過，自 {YEAR} 年 1 月 1 日起，月薪制最低 {formatMoney(MONTHLY)} 元、時薪制最低 {HOURLY} 元；
+          雙方約定的工資低於這個數字，依法以最低工資為準。{PREV_YEAR} 年 12 月 31 日以前的工資，仍以月 {formatMoney(PREV_MONTHLY)} 元、時 {PREV_HOURLY} 元計算。
         </p>
         <div className="grid sm:grid-cols-2 gap-5">
           <div className="bg-surface rounded-[16px] border border-slate-200 p-8 text-center">
