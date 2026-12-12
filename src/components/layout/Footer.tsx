@@ -44,6 +44,7 @@ export function Footer() {
               <li><Link href="/contact" className="hover:text-brand-700">聯絡與回饋</Link></li>
               <li><Link href="/privacy" className="hover:text-brand-700">隱私權政策</Link></li>
               <li><Link href="/terms" className="hover:text-brand-700">服務條款</Link></li>
+              <li><Link href="/en" lang="en" hrefLang="en" className="hover:text-brand-700">English</Link></li>
             </ul>
           </div>
           <div>

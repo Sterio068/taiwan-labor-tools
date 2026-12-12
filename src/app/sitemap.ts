@@ -3,11 +3,25 @@ import { ARTICLES } from "@/lib/articles";
 import { TOOLS } from "@/data/constants";
 import { GUIDE_HUBS } from "@/data/guide-hubs";
 import { SITE_URL } from "@/lib/seo";
+import { EN_SITEMAP_PATHS, EN_ZH_PAIRS } from "@/data/en-nav";
 
 const UPDATED_2026_05_10 = "2026-05-10";
 const UPDATED_2026_04_30 = "2026-04-30";
 const UPDATED_2026_10_19 = "2026-10-19";
 const UPDATED_2026_12_11 = "2026-12-11";
+const UPDATED_2026_12_12 = "2026-12-12";
+
+const absolute = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
+const ZH_EN_PAIRS: Record<string, string> = Object.fromEntries(
+  Object.entries(EN_ZH_PAIRS).map(([en, zh]) => [absolute(zh), absolute(en)]),
+);
+
+/** hreflang alternates for a Chinese page that has an English counterpart. */
+function withEnglishAlternate(entry: MetadataRoute.Sitemap[number]): MetadataRoute.Sitemap[number] {
+  const en = ZH_EN_PAIRS[entry.url];
+  if (!en) return entry;
+  return { ...entry, alternates: { languages: { "zh-TW": entry.url, en, "x-default": entry.url } } };
+}
 
 const STATIC_LASTMOD: Record<string, string> = {
   "/": UPDATED_2026_05_10,
@@ -109,5 +123,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...guidePages, ...legacyGuidePages, ...comparePages, ...toolPages, ...articlePages];
+  const englishPages: MetadataRoute.Sitemap = EN_SITEMAP_PATHS.map((path) => {
+    const zh = EN_ZH_PAIRS[path];
+    return {
+      url: absolute(path),
+      lastModified: UPDATED_2026_12_12,
+      changeFrequency: "monthly" as const,
+      priority: path === "/en/about" ? 0.3 : 0.8,
+      ...(zh ? { alternates: { languages: { en: absolute(path), "zh-TW": absolute(zh), "x-default": absolute(zh) } } } : {}),
+    };
+  });
+
+  return [
+    ...[...staticPages, ...guidePages, ...legacyGuidePages, ...comparePages, ...toolPages, ...articlePages].map(withEnglishAlternate),
+    ...englishPages,
+  ];
 }

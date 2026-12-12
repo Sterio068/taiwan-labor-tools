@@ -13,6 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
     "輸入年資與平均月薪，立即計算新制或舊制資遣費。依據勞基法第 17 條與勞工退休金條例第 12 條。",
   keywords: ["資遣費計算", "資遣費多少", "新制資遣費", "舊制資遣費", "被資遣"],
   path: "/tools/severance",
+  enPath: "/en/severance",
 });
 
 export default function SeverancePage() {

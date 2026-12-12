@@ -5,6 +5,12 @@ import { ARTICLE_REDIRECTS } from "./src/lib/article-redirects";
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
   trailingSlash: false,
+  async headers() {
+    return [
+      { source: "/en", headers: [{ key: "Content-Language", value: "en" }] },
+      { source: "/en/:path*", headers: [{ key: "Content-Language", value: "en" }] },
+    ];
+  },
   async redirects() {
     return [
       // 2026-11 內容整併：合併的文章轉到主題文章

@@ -4,6 +4,10 @@ import { Inter, Noto_Sans_TC } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { HtmlLangSync, LocaleChrome } from "@/components/layout/LocaleChrome";
+import { EnHeader } from "@/components/en/EnHeader";
+import { EnFooter } from "@/components/en/EnFooter";
+import { EnBottomNav } from "@/components/en/EnBottomNav";
 import { AnalyticsEvents } from "@/components/analytics/AnalyticsEvents";
 import { WebVitalsReporter } from "@/components/analytics/WebVitalsReporter";
 import { AdSenseLoader } from "@/components/ads/AdSenseLoader";
@@ -121,10 +125,11 @@ export default function RootLayout({
         <AdSenseLoader />
         <AnalyticsEvents />
         {GA_ID && <WebVitalsReporter />}
-        <Header />
+        <HtmlLangSync />
+        <LocaleChrome zh={<Header />} en={<EnHeader />} />
         <main className="flex-1">{children}</main>
-        <Footer />
-        <BottomNav />
+        <LocaleChrome zh={<Footer />} en={<EnFooter />} />
+        <LocaleChrome zh={<BottomNav />} en={<EnBottomNav />} />
       </body>
     </html>
   );

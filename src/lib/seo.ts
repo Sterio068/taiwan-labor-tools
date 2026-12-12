@@ -17,6 +17,18 @@ export interface PageMetaInput {
   publishedTime?: string;
   modifiedTime?: string;
   section?: string;
+  /** English counterpart under /en, added as an hreflang alternate. */
+  enPath?: string;
+}
+
+/** hreflang alternates for a Chinese page and its English counterpart. */
+export function languageAlternates(zhPath: string, enPath: string) {
+  const zhUrl = `${SITE_URL}${zhPath}`;
+  return {
+    "zh-TW": zhUrl,
+    en: `${SITE_URL}${enPath}`,
+    "x-default": zhUrl,
+  };
 }
 
 export function buildPageMetadata({
@@ -28,6 +40,7 @@ export function buildPageMetadata({
   publishedTime,
   modifiedTime,
   section,
+  enPath,
 }: PageMetaInput): Metadata {
   const url = `${SITE_URL}${path}`;
   const openGraphBase = {
@@ -42,7 +55,9 @@ export function buildPageMetadata({
     title,
     description,
     keywords,
-    alternates: { canonical: url },
+    alternates: enPath
+      ? { canonical: url, languages: languageAlternates(path, enPath) }
+      : { canonical: url },
     openGraph:
       type === "article"
         ? {

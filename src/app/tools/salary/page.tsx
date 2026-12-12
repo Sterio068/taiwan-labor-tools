@@ -16,6 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
     "輸入月薪、眷屬人數與勞退自提比例，依 2027 年 1 月起投保級距與現行費率算出勞保、健保扣款、實領金額與雇主總成本，附月薪 45,000 與 60,000 元試算範例。",
   keywords: ["薪資計算", "實領薪水", "勞健保扣多少", "薪資明細", "薪水計算機"],
   path: "/tools/salary",
+  enPath: "/en/take-home-pay",
 });
 
 export default function SalaryPage() {

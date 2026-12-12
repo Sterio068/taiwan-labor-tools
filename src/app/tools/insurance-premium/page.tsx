@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
     "輸入月薪與眷屬人數，依 2027 年 1 月起投保級距與勞保 11.5% 加就保 1%、健保 5.17% 計算勞工自付額、雇主負擔與政府補助，附級距規則與勞保局、健保署來源。",
   keywords: ["勞保自付額", "健保費計算", "勞保費率", "健保費率", "投保級距"],
   path: "/tools/insurance-premium",
+  enPath: "/en/labor-insurance",
 });
 
 export default function InsurancePremiumPage() {

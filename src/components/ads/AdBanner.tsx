@@ -8,6 +8,8 @@ interface AdBannerProps {
   slot?: string;
   format?: "horizontal" | "square" | "vertical" | "auto";
   className?: string;
+  /** Visible label above the ad unit; English pages pass "Advertisement". */
+  label?: string;
 }
 
 const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_ID;
@@ -88,6 +90,7 @@ export function AdBanner({
   slot,
   format = "auto",
   className = "",
+  label = "廣告",
 }: AdBannerProps) {
   const pathname = usePathname();
   const adClient = ADSENSE_ID?.trim();
@@ -127,9 +130,9 @@ export function AdBanner({
   };
 
   return (
-    <div className={`my-12 ${className}`} aria-label="廣告">
+    <div className={`my-12 ${className}`} aria-label={label}>
       <p className="mb-2 text-center text-[11px] font-medium tracking-wide text-slate-400">
-        廣告
+        {label}
       </p>
       <ins
         className={`adsbygoogle block ${heights[format]}`}

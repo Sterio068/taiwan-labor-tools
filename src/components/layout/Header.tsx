@@ -49,6 +49,14 @@ export function Header() {
               <SearchDialog />
             </div>
             <Link
+              href="/en"
+              lang="en"
+              hrefLang="en"
+              className="rounded-[10px] px-2.5 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-200"
+            >
+              EN
+            </Link>
+            <Link
               href="/tools/salary"
               className="inline-flex min-h-10 items-center rounded-[12px] bg-brand-500 px-4 text-sm font-bold text-surface shadow-[0_8px_18px_rgba(37,99,235,0.18)] transition-colors hover:bg-brand-600 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-200"
             >
