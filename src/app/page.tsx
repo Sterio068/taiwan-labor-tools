@@ -25,6 +25,7 @@ export const metadata: Metadata = buildPageMetadata({
     "退休金試算",
   ],
   path: "/",
+  enPath: "/en",
 });
 
 const POPULAR_TOOLS = TOOLS.slice(0, 6);

@@ -13,6 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
     "輸入到職日，依勞基法第 38 條算出目前特休天數與下一個級距日期；附滿 10 年 16 天的年資對照、未休特休折發工資算法與週年制、曆年制說明。",
   keywords: ["特休幾天", "年假計算", "特休天數", "年資特休對照表"],
   path: "/tools/annual-leave",
+  enPath: "/en/annual-leave",
 });
 
 export default function AnnualLeavePage() {

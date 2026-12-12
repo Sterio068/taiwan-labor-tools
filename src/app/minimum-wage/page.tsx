@@ -15,6 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
     "2027 年 1 月 1 日起最低工資月薪 30,900 元、時薪 205 元（2026 年為 29,500 元、196 元）。依最低工資法整理適用對象、月薪與時薪怎麼看、哪些項目可以算進最低工資、實領試算、歷年調整與違法申訴方式。",
   keywords: ["2027最低工資", "最低薪資2027", "116年最低工資", "基本工資月薪", "時薪205", "最低工資法"],
   path: "/minimum-wage",
+  enPath: "/en/minimum-wage",
 });
 
 const YEAR = LABOR_CONSTANTS.year;
