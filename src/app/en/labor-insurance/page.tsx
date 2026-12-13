@@ -57,14 +57,14 @@ export default function LaborInsurancePage() {
         zhHref="/tools/insurance-premium"
         updated={EN_LAST_CHECKED}
         facts={[
-          { label: "Labor insurance rate", value: "11.5% (12.5% with EI)" },
+          { label: "Labor insurance rate", value: "12% (13% with EI) from 2027" },
           { label: "Your share", value: "20%" },
           { label: "NHI rate, your share", value: "5.17%, 30%" },
           { label: "Employer pension", value: "at least 6%" },
         ]}
         tool={<InsurancePremiumCalculatorEn />}
         faq={FAQ}
-        sources={[S.employmentInsuranceForeign, S.employmentInsurancePr2026, S.pensionForeignProfessionals, S.nhiForeigners, S.nhiEmployees, S.laborPensionAct]}
+        sources={[S.laborInsuranceRate2027, S.employmentInsuranceForeign, S.employmentInsurancePr2026, S.pensionForeignProfessionals, S.nhiForeigners, S.nhiEmployees, S.laborPensionAct]}
         related={[
           { href: "/en/take-home-pay", label: "Take-home pay calculator" },
           { href: "/en/severance", label: "Severance pay and the pension scheme" },
@@ -105,9 +105,9 @@ export default function LaborInsurancePage() {
 
         <h2>Labor insurance</h2>
         <p>
-          Labor insurance pays for maternity, injury, disability, old age and death benefits. The ordinary accident rate is
-          11.5% of your insured salary. Employment insurance adds 1% for those it covers, so the familiar &ldquo;12.5%&rdquo;
-          figure only applies to them. The insured salary is set by bracket and stops at {ntd(45_800)}, so above that the
+          Labor insurance pays for maternity, injury, disability, old age and death benefits. From 1 January 2027 the ordinary accident rate is
+          12% of your insured salary (11.5% in 2026). Employment insurance adds 1% for those it covers, so the combined
+          13% figure only applies to them. The insured salary is set by bracket and stops at {ntd(45_800)}, so above that the
           premium no longer rises with pay. You pay 20%, your employer 70% and the government 10%. Your employer also pays
           occupational accident insurance in full.
         </p>

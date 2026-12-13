@@ -71,7 +71,7 @@ export function InsurancePremiumCalculator() {
           <Card>
             <h3 className="text-lg font-bold text-slate-900 mb-1">勞工保險</h3>
             <p className="text-sm text-slate-500 mb-4">
-              投保級距 ${formatMoney(result.li.bracket)} · 費率 12.5%
+              投保級距 ${formatMoney(result.li.bracket)} · 費率 13%
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">

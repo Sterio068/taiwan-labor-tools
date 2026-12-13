@@ -160,7 +160,7 @@ export default function RetirementGuidePage() {
 
         <h3 className="text-xl font-bold text-slate-900 mt-8 mb-3">三層退休保障的關係</h3>
         <p className="text-slate-700 leading-relaxed my-4">
-          <strong>勞保老年給付</strong>由勞工保險局發放，費率內含於勞保 12.5% 中，給付金額取決於「年資」與「最高 60 個月平均月投保薪資」。
+          <strong>勞保老年給付</strong>由勞工保險局發放，費率內含於勞保 13% 中，給付金額取決於「年資」與「最高 60 個月平均月投保薪資」。
           <strong>勞退新制</strong>則由雇主強制每月提繳 6% 到勞工個人專戶，勞工可再自提最多 6%，退休時憑帳戶餘額領取。
           兩者同時存在：勞工 60 歲可領勞退、達法定年齡（依出生年調整至 65 歲）可領勞保老年給付。
           計算範例：月薪 $45,000、服務 30 年、平均投保薪資 $43,900，勞保老年年金約 $19,200/月；

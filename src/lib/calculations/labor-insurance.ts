@@ -12,7 +12,7 @@ export interface LaborInsuranceResult {
 export interface LaborInsuranceOptions {
   /**
    * 是否加保就業保險（預設 true）。
-   * 未與國人結婚、也非永居外國專業人才的外籍勞工不參加就保，只繳普通事故保險費（12.5% − 1%）。
+   * 未與國人結婚、也非永居外國專業人才的外籍勞工不參加就保，只繳普通事故保險費（13% − 1%）。
    */
   includeEmploymentInsurance?: boolean;
 }
@@ -28,7 +28,7 @@ export function calculateLaborInsurance(
   const bracket = findLaborInsuranceBracket(monthlySalary);
   const rate =
     options.includeEmploymentInsurance === false
-      ? // 以千分比相減，避免 0.125 − 0.01 的浮點誤差影響四捨五入
+      ? // 以千分比相減，避免 0.13 − 0.01 的浮點誤差影響四捨五入
         (LABOR_CONSTANTS.laborInsuranceRate * 1000 - LABOR_CONSTANTS.employmentInsuranceRate * 1000) / 1000
       : LABOR_CONSTANTS.laborInsuranceRate;
   const total = Math.round(bracket * rate);

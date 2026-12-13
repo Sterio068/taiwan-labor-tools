@@ -93,6 +93,12 @@ export const FOREIGN_WORKER_SOURCES = {
     url: "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=dd1c8e641b594e6da94a69d613e4947f",
     checked: "2026-12-13",
   },
+  laborInsuranceRate2027: {
+    label: "Labor insurance rate rises from 12.5% to 13% (12% after the 1% employment insurance share) from 1 January 2027 (Chinese)",
+    publisher: "Bureau of Labor Insurance, Ministry of Labor",
+    url: "https://www.bli.gov.tw/0110324.html",
+    checked: "2026-12-13",
+  },
   minimumWage2027: {
     label: "Minimum wage rises to NT$30,900 a month and NT$205 an hour from 1 January 2027 (Chinese)",
     publisher: "Ministry of Labor",

@@ -12,7 +12,7 @@ import { formatMoney } from "@/lib/format";
 export const metadata: Metadata = buildPageMetadata({
   title: "勞健保完全攻略 2026｜費率、級距、給付、眷屬加保一次搞懂",
   description:
-    "台灣勞健保制度完整說明：費率 12.5% 與 5.17%、投保級距計算原理、各項給付項目、眷屬加保策略、雇主低報檢舉管道，含免費保費試算工具。",
+    "台灣勞健保制度完整說明：費率 13% 與 5.17%、投保級距計算原理、各項給付項目、眷屬加保策略、雇主低報檢舉管道，含免費保費試算工具。",
   keywords: [
     "勞健保", "勞保費率", "健保費率", "投保級距", "二代健保",
     "眷屬加保", "勞保給付", "2026勞健保", "勞保級距表", "健保補充保費",
@@ -24,7 +24,7 @@ const FAQS = [
   {
     question: "勞保和健保的費率分別是多少？",
     answer:
-      "2026 年勞保費率 12.5%（含就保 1%），負擔比例為勞工 20%、雇主 70%、政府 10%。健保費率 5.17%，一般受僱者勞工負擔 30%、雇主 60%、政府 10%。兩者都以「投保薪資」為計算基礎，並非實際月薪。",
+      "2027 年 1 月 1 日起勞保費率 13%（含就保 1%，2026 年為 12.5%），負擔比例為勞工 20%、雇主 70%、政府 10%。健保費率 5.17%，一般受僱者勞工負擔 30%、雇主 60%、政府 10%。兩者都以「投保薪資」為計算基礎，並非實際月薪。",
   },
   {
     question: "為什麼我的勞保扣款跟月薪對不上？",
@@ -105,7 +105,7 @@ export default function InsuranceGuidePage() {
       <section className="grid grid-cols-3 gap-3 md:gap-6 mb-10">
         <div className="bg-brand-50 rounded-[12px] p-4 md:p-6 text-center">
           <div className="text-xs md:text-sm text-brand-700 mb-1">勞保費率</div>
-          <div className="text-xl md:text-3xl font-extrabold text-brand-900">12.5%</div>
+          <div className="text-xl md:text-3xl font-extrabold text-brand-900">13%</div>
         </div>
         <div className="bg-brand-50 rounded-[12px] p-4 md:p-6 text-center">
           <div className="text-xs md:text-sm text-brand-700 mb-1">健保費率</div>
@@ -168,7 +168,7 @@ export default function InsuranceGuidePage() {
         <h3 className="text-xl font-bold text-slate-900 mt-8 mb-3">三層保險制度概觀</h3>
         <p className="text-slate-700 leading-relaxed my-4">
           <strong>勞工保險</strong>是「在職保險」，涵蓋老年、失能、死亡、生育、職災、傷病等 6 大給付；
-          <strong>就業保險</strong>則給付失業、提早就業獎助、職業訓練津貼、育嬰留職停薪津貼等 4 大項目，費率 1% 內含於勞保 12.5% 之中。
+          <strong>就業保險</strong>則給付失業、提早就業獎助、職業訓練津貼、育嬰留職停薪津貼等 4 大項目，費率 1% 內含於勞保 13% 之中。
           <strong>全民健康保險</strong>覆蓋所有國民的醫療就醫，並對「高額獎金、兼職薪資、股利、租金、利息、執行業務收入」加徵 2.11% 的補充保費。
           <strong>勞工退休金</strong>（新制）則是個人專屬帳戶，雇主每月必須提繳 6%，勞工也可自提最多 6% 享節稅，帳戶隨勞工移動、永不歸零。
         </p>
@@ -178,10 +178,10 @@ export default function InsuranceGuidePage() {
           勞健保都以「<strong>投保薪資級距</strong>」為基礎計算，而非直接使用實際月薪。
           當雇主申報薪資時，系統會從級距表中選出「大於等於實際月薪」的最近一級。例如月薪 $45,000 會對應到 $45,800 級距。
           <strong>勞工自付額 = 級距 × 費率 × 自付比例</strong>。以月薪 $45,000 為例：
-          勞保自付 = $45,800 × 12.5% × 20% = $1,145；
+          勞保自付 = $45,800 × 13% × 20% = $1,191；
           健保自付 = $45,800 × 5.17% × 30% = $710；
           勞退 6% 則由雇主全額負擔 $2,748，不從勞工薪水扣。
-          月薪超過上限 $45,800 者，勞保以上限計，但健保級距可至 $219,500，補充保費另計。
+          月薪超過上限 $45,800 者，勞保以上限計，但健保級距可至 $313,000，補充保費另計。
         </p>
 
         <h3 className="text-xl font-bold text-slate-900 mt-8 mb-3">勞保各項給付項目</h3>
