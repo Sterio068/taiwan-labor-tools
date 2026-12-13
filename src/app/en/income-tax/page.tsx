@@ -9,6 +9,7 @@ import {
   EN_LAST_CHECKED,
   FOREIGN_WORKER_SOURCES as S,
   RESIDENT_TAX_2026 as T,
+  minimumMonthlyWageForYear,
   nonResidentReducedRateThreshold,
 } from "@/data/foreign-workers";
 import { ntd } from "@/components/en/fields";
@@ -26,6 +27,8 @@ export const metadata: Metadata = buildEnPageMetadata({
 });
 
 const threshold = nonResidentReducedRateThreshold();
+const taxYearMinimumWage = minimumMonthlyWageForYear(T.taxYear);
+const taxYearThreshold = nonResidentReducedRateThreshold(taxYearMinimumWage);
 
 const FAQ = [
   {
@@ -77,7 +80,7 @@ export default function IncomeTaxPage() {
         ]}
         tool={<IncomeTaxEstimator />}
         faq={FAQ}
-        sources={[S.alienTax, S.taxYear2026, S.minimumWage2027]}
+        sources={[S.alienTax, S.taxYear2026, S.nonResidentThreshold2026, S.minimumWage2027]}
         related={[
           { href: "/en/take-home-pay", label: "Take-home pay calculator" },
           { href: "/en/labor-insurance", label: "Labor insurance, NHI and pension" },
@@ -99,7 +102,9 @@ export default function IncomeTaxPage() {
         <p>
           The standard rate on a non-resident&apos;s salary is 18%. If your monthly salary is no more than 1.5 times the
           minimum monthly wage, the rate is 6% instead. With the minimum wage at {ntd(30_900)} from 1 January 2027, that
-          line is {ntd(threshold)} a month. Non-residents get no exemptions or deductions, so the rate applies to the
+          line is {ntd(threshold)} a month. For salary paid in {T.taxYear}, when the minimum wage was{" "}
+          {ntd(taxYearMinimumWage)}, the line was {ntd(taxYearThreshold)}, and the calculator above uses that{" "}
+          {T.taxYear} line. Non-residents get no exemptions or deductions, so the rate applies to the
           whole salary.
         </p>
 

@@ -43,6 +43,24 @@ export const NON_RESIDENT_WITHHOLDING = {
 
 export const RESIDENCY_DAYS = 183;
 
+/**
+ * Monthly minimum wage in force during each tax year the English calculators cover.
+ * Non-resident withholding (6% vs 18%) depends on the minimum wage of the year the salary is paid,
+ * so a tax-year-2026 estimate must use 2026's NT$29,500 (threshold NT$44,250), not 2027's NT$30,900.
+ */
+export const MINIMUM_MONTHLY_WAGE_BY_YEAR: Readonly<Record<number, number>> = {
+  [LABOR_CONSTANTS.previousYear]: LABOR_CONSTANTS.previousMinimumMonthlyWage,
+  [LABOR_CONSTANTS.year]: LABOR_CONSTANTS.minimumMonthlyWage,
+};
+
+export function minimumMonthlyWageForYear(year: number): number {
+  const wage = MINIMUM_MONTHLY_WAGE_BY_YEAR[year];
+  if (wage === undefined) {
+    throw new Error(`No minimum monthly wage recorded for ${year}`);
+  }
+  return wage;
+}
+
 export function nonResidentReducedRateThreshold(
   minimumMonthlyWage: number = LABOR_CONSTANTS.minimumMonthlyWage,
 ): number {
@@ -68,6 +86,12 @@ export const FOREIGN_WORKER_SOURCES = {
     publisher: "Taxation Administration, Ministry of Finance",
     url: "https://www.dot.gov.tw/multiplehtml/06afbfc0e60e4ccb88f3f7f956aaacc7",
     checked: "2026-12-12",
+  },
+  nonResidentThreshold2026: {
+    label: "2026 non-resident salary withholding: 6% up to NT$44,250 a month (Chinese)",
+    publisher: "Kaohsiung National Tax Administration, Ministry of Finance",
+    url: "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=dd1c8e641b594e6da94a69d613e4947f",
+    checked: "2026-12-13",
   },
   minimumWage2027: {
     label: "Minimum wage rises to NT$30,900 a month and NT$205 an hour from 1 January 2027 (Chinese)",
