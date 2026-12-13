@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { EnInput, EnSelect, ntd, pct } from "@/components/en/fields";
-import { estimateResidentTax, nonResidentWithholdingRate } from "@/lib/calculations/foreign-income-tax";
+import { estimateNonResidentAnnualWithholding, estimateResidentTax } from "@/lib/calculations/foreign-income-tax";
 import { RESIDENT_TAX_2026 } from "@/data/foreign-workers";
 
 export function IncomeTaxEstimator() {
@@ -18,10 +18,9 @@ export function IncomeTaxEstimator() {
     const married = household !== "single";
     const people = household === "single" ? 1 : household === "married" ? 2 : 3;
     const resident = estimateResidentTax({ annualSalary: annual, otherIncome, married, people });
-    const monthly = annual / 12;
-    const nrRate = nonResidentWithholdingRate(monthly);
-    const nonResident = Math.round(annual * nrRate);
-    return { resident, nonResident, nrRate };
+    // Use the minimum wage of the tax year being estimated (2026: NT$29,500 → 6% line NT$44,250).
+    const nr = estimateNonResidentAnnualWithholding(annual, RESIDENT_TAX_2026.taxYear);
+    return { resident, nonResident: nr.tax, nrRate: nr.rate, nrThreshold: nr.threshold };
   }, [salary, other, household]);
 
   return (
@@ -63,6 +62,9 @@ export function IncomeTaxEstimator() {
             <p className="text-sm font-bold text-slate-900">If you are a non-resident (under 183 days)</p>
             <p className="mt-2 text-3xl font-extrabold text-slate-900">{ntd(result.nonResident)}</p>
             <p className="text-sm text-slate-500">{pct(result.nrRate, 0)} withheld from salary, no deductions</p>
+            <p className="mt-1 text-xs text-slate-500">
+              In {RESIDENT_TAX_2026.taxYear}, 6% applies to monthly pay up to {ntd(result.nrThreshold)} (1.5 × that year&apos;s minimum wage).
+            </p>
             <p className="mt-4 text-sm leading-6 text-slate-600">
               Non-residents cannot claim exemptions or deductions. Salary tax withheld at source is normally the final
               tax. This assumes the same monthly salary all year and leaves out other income, which non-residents are taxed on

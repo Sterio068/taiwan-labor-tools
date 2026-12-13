@@ -6,30 +6,42 @@ import { EnInput, EnSelect, ntd } from "@/components/en/fields";
 import { calculateLaborInsurance } from "@/lib/calculations/labor-insurance";
 import { calculateNhi } from "@/lib/calculations/nhi";
 import { calculatePension } from "@/lib/calculations/pension";
-import { WORKER_STATUS_OPTIONS, type WorkerStatus } from "@/components/en/TakeHomePayCalculator";
+import {
+  PENSION_SYSTEM_OPTIONS,
+  WORKER_STATUS_OPTIONS,
+  resolveWorkerCoverage,
+  type PensionSystem,
+  type WorkerStatus,
+} from "@/lib/calculations/foreign-coverage";
 
 export function InsurancePremiumCalculatorEn() {
   const [salary, setSalary] = useState("36000");
   const [status, setStatus] = useState<WorkerStatus>("migrant");
-  const info = WORKER_STATUS_OPTIONS.find((o) => o.value === status) ?? WORKER_STATUS_OPTIONS[0];
+  const [pensionSystem, setPensionSystem] = useState<PensionSystem>("new");
+  const coverage = resolveWorkerCoverage(status, pensionSystem);
+  const info = coverage.status;
 
   const rows = useMemo(() => {
     const s = Number.parseFloat(salary);
     if (!(s > 0)) return null;
-    const li = calculateLaborInsurance(s, { includeEmploymentInsurance: info.ei });
+    const li = calculateLaborInsurance(s, { includeEmploymentInsurance: coverage.employmentInsurance });
     const nhi = calculateNhi(s, 0);
     const pension = calculatePension(s, 0);
     return [
-      { name: info.ei ? "Labor + employment insurance (12.5%)" : "Labor insurance, ordinary accidents (11.5%)", basis: li.bracket, you: li.workerShare, employer: li.employerShare },
+      { name: coverage.employmentInsurance ? "Labor + employment insurance (12.5%)" : "Labor insurance, ordinary accidents (11.5%)", basis: li.bracket, you: li.workerShare, employer: li.employerShare },
       { name: "National Health Insurance (5.17%)", basis: nhi.bracket, you: nhi.workerShare, employer: nhi.employerShare },
       {
-        name: info.pension ? "Labor pension account (employer 6%)" : "Labor pension account",
-        basis: info.pension ? pension.bracket : 0,
+        name: coverage.pensionAccount
+          ? "Labor pension account (employer 6%)"
+          : coverage.oldPensionSystem
+            ? "Labor pension account (old system: no account)"
+            : "Labor pension account",
+        basis: coverage.pensionAccount ? pension.bracket : 0,
         you: 0,
-        employer: info.pension ? pension.employerContribution : 0,
+        employer: coverage.pensionAccount ? pension.employerContribution : 0,
       },
     ];
-  }, [salary, info]);
+  }, [salary, coverage.employmentInsurance, coverage.pensionAccount, coverage.oldPensionSystem]);
 
   return (
     <div className="space-y-6">
@@ -37,6 +49,16 @@ export function InsurancePremiumCalculatorEn() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <EnInput id="ins-salary" label="Monthly salary (NT$)" type="number" inputMode="numeric" min={0} value={salary} onChange={(e) => setSalary(e.target.value)} />
           <EnSelect id="ins-status" label="Your situation" value={status} onChange={(e) => setStatus(e.target.value as WorkerStatus)} options={WORKER_STATUS_OPTIONS.map((o) => ({ value: o.value, label: o.label }))} />
+          {info.canKeepOldPension && (
+            <EnSelect
+              id="ins-pension-system"
+              label="Your pension system"
+              value={pensionSystem}
+              onChange={(e) => setPensionSystem(e.target.value as PensionSystem)}
+              options={PENSION_SYSTEM_OPTIONS}
+              hint="Only professionals employed before 2026 who stayed with the same employer could keep the old system."
+            />
+          )}
         </div>
       </Card>
       {rows && (
@@ -72,6 +94,8 @@ export function InsurancePremiumCalculatorEn() {
           </div>
           <p className="mt-4 text-sm leading-6 text-slate-600">
             The employer also pays occupational accident insurance, which costs you nothing and is not shown here.
+            {coverage.oldPensionSystem &&
+              " Under the old pension system the employer funds a separate retirement reserve instead of a personal account; that reserve is not shown."}
           </p>
         </Card>
       )}

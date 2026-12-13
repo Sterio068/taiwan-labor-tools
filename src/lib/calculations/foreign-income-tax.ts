@@ -1,6 +1,7 @@
 import {
   NON_RESIDENT_WITHHOLDING,
   RESIDENT_TAX_2026,
+  minimumMonthlyWageForYear,
   nonResidentReducedRateThreshold,
 } from "@/data/foreign-workers";
 
@@ -98,4 +99,32 @@ export function nonResidentWithholdingRate(
 
 export function nonResidentMonthlyTax(monthlySalary: number, minimumMonthlyWage?: number): number {
   return Math.round(Math.max(0, monthlySalary) * nonResidentWithholdingRate(monthlySalary, minimumMonthlyWage));
+}
+
+export interface NonResidentAnnualEstimate {
+  monthlySalary: number;
+  rate: number;
+  /** Monthly salary at or below which 6% applies in that tax year. */
+  threshold: number;
+  tax: number;
+}
+
+/**
+ * Non-resident salary withholding for a whole tax year, assuming the same salary every month.
+ * The 6%/18% line follows the minimum wage of that tax year.
+ */
+export function estimateNonResidentAnnualWithholding(
+  annualSalary: number,
+  taxYear: number = RESIDENT_TAX_2026.taxYear,
+): NonResidentAnnualEstimate {
+  const annual = Math.max(0, annualSalary);
+  const monthlySalary = annual / 12;
+  const minimumWage = minimumMonthlyWageForYear(taxYear);
+  const rate = nonResidentWithholdingRate(monthlySalary, minimumWage);
+  return {
+    monthlySalary,
+    rate,
+    threshold: nonResidentReducedRateThreshold(minimumWage),
+    tax: Math.round(annual * rate),
+  };
 }

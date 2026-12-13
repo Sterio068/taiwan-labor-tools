@@ -7,16 +7,13 @@ import { calculateForeignTakeHome } from "@/lib/calculations/foreign-take-home";
 import type { TaxResidency } from "@/lib/calculations/foreign-income-tax";
 import { nonResidentReducedRateThreshold } from "@/data/foreign-workers";
 import { trackEvent } from "@/lib/analytics";
-
-export type WorkerStatus = "migrant" | "professional" | "professional-pr" | "spouse" | "pr-other";
-
-export const WORKER_STATUS_OPTIONS: { value: WorkerStatus; label: string; ei: boolean; pension: boolean }[] = [
-  { value: "migrant", label: "Migrant worker (factory, construction, care institution, farming)", ei: false, pension: false },
-  { value: "professional", label: "Foreign professional (white-collar work permit, Gold Card)", ei: false, pension: true },
-  { value: "professional-pr", label: "Foreign professional with permanent residency (APRC)", ei: true, pension: true },
-  { value: "spouse", label: "Married to a Taiwanese national, with a residence permit", ei: true, pension: true },
-  { value: "pr-other", label: "Other permanent resident (APRC)", ei: false, pension: true },
-];
+import {
+  PENSION_SYSTEM_OPTIONS,
+  WORKER_STATUS_OPTIONS,
+  resolveWorkerCoverage,
+  type PensionSystem,
+  type WorkerStatus,
+} from "@/lib/calculations/foreign-coverage";
 
 export function TakeHomePayCalculator() {
   const [salary, setSalary] = useState("50000");
@@ -24,8 +21,10 @@ export function TakeHomePayCalculator() {
   const [residency, setResidency] = useState<TaxResidency>("resident");
   const [voluntary, setVoluntary] = useState("0");
   const [dependents, setDependents] = useState("0");
+  const [pensionSystem, setPensionSystem] = useState<PensionSystem>("new");
 
-  const statusInfo = WORKER_STATUS_OPTIONS.find((o) => o.value === status) ?? WORKER_STATUS_OPTIONS[0];
+  const coverage = resolveWorkerCoverage(status, pensionSystem);
+  const statusInfo = coverage.status;
   const monthly = Number.parseInt(salary, 10);
   const valid = Number.isFinite(monthly) && monthly > 0;
 
@@ -34,12 +33,12 @@ export function TakeHomePayCalculator() {
     return calculateForeignTakeHome({
       monthlySalary: monthly,
       residency,
-      employmentInsurance: statusInfo.ei,
-      pensionCovered: statusInfo.pension,
-      voluntaryPensionRate: statusInfo.pension ? Number(voluntary) / 100 : 0,
+      employmentInsurance: coverage.employmentInsurance,
+      pensionCovered: coverage.pensionAccount,
+      voluntaryPensionRate: coverage.pensionAccount ? Number(voluntary) / 100 : 0,
       nhiDependents: Number(dependents),
     });
-  }, [valid, monthly, residency, statusInfo, voluntary, dependents]);
+  }, [valid, monthly, residency, coverage.employmentInsurance, coverage.pensionAccount, voluntary, dependents]);
 
   const taxNote = result
     ? result.incomeTaxMethod === "non-resident-6"
@@ -70,8 +69,18 @@ export function TakeHomePayCalculator() {
             value={status}
             onChange={(e) => setStatus(e.target.value as WorkerStatus)}
             options={WORKER_STATUS_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
-            hint={`Employment insurance: ${statusInfo.ei ? "yes" : "no"} · Labor pension account: ${statusInfo.pension ? "yes" : "no"}`}
+            hint={`Employment insurance: ${coverage.employmentInsurance ? "yes" : "no"} · Labor pension account: ${coverage.pensionAccount ? "yes" : coverage.oldPensionSystem ? "no (old system)" : "no"}`}
           />
+          {statusInfo.canKeepOldPension && (
+            <EnSelect
+              id="thp-pension-system"
+              label="Your pension system"
+              value={pensionSystem}
+              onChange={(e) => setPensionSystem(e.target.value as PensionSystem)}
+              options={PENSION_SYSTEM_OPTIONS}
+              hint="Only professionals employed before 2026 who stayed with the same employer could keep the old system. Everyone else is in the personal account."
+            />
+          )}
           <EnSelect
             id="thp-residency"
             label="Days in Taiwan this calendar year"
@@ -93,11 +102,11 @@ export function TakeHomePayCalculator() {
           <EnSelect
             id="thp-voluntary"
             label="Your voluntary pension contribution"
-            value={statusInfo.pension ? voluntary : "0"}
-            disabled={!statusInfo.pension}
+            value={coverage.pensionAccount ? voluntary : "0"}
+            disabled={!coverage.pensionAccount}
             onChange={(e) => setVoluntary(e.target.value)}
             options={["0", "1", "2", "3", "4", "5", "6"].map((v) => ({ value: v, label: v === "0" ? "None" : `${v}%` }))}
-            hint={statusInfo.pension ? "Optional, up to 6%. It is excluded from your taxable salary." : "Only available if you are covered by the labor pension scheme."}
+            hint={coverage.pensionAccount ? "Optional, up to 6%. It is excluded from your taxable salary." : "Only available if you have a personal labor pension account."}
           />
         </div>
       </Card>
@@ -161,7 +170,13 @@ export function TakeHomePayCalculator() {
           <dl className="mt-6 grid gap-3 rounded-[12px] bg-slate-50 p-4 text-sm sm:grid-cols-2">
             <div>
               <dt className="text-slate-500">Employer pension contribution to your account</dt>
-              <dd className="font-bold text-slate-900">{result.pensionEmployer > 0 ? `${ntd(result.pensionEmployer)} a month` : "Not covered"}</dd>
+              <dd className="font-bold text-slate-900">
+                {result.pensionEmployer > 0
+                  ? `${ntd(result.pensionEmployer)} a month`
+                  : coverage.oldPensionSystem
+                    ? "None (old system)"
+                    : "Not covered"}
+              </dd>
             </div>
             <div>
               <dt className="text-slate-500">Your total cost to the employer</dt>
@@ -169,6 +184,12 @@ export function TakeHomePayCalculator() {
             </div>
           </dl>
           <p className="mt-4 text-sm leading-6 text-slate-600">{taxNote}</p>
+          {coverage.oldPensionSystem && (
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Under the old system your employer sets aside a separate retirement reserve under the Labor Standards Act.
+              It is not paid into an account in your name and is not included in the employer cost above.
+            </p>
+          )}
         </Card>
       )}
     </div>
