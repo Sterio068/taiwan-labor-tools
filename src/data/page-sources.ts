@@ -6,7 +6,7 @@ const lia = (article: string) => lawArticleUrl(PCODE.laborInsurance, article);
 const pension = (article: string) => lawArticleUrl(PCODE.laborPension, article);
 const employment = (article: string) => lawArticleUrl(PCODE.employmentInsurance, article);
 
-const BLI_RATE = "https://www.bli.gov.tw/0005478.html";
+const BLI_RATE_2027 = "https://www.bli.gov.tw/0110324.html";
 const MOL_MINIMUM_WAGE = "https://www.mol.gov.tw/1607/1632/1633/84947/";
 const MOL_HOURLY_BASE = "https://www.mol.gov.tw/1607/1632/1640/20597/";
 const MOHW_NATIONAL_PENSION_2026 = "https://mohw.gov.tw/cp-16-84487-1.html";
@@ -22,7 +22,7 @@ export const PAGE_SOURCES: Record<string, OfficialSourceLink[]> = {
   "compare/labor-vs-national-insurance": [
     { label: "勞工保險條例第 6 條", url: lia("6"), note: "僱用 5 人以上事業單位的勞工應以雇主為投保單位強制加保。" },
     { label: "勞工保險條例第 58 條之 1", url: lia("58-1"), note: "勞保老年年金兩種公式擇優發給。" },
-    { label: "勞工保險局：保險費率", url: BLI_RATE, note: "勞保普通事故保險費率自 114 年 1 月 1 日起實收 11.5%。" },
+    { label: "勞工保險局：116 年保險費率調整", url: BLI_RATE_2027, note: "勞保普通事故保險費率自 116 年 1 月 1 日起由 12.5% 調為 13%，扣除就保 1% 後實收 12%。" },
     { label: "衛生福利部：國民年金月投保金額調整", url: MOHW_NATIONAL_PENSION_2026, note: "115 年 1 月 1 日起國保月投保金額調整為 21,103 元。" },
   ],
   "compare/monthly-vs-hourly": [
@@ -41,11 +41,11 @@ export const PAGE_SOURCES: Record<string, OfficialSourceLink[]> = {
   "guides/salary": [
     { label: "勞動基準法第 22、23、26 條", url: lsa("22"), note: "工資全額直接給付、每月至少發給 2 次並提供明細、不得預扣工資作違約金。" },
     { label: "最低工資法第 5 條", url: lawArticleUrl(PCODE.minimumWage, "5"), note: "約定工資低於最低工資者，以最低工資為準。" },
-    { label: "勞工保險局：保險費率及負擔比例", url: BLI_RATE, note: "勞保 11.5%、就保 1%，受僱勞工自付 20%。" },
+    { label: "勞工保險局：116 年保險費率調整", url: BLI_RATE_2027, note: "116 年起勞保 12%、就保 1%，合計 13%，受僱勞工自付 20%。" },
     { label: "全民健康保險法第 27 條", url: lawArticleUrl(PCODE.nhi, "27"), note: "受僱者自付 30%、投保單位 60%、政府 10%。" },
   ],
   "guides/insurance": [
-    { label: "勞工保險局：保險費率及負擔比例", url: BLI_RATE, note: "勞保普通事故 11.5%（114 年起），另加就業保險 1%。" },
+    { label: "勞工保險局：116 年保險費率調整", url: BLI_RATE_2027, note: "勞保普通事故 12%（116 年起），另加就業保險 1%。" },
     { label: "勞工保險條例第 14 條", url: lia("14"), note: "依月薪資總額按分級表申報投保薪資。" },
     { label: "全民健康保險法第 18、27 條", url: lawArticleUrl(PCODE.nhi, "18"), note: "眷屬最多計 3 口，受僱者自付 30%。" },
     { label: "勞工退休金條例第 14 條", url: pension("14"), note: "雇主提繳不低於 6%，自提不計入當年度薪資所得。" },

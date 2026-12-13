@@ -112,7 +112,7 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     agency: "勞動部勞工保險局",
     url: "https://www.bli.gov.tw/0013083.html",
     description:
-      "115 年 1 月 1 日生效之勞退月提繳工資分級表，用於雇主提繳 6% 與自願提繳試算。",
+      "116 年 1 月 1 日生效之勞退月提繳工資分級表（62 級），用於雇主提繳 6% 與自願提繳試算。",
     topics: ["pension", "salary", "bracket"],
     lastChecked: "2026-05-10",
   },

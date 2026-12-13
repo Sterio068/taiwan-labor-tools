@@ -25,7 +25,7 @@ const FAQS = [
   {
     question: "月薪 45000 實領多少？",
     answer:
-      "以 2026 費率，月薪 $45,000 單身勞工每月實領約 $43,145。勞保與就保扣 $1,145、健保扣 $710、勞退雇主提繳 $2,748 不扣薪。實際金額依眷屬人數、所得稅預扣、自提比例而定。",
+      "以 2027 年費率，月薪 $45,000 單身勞工每月實領約 $43,099。勞保與就保扣 $1,191、健保扣 $710、勞退雇主提繳 $2,748 不扣薪。實際金額依眷屬人數、所得稅預扣、自提比例而定。",
   },
   {
     question: "為什麼薪資單的勞保扣款跟我想的不一樣？",
@@ -35,7 +35,7 @@ const FAQS = [
   {
     question: "勞保和健保費率分別是多少？",
     answer:
-      "2026 年勞保費率 12.5%（含就保 1%），勞工負擔 20%、雇主 70%、政府 10%。健保費率 5.17%，一般受僱者負擔 30%、雇主 60%、政府 10%。",
+      "2027 年 1 月 1 日起勞保費率 13%（含就保 1%，2026 年為 12.5%），勞工負擔 20%、雇主 70%、政府 10%。健保費率 5.17%，一般受僱者負擔 30%、雇主 60%、政府 10%。",
   },
   {
     question: "勞退 6% 是從薪水扣嗎？",
@@ -119,7 +119,7 @@ export default function SalaryGuidePage() {
         </div>
         <div className="bg-brand-50 rounded-[12px] p-4 md:p-6 text-center">
           <div className="text-xs md:text-sm text-brand-700 mb-1">勞保費率</div>
-          <div className="text-xl md:text-3xl font-extrabold text-brand-900">12.5%</div>
+          <div className="text-xl md:text-3xl font-extrabold text-brand-900">13%</div>
         </div>
       </section>
 
@@ -178,7 +178,7 @@ export default function SalaryGuidePage() {
 
         <h3 className="text-xl font-bold text-slate-900 mt-8 mb-3">雇主總成本與你的月薪差多少？</h3>
         <p className="text-slate-700 leading-relaxed my-4">
-          以月薪 $45,000 為例：雇主除了付你月薪外，還要額外負擔勞保雇主端（約 $4,007）、健保雇主端（約 $2,216，含平均眷口數）、勞退 6% 提繳（$2,748），合計每月成本約 $53,971。
+          以月薪 $45,000 為例：雇主除了付你月薪外，還要額外負擔勞保雇主端（約 $4,168）、健保雇主端（約 $2,216，含平均眷口數）、勞退 6% 提繳（$2,748），合計每月成本約 $54,132。
           也就是說，你每月為公司創造的「人事成本」比你實領薪水還多約 $10,000。
         </p>
 

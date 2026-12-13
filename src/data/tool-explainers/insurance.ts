@@ -13,7 +13,7 @@ const lia = (article: string) => lawArticleUrl(PCODE.laborInsurance, article);
 const nhiAct = (article: string) => lawArticleUrl(PCODE.nhi, article);
 const pensionAct = (article: string) => lawArticleUrl(PCODE.laborPension, article);
 
-const BLI_RATE_URL = "https://www.bli.gov.tw/0005478.html";
+const BLI_RATE_2027_URL = "https://www.bli.gov.tw/0110324.html";
 const BLI_EMPLOYMENT_INSURANCE_URL = "https://www.bli.gov.tw/0006443.html";
 const BLI_BRACKET_URL = "https://www.bli.gov.tw/0100493.html";
 const NHI_BRACKET_URL = "https://www.nhi.gov.tw/ch/cp-19421-f9533-2569-1.html";
@@ -34,14 +34,14 @@ const salary: ToolExplainerContent = {
   heading: "薪資明細計算機算的是什麼",
   intro: [
     "輸入稅前月薪、健保眷屬人數與勞退自提比例，計算機會依 2027 年 1 月起的投保級距與現行費率，拆出勞保、就業保險、健保自付額與勞退自提，算出每月實際入帳金額，同時列出雇主為你負擔的保險費與 6% 勞退，讓你看懂公司的人事成本。",
-    `勞保與就保合計費率 ${liRate}（普通事故保險 11.5% 加就業保險 1%），一般受僱勞工自付 20%、雇主 70%、政府 10%；健保費率 ${nhiRate}，本人與每位眷屬各自付 30%，眷屬超過 3 口以 3 口計。這些保費不是用實際月薪直接相乘，而是先對照投保薪資分級表，找到大於或等於月薪的最近一級。`,
+    `勞保與就保合計費率 ${liRate}（普通事故保險 12% 加就業保險 1%，2027 年 1 月 1 日起），一般受僱勞工自付 20%、雇主 70%、政府 10%；健保費率 ${nhiRate}，本人與每位眷屬各自付 30%，眷屬超過 3 口以 3 口計。這些保費不是用實際月薪直接相乘，而是先對照投保薪資分級表，找到大於或等於月薪的最近一級。`,
     "雇主每月另依勞退月提繳分級表提繳 6% 到你的勞退個人專戶，這筆錢不從薪水扣；你也可以自願提繳 0% 至 6%，自提金額不計入當年度薪資所得課稅。所得稅預扣、補充保費、福利金、借支等項目因人而異，計算機沒有納入。",
   ],
   legalBasis: [
     {
       label: "勞工保險局：保險費費率及負擔比例",
-      text: "自 114 年 1 月 1 日起勞工保險保險費率實收 11.5%；一般受僱者勞工負擔 20%、投保單位 70%、政府 10%。",
-      url: BLI_RATE_URL,
+      text: "勞保局公告：勞保普通事故保險費率自 116 年 1 月 1 日起由 12.5% 調為 13%，扣除內含就保 1% 後實收 12%；一般受僱者勞工負擔 20%、投保單位 70%、政府 10%。",
+      url: BLI_RATE_2027_URL,
     },
     {
       label: "勞工保險局：就業保險保險費",
@@ -132,12 +132,12 @@ const insurancePremium: ToolExplainerContent = {
     },
     {
       label: "勞工保險局：保險費費率及負擔比例",
-      text: "自 114 年 1 月 1 日起勞工保險保險費率實收 11.5%，就業保險另計 1%。",
-      url: BLI_RATE_URL,
+      text: "自 116 年 1 月 1 日起勞工保險保險費率實收 12%，就業保險另計 1%，合計 13%。",
+      url: BLI_RATE_2027_URL,
     },
     {
       label: "勞工保險局：投保薪資分級表",
-      text: "115 年 1 月 1 日起適用的勞保、就保投保薪資級距。",
+      text: "116 年 1 月 1 日起適用的勞保、就保投保薪資級距。",
       url: BLI_BRACKET_URL,
     },
     {
@@ -165,8 +165,8 @@ const insurancePremium: ToolExplainerContent = {
   ],
   mistakes: [
     {
-      title: "把勞保費率寫成 11.5% 含就保",
-      body: "11.5% 是勞保普通事故保險費率，就業保險 1% 另外計收，合計 12.5%。兩者在薪資單上常合併成一筆「勞保費」。",
+      title: "把勞保費率寫成 12% 含就保",
+      body: "2027 年起 12% 是勞保普通事故保險費率，就業保險 1% 另外計收，合計 13%。兩者在薪資單上常合併成一筆「勞保費」。",
     },
     {
       title: "只看勞保、忽略健保上限較高",
@@ -203,7 +203,7 @@ const insuranceBracket: ToolExplainerContent = {
     },
     {
       label: "勞工保險局：投保薪資分級表",
-      text: "115 年 1 月 1 日起適用之勞工保險投保薪資級距。",
+      text: "116 年 1 月 1 日起適用之勞工保險投保薪資級距。",
       url: BLI_BRACKET_URL,
     },
     {
@@ -213,7 +213,7 @@ const insuranceBracket: ToolExplainerContent = {
     },
     {
       label: "勞工保險局：勞工退休金月提繳工資分級表",
-      text: "115 年 1 月 1 日生效之勞退月提繳工資分級表。",
+      text: "116 年 1 月 1 日生效之勞退月提繳工資分級表（共 62 級）。",
       url: BLI_PENSION_BRACKET_URL,
     },
   ],
@@ -288,7 +288,7 @@ const pension: ToolExplainerContent = {
     },
     {
       label: "勞工保險局：月提繳工資分級表",
-      text: `115 年 1 月 1 日生效，最高月提繳工資 ${formatMoney(pensionMax)} 元。`,
+      text: `116 年 1 月 1 日生效，最高月提繳工資 ${formatMoney(pensionMax)} 元。`,
       url: BLI_PENSION_BRACKET_URL,
     },
   ],

@@ -67,7 +67,7 @@ export default function EnglishHome() {
           <dl className="mt-4 grid gap-3 sm:grid-cols-2">
             <div><dt className="text-sm text-slate-500">Minimum wage from 1 January 2027</dt><dd className="font-bold">{ntd(C.minimumMonthlyWage)} a month, {ntd(C.minimumHourlyWage)} an hour</dd></div>
             <div><dt className="text-sm text-slate-500">Non-resident tax withheld</dt><dd className="font-bold">6% up to {ntd(nonResidentReducedRateThreshold())} a month, 18% above</dd></div>
-            <div><dt className="text-sm text-slate-500">Labor insurance for most foreigners</dt><dd className="font-bold">11.5%, of which you pay 20%</dd></div>
+            <div><dt className="text-sm text-slate-500">Labor insurance for most foreigners</dt><dd className="font-bold">12% from 2027, of which you pay 20%</dd></div>
             <div><dt className="text-sm text-slate-500">Tax residency</dt><dd className="font-bold">183 days in a calendar year</dd></div>
           </dl>
           <p className="mt-4 text-sm leading-6 text-slate-600">

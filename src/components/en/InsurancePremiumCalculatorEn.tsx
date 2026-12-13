@@ -28,7 +28,7 @@ export function InsurancePremiumCalculatorEn() {
     const nhi = calculateNhi(s, 0);
     const pension = calculatePension(s, 0);
     return [
-      { name: coverage.employmentInsurance ? "Labor + employment insurance (12.5%)" : "Labor insurance, ordinary accidents (11.5%)", basis: li.bracket, you: li.workerShare, employer: li.employerShare },
+      { name: coverage.employmentInsurance ? "Labor + employment insurance (13%)" : "Labor insurance, ordinary accidents (12%)", basis: li.bracket, you: li.workerShare, employer: li.employerShare },
       { name: "National Health Insurance (5.17%)", basis: nhi.bracket, you: nhi.workerShare, employer: nhi.employerShare },
       {
         name: coverage.pensionAccount

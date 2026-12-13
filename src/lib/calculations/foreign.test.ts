@@ -12,20 +12,20 @@ import {
 import { calculateForeignTakeHome } from "./foreign-take-home";
 
 describe("labor insurance without employment insurance", () => {
-  it("keeps the default 12.5% rate", () => {
-    expect(calculateLaborInsurance(30_900).total).toBe(Math.round(30_900 * 0.125));
+  it("keeps the default 13% rate", () => {
+    expect(calculateLaborInsurance(30_900).total).toBe(Math.round(30_900 * 0.13));
   });
 
-  it("uses 11.5% when employment insurance does not apply", () => {
+  it("uses 12% when employment insurance does not apply", () => {
     const li = calculateLaborInsurance(30_900, { includeEmploymentInsurance: false });
-    expect(li.total).toBe(3554); // 30,900 × 11.5% = 3,553.5
-    expect(li.workerShare).toBe(711);
+    expect(li.total).toBe(3708); // 30,900 × 12% = 3,708
+    expect(li.workerShare).toBe(742);
   });
 
   it("caps at the top labor insurance bracket", () => {
     const li = calculateLaborInsurance(80_000, { includeEmploymentInsurance: false });
     expect(li.bracket).toBe(45_800);
-    expect(li.workerShare).toBe(Math.round(Math.round(45_800 * 0.115) * 0.2));
+    expect(li.workerShare).toBe(Math.round(Math.round(45_800 * 0.12) * 0.2));
   });
 });
 
@@ -73,10 +73,10 @@ describe("foreign take-home pay", () => {
       employmentInsurance: false,
       pensionCovered: false,
     });
-    expect(r.laborInsurance).toBe(711);
+    expect(r.laborInsurance).toBe(742);
     expect(r.incomeTax).toBe(1_854);
     expect(r.pensionEmployer).toBe(0);
-    expect(r.netSalary).toBe(30_900 - 711 - r.nhi - 1_854);
+    expect(r.netSalary).toBe(30_900 - 742 - r.nhi - 1_854);
   });
 
   it("a resident professional with pension coverage", () => {

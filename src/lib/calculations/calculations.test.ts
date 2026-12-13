@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { LABOR_CONSTANTS } from "@/data/constants";
 import { calculateAnnualLeave } from "./annual-leave";
+import { findNhiBracket, findPensionBracket } from "./bracket-lookup";
 import { calculateNhi } from "./nhi";
 import { calculateOvertime } from "./overtime";
 import { calculateSalaryBreakdown } from "./salary-breakdown";
@@ -18,22 +19,32 @@ describe("labor calculation regressions", () => {
     expect(LABOR_CONSTANTS.nhiBrackets[0]).toBe(30_900);
     expect(LABOR_CONSTANTS.pensionBrackets).toContain(30_900);
     expect(LABOR_CONSTANTS.pensionBrackets).not.toContain(30_300);
+    // 勞保局 116 年公告：勞保費率 13%（含就保 1%）、勞退 62 級、健保最高 313,000 元
+    expect(LABOR_CONSTANTS.laborInsuranceRate).toBe(0.13);
+    expect(LABOR_CONSTANTS.pensionBrackets).toHaveLength(62);
+    expect(LABOR_CONSTANTS.pensionBrackets.indexOf(30_900)).toBe(25); // 第 26 級
+    expect(LABOR_CONSTANTS.pensionBrackets).toContain(15_840);
+    expect(LABOR_CONSTANTS.pensionBrackets).toContain(28_590);
+    expect(LABOR_CONSTANTS.pensionBrackets).not.toContain(15_000);
+    expect(LABOR_CONSTANTS.nhiBrackets).toHaveLength(57);
+    expect(LABOR_CONSTANTS.nhiBrackets.at(-1)).toBe(313_000);
+    expect(LABOR_CONSTANTS.nhiBrackets).toContain(204_500);
 
     const result = calculateSalaryBreakdown(30_900, 1, 0.06);
 
     expect(result).toMatchObject({
       grossSalary: 30_900,
       laborInsuranceBracket: 30_900,
-      laborInsurance: 773,
+      laborInsurance: 803,
       nhiBracket: 30_900,
       nhi: 958,
       nhiDependents: 1,
       pensionBracket: 30_900,
       pensionEmployer: 1_854,
       pensionWorker: 1_854,
-      totalDeductions: 3_585,
-      netSalary: 27_315,
-      employerCost: 36_953,
+      totalDeductions: 3_615,
+      netSalary: 27_285,
+      employerCost: 37_061,
     });
   });
 
@@ -136,5 +147,20 @@ describe("labor calculation regressions", () => {
     // 滿 6 個月當天取得 3 天
     expect(calculateAnnualLeave(new Date("2026-01-15T00:00:00+08:00"), new Date("2026-07-15T00:00:00+08:00")).days).toBe(3);
     expect(calculateAnnualLeave(new Date("2026-01-15T00:00:00+08:00"), new Date("2026-07-14T00:00:00+08:00")).days).toBe(0);
+  });
+});
+
+describe("2027 official bracket tables", () => {
+  it("raises NHI above 219,500 up to the 313,000 cap", () => {
+    expect(findNhiBracket(200_000)).toBe(204_500);
+    expect(findNhiBracket(250_000)).toBe(254_300);
+    expect(findNhiBracket(400_000)).toBe(313_000);
+    expect(calculateNhi(300_000, 0).workerShare).toBe(Math.round(303_000 * 0.0517 * 0.3));
+  });
+
+  it("uses the Bureau of Labor Insurance 2027 pension table for part-time wages", () => {
+    expect(findPensionBracket(15_000)).toBe(15_840);
+    expect(findPensionBracket(18_000)).toBe(19_047);
+    expect(findPensionBracket(28_000)).toBe(28_590);
   });
 });
