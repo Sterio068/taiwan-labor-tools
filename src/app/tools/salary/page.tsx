@@ -9,12 +9,20 @@ import { TOOL_FAQS } from "@/data/tool-faqs";
 import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
 import { formatMoney } from "@/lib/format";
 import { RateYearNotice } from "@/components/tools/RateYearNotice";
+import { SalaryReferenceTable } from "@/components/tools/SalaryReferenceTable";
+import { calculateSalaryBreakdown } from "@/lib/calculations/salary-breakdown";
+
+// 2026-12-14：Search Console 生成式 AI 報表（05-18～12-12）此頁 2,930 次曝光、37 次點擊、CTR 1.3%。
+// AI 摘要已經回答「月薪 X 實領多少」，標題又寫 2026、但工具用的是 2027 年級距。
+// 改成標題寫對年份、首段先給一個可核對的答案，再說明點進來能做什麼（即時試算、對照表、分享與下載）。
+const { year } = LABOR_CONSTANTS;
+const example = calculateSalaryBreakdown(45_000, 0, 0);
+const answerLead = `${year} 年 1 月起，月薪 45,000 元（無健保眷屬、不自提勞退）每月實領約 ${formatMoney(example.netSalary)} 元：勞保自付 ${formatMoney(example.laborInsurance)} 元、健保自付 ${formatMoney(example.nhi)} 元，未含所得稅預扣。`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "薪資明細計算機：2026 實領薪水一秒算出",
-  description:
-    "輸入月薪、眷屬人數與勞退自提比例，依 2027 年 1 月起投保級距與現行費率算出勞保、健保扣款、實領金額與雇主總成本，附月薪 45,000 與 60,000 元試算範例。",
-  keywords: ["薪資計算", "實領薪水", "勞健保扣多少", "薪資明細", "薪水計算機"],
+  title: `薪資計算機：${year} 實領薪水、勞健保扣多少即時算`,
+  description: `${answerLead}輸入你的月薪即時算出實領、扣款與雇主成本，附常見月薪對照表，可分享試算連結或下載明細。`,
+  keywords: ["薪資計算", "實領薪水", "勞健保扣多少", "薪資明細", "薪水計算機", `${year} 實領薪水`],
   path: "/tools/salary",
   enPath: "/en/take-home-pay",
 });
@@ -38,7 +46,7 @@ export default function SalaryPage() {
           { name: "輸入月薪", text: "在計算機填入你的月薪（底薪加上各項固定津貼）" },
           { name: "選擇眷屬人數", text: "設定健保眷屬加保人數（配偶、直系親屬），影響健保自付額" },
           { name: "設定勞退自提比例", text: "若有自願提繳勞退，填入比例（0-6%）；不自提填 0" },
-          { name: "查看扣款明細與實領金額", text: "系統自動顯示勞保自付額、健保自付額、勞退提繳及每月實領金額" },
+          { name: "查看扣款明細與實領金額", text: "輸入後即時顯示勞保自付額、健保自付額、勞退提繳及每月實領金額，可分享試算連結或下載明細" },
         ],
       })} />
       <JsonLd data={breadcrumbSchema([
@@ -49,7 +57,7 @@ export default function SalaryPage() {
       <ToolPageShell
         title="薪資明細計算機"
         eyebrow="Salary calculator"
-        description="輸入每月薪資，先看實領金額，再核對勞保、健保、勞退與雇主成本。依 2027 年 1 月起投保級距與現行費率估算。"
+        description={`${answerLead}輸入你的月薪，實領金額會即時更新；算完可以分享同一份試算連結，或下載明細拿去核對薪資單。`}
         breadcrumbLabel="薪資明細計算機"
         facts={[
           { label: "月薪基本工資", value: `$${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)}` },
@@ -82,6 +90,7 @@ export default function SalaryPage() {
       >
         <RateYearNotice />
         <SalaryCalculator />
+        <SalaryReferenceTable />
       </ToolPageShell>
     </>
   );
