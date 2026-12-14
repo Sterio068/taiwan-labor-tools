@@ -78,7 +78,9 @@ function SalaryCalculatorInner() {
       url.searchParams.delete("d");
       url.searchParams.delete("s");
     }
-    window.history.replaceState(window.history.state, "", url.toString());
+    // 傳 null（不帶 Next.js 內部的 history 狀態），Next 的路由才會同步 useSearchParams；
+    // 否則手動改月薪後，再點對照表同一個月薪不會帶入。
+    window.history.replaceState(null, "", url.toString());
   }, [result, dependents, pensionRate]);
 
   // 分析事件：第一次有結果算「開始」，輸入停下來 1 秒後算一次「完成」
