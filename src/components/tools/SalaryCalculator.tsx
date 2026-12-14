@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useEffect, useMemo, useRef, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ResultActions } from "@/components/tools/ResultActions";
 import { ResultNextSteps } from "@/components/tools/ResultNextSteps";
@@ -46,31 +45,64 @@ function SalaryCalculatorInner() {
   const [salary, setSalary] = useState(initial.salary);
   const [dependents, setDependents] = useState(initial.dependents);
   const [pensionRate, setPensionRate] = useState(initial.pensionRate);
-  // 若 URL 帶有有效的初始值，首次渲染就直接顯示試算結果
-  const [result, setResult] = useState<SalaryBreakdownResult | null>(() => {
-    const s = parseInt(initial.salary, 10);
-    if (!initial.salary || !(s > 0)) return null;
-    return calculateSalaryBreakdown(s, parseInt(initial.dependents, 10), parseFloat(initial.pensionRate) / 100);
-  });
 
-  const handleCalculate = () => {
-    const s = parseInt(salary);
-    if (!s || s <= 0) return;
-    trackEvent("tool_started", { tool_id: "salary" });
-    const nextResult = calculateSalaryBreakdown(s, parseInt(dependents), parseFloat(pensionRate) / 100);
-    setResult(nextResult);
-    trackEvent("tool_completed", {
-      tool_id: "salary",
-      has_dependents: dependents !== "0",
-      has_voluntary_pension: pensionRate !== "0",
-    });
-  };
+  // 頁面下方對照表的連結會改網址參數（?m=45000），這裡跟著帶入新的月薪。
+  // 自己寫回網址的值和目前輸入相同，不會重設輸入框。
+  const paramsKey = `${initial.salary}|${initial.dependents}|${initial.pensionRate}`;
+  const [appliedParamsKey, setAppliedParamsKey] = useState(paramsKey);
+  if (paramsKey !== appliedParamsKey) {
+    setAppliedParamsKey(paramsKey);
+    const sameNumber = (a: string, b: string) => (parseInt(a, 10) || 0) === (parseInt(b, 10) || 0);
+    if (initial.salary && !sameNumber(initial.salary, salary)) setSalary(initial.salary);
+    if (initial.salary && !sameNumber(initial.dependents, dependents)) setDependents(initial.dependents);
+    if (initial.salary && !sameNumber(initial.pensionRate, pensionRate)) setPensionRate(initial.pensionRate);
+  }
+
+  // 輸入即時試算：不用再按按鈕，數字一改就更新實領金額
+  const result = useMemo<SalaryBreakdownResult | null>(() => {
+    const s = parseInt(salary, 10);
+    if (!(s > 0)) return null;
+    return calculateSalaryBreakdown(s, parseInt(dependents, 10), parseFloat(pensionRate) / 100);
+  }, [salary, dependents, pensionRate]);
+
+  // 把這次的輸入寫進網址（m=月薪、d=眷屬、s=自提%），分享或複製連結時對方會看到同一份試算
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (result) {
+      url.searchParams.set("m", String(result.grossSalary));
+      url.searchParams.set("d", dependents);
+      url.searchParams.set("s", pensionRate);
+    } else {
+      url.searchParams.delete("m");
+      url.searchParams.delete("d");
+      url.searchParams.delete("s");
+    }
+    window.history.replaceState(window.history.state, "", url.toString());
+  }, [result, dependents, pensionRate]);
+
+  // 分析事件：第一次有結果算「開始」，輸入停下來 1 秒後算一次「完成」
+  const startedRef = useRef(false);
+  useEffect(() => {
+    if (!result) return;
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackEvent("tool_started", { tool_id: "salary" });
+    }
+    const timer = window.setTimeout(() => {
+      trackEvent("tool_completed", {
+        tool_id: "salary",
+        has_dependents: dependents !== "0",
+        has_voluntary_pension: pensionRate !== "0",
+      });
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [result, dependents, pensionRate]);
 
   const applyPreset = (preset: typeof SALARY_PRESETS[number]) => {
     setSalary(preset.salary);
     setDependents(preset.dependents);
     setPensionRate(preset.pensionRate);
-    setResult(null);
     trackEvent("tool_preset_applied", {
       tool_id: "salary",
       preset_id: preset.id,
@@ -78,7 +110,7 @@ function SalaryCalculatorInner() {
   };
 
   return (
-    <div className="space-y-6">
+    <div id="salary-calculator" className="scroll-mt-24 space-y-6">
       <Card>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Input
@@ -128,11 +160,9 @@ function SalaryCalculatorInner() {
             </button>
           ))}
         </div>
-        <div className="mt-6">
-          <Button onClick={handleCalculate} size="lg" className="w-full md:w-auto">
-            計算薪資明細
-          </Button>
-        </div>
+        <p className="mt-5 text-sm text-slate-500" aria-live="polite">
+          {result ? "結果已依你的輸入即時更新。" : "輸入月薪後，下方會即時顯示實領金額與扣款明細。"}
+        </p>
       </Card>
 
       {result && (
@@ -242,6 +272,25 @@ function SalaryCalculatorInner() {
           <ResultActions
             toolId="salary"
             shareTitle="薪資明細試算摘要"
+            download={{
+              filename: `薪資明細-${result.grossSalary}.csv`,
+              rows: [
+                ["項目", "投保級距", "金額（元）"],
+                ["月薪（稅前）", "", String(result.grossSalary)],
+                ["勞保自付（含就保）", String(result.laborInsuranceBracket), String(-result.laborInsurance)],
+                [
+                  result.nhiDependents > 0 ? `健保自付（含 ${result.nhiDependents} 眷屬）` : "健保自付",
+                  String(result.nhiBracket),
+                  String(-result.nhi),
+                ],
+                ...(result.pensionWorker > 0
+                  ? [["勞退自提", String(result.pensionBracket), String(-result.pensionWorker)]]
+                  : []),
+                ["每月實領", "", String(result.netSalary)],
+                ["雇主每月總成本", "", String(result.employerCost)],
+                ["雇主勞退 6% 提繳", String(result.pensionBracket), String(result.pensionEmployer)],
+              ],
+            }}
             summary={[
               "薪資明細試算",
               `月薪: $${formatMoney(result.grossSalary)}`,

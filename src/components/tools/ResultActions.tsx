@@ -7,9 +7,11 @@ interface ResultActionsProps {
   toolId: string;
   summary: string;
   shareTitle: string;
+  /** 選填：提供時多一個「下載明細」按鈕，存成 CSV（Excel 可直接開） */
+  download?: { filename: string; rows: string[][] };
 }
 
-export function ResultActions({ toolId, summary, shareTitle }: ResultActionsProps) {
+export function ResultActions({ toolId, summary, shareTitle, download }: ResultActionsProps) {
   const [status, setStatus] = useState<string | null>(null);
 
   const copySummary = async () => {
@@ -42,6 +44,24 @@ export function ResultActions({ toolId, summary, shareTitle }: ResultActionsProp
     } catch {
       setStatus("分享已取消");
     }
+  };
+
+  const downloadCsv = () => {
+    if (!download) return;
+    const escape = (cell: string) => (/[",\n]/.test(cell) ? `"${cell.replace(/"/g, '""')}"` : cell);
+    const csv = download.rows.map((row) => row.map(escape).join(",")).join("\r\n");
+    // 開頭加 BOM，Excel 打開中文才不會變亂碼
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = download.filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    trackEvent("tool_result_downloaded", { tool_id: toolId });
+    setStatus("已下載明細");
   };
 
   const printSummary = () => {
@@ -89,6 +109,20 @@ export function ResultActions({ toolId, summary, shareTitle }: ResultActionsProp
           </svg>
           列印摘要
         </button>
+        {download && (
+          <button
+            type="button"
+            onClick={downloadCsv}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-[12px] border border-slate-200 bg-surface px-3 text-sm font-semibold text-slate-600 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-200"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="M7 10l5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            下載明細
+          </button>
+        )}
       </div>
       {status && (
         <p className="mt-2 text-right text-xs font-semibold text-brand-700" aria-live="polite">
