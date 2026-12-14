@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import { Inter, Noto_Sans_TC } from "next/font/google";
 import { Header } from "@/components/layout/Header";
@@ -130,6 +131,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <LocaleChrome zh={<Footer />} en={<EnFooter />} />
         <LocaleChrome zh={<BottomNav />} en={<EnBottomNav />} />
+        <Analytics />
       </body>
     </html>
   );
