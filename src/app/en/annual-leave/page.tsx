@@ -66,7 +66,7 @@ export default function AnnualLeavePageEn() {
         ]}
         tool={<AnnualLeaveCalculatorEn />}
         faq={FAQ}
-        sources={[S.laborStandardsAct]}
+        sources={[S.laborStandardsAct, S.laborStandardsActRules24_1]}
         related={[
           { href: "/en/overtime", label: "Overtime pay calculator" },
           { href: "/en/severance", label: "Severance pay calculator" },
@@ -100,6 +100,40 @@ export default function AnnualLeavePageEn() {
           Some employers count leave from your start date each year; others switch everyone to the calendar year and give
           a pro-rated amount for the part year. Both are allowed as long as you end up with no fewer days than the law
           gives. The calculator counts from your start date, which is the method the law describes.
+        </p>
+
+        <h2>What your employer has to do</h2>
+        <p>
+          Article 38 puts the duties on the employer, not the worker. When you reach each step in the table, the employer
+          has to tell you that you are entitled to leave and let you schedule it. Every year the employer also has to
+          record your leave days, and the pay for any days you did not use, on the wage roster and tell you in writing.
+          If there is a disagreement about whether you were entitled to the leave, it is the employer who has to prove
+          you were not.
+        </p>
+        <p>
+          An employer that does not give the leave, or does not pay for unused days, can be fined NT$20,000 to
+          NT$1,000,000 under Article 79 of the Labor Standards Act. The local labor bureau handles complaints, and the
+          Ministry of Labor&apos;s 1955 hotline takes calls in English.
+        </p>
+
+        <h2>How unused days are paid</h2>
+        <p>
+          Unused days are paid at one day&apos;s wage each. For a monthly-paid worker, Article 24-1 of the Enforcement
+          Rules sets one day&apos;s wage as the normal monthly wage of the last month before the leave year ends, or before
+          the job ends, divided by 30. Overtime and one-off bonuses are not part of that wage.
+        </p>
+        <p>
+          At the end of a leave year the money is due on the agreed payday or within 30 days. When you leave the job, it
+          is settled together with your final wages. You keep this right whether you resign, finish a fixed-term
+          contract or are dismissed, so check that your final payslip lists the unused days.
+        </p>
+
+        <h2>A worked example</h2>
+        <p>
+          Say you started on 1 March 2024 with a monthly wage of NT$45,000 and leave on 31 August 2026. You have worked
+          two years and six months, so your current leave year, which started on 1 March 2026, gives 10 days. If you
+          have taken 4 of them, the employer owes you 6 days: NT$45,000 divided by 30 is NT$1,500 a day, so NT$9,000 in
+          total.
         </p>
       </EnPageShell>
     </>

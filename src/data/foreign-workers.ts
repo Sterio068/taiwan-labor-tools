@@ -153,6 +153,12 @@ export const FOREIGN_WORKER_SOURCES = {
     url: "https://laws.mol.gov.tw/FLAW/FLAWDAT01.aspx?id=FL014930",
     checked: "2026-10-19",
   },
+  laborStandardsActRules24_1: {
+    label: "Enforcement Rules of the Labor Standards Act, Article 24-1: pay for unused annual leave (Chinese)",
+    publisher: "Ministry of Justice law database",
+    url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&flno=24-1",
+    checked: "2026-12-20",
+  },
   laborPensionAct: {
     label: "Labor Pension Act, official text (Chinese)",
     publisher: "Ministry of Labor law database",
