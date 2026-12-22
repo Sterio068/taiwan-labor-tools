@@ -75,6 +75,7 @@ export function MaternityCalculator() {
 
       {result && (
         <Card>
+          <p className="mb-4 text-sm font-semibold text-amber-800">2026 舊制簡化試算結果；未納入 2027 新制、跨年或個人資格判定。</p>
           <div className="text-center mb-8 pb-6 border-b border-slate-100">
             <p className="text-sm text-slate-500 mb-1">{result.type}</p>
             <p className="text-4xl md:text-5xl font-extrabold text-brand-600">
@@ -125,7 +126,7 @@ export function MaternityCalculator() {
               <ul className="list-disc pl-4 space-y-1">
                 <li>每位家長各可申請最長 2 年</li>
                 <li>父母可同時申請，不需輪流</li>
-                <li>津貼僅發放 6 個月（投保薪資 80%），非整個留停期間</li>
+                <li>舊制津貼基本最長 6 個月（法定 60% 加補助 20%），非整個留停期間；2027 新制另有條件</li>
                 <li>留停期間勞保可選擇繼續加保或退保</li>
               </ul>
             </div>

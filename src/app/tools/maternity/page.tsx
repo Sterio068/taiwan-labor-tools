@@ -12,9 +12,9 @@ import { TOOL_FAQS } from "@/data/tool-faqs";
 import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "產假/育嬰假計算機 — 2026 天數與給付一鍵查",
+  title: "產假/育嬰假計算機 — 2026 舊制試算與 2027 新制說明",
   description:
-    "依勞基法第 50 條、性別平等工作法與勞保條例，查產假 8 週、產檢假與陪產檢及陪產假 7 日、育嬰留職停薪天數，並估算勞保生育給付與育嬰津貼。",
+    "2026 舊制簡化試算；2027 年元旦起產假 14 週、陪產檢及陪產假 14 日、育兒留停放寬至未滿 9 歲，跨年案件請參考新制指南。",
   keywords: ["產假幾天", "育嬰留停", "陪產假", "生育給付", "流產假", "育嬰假"],
   path: "/tools/maternity",
 });
@@ -25,7 +25,7 @@ export default function MaternityPage() {
       <JsonLd
         data={webApplicationSchema({
           name: "產假/育嬰假計算機",
-          description: "計算產假、陪產假、育嬰留停天數與勞保給付",
+          description: "2026 舊制簡化試算，不含 2027 新制及跨年資格判定",
           path: "/tools/maternity",
         })}
       />
@@ -35,9 +35,9 @@ export default function MaternityPage() {
         name: "如何計算產假育嬰假天數與薪資",
         totalTime: "PT2M",
         steps: [
-          { name: "選擇假別類型", text: "選擇產假（8 週）、陪產假（7 天）或育嬰留職停薪（2 年）" },
-          { name: "輸入到職日與月薪", text: "填入到職日與月薪，用於計算勞保生育給付資格" },
-          { name: "查看假期天數與給付金額", text: "系統顯示應有假期天數、薪資給付方式及勞保生育給付試算" },
+          { name: "選擇假別類型", text: "依 2026 舊制選擇產假、陪產檢及陪產假或育嬰留職停薪" },
+          { name: "輸入月薪及投保薪資", text: "填入月薪及投保薪資作簡化試算，不判定實際年資及請領資格" },
+          { name: "查看假期天數與給付金額", text: "系統顯示舊制假期及給付估算；不代表個人法定權益或新制結果" },
         ],
       })} />
       <JsonLd data={breadcrumbSchema([
@@ -56,9 +56,14 @@ export default function MaternityPage() {
         產假 / 育嬰假計算機
       </h1>
       <p className="text-slate-500 mb-8">
-        選擇假別類型，自動計算請假天數、薪資給付方式與勞保生育給付金額。
+        選擇假別類型，依 2026 舊制簡化估算請假天數、薪資給付及勞保生育給付。
       </p>
 
+      <aside aria-label="2027 新制提醒" className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-slate-800">
+        <p className="font-bold mb-2">重要：目前計算機僅為 2026 舊制簡化試算</p>
+        <p>2027 年 1 月 1 日起，產假增為 14 週、陪產檢及陪產假增為 14 日、育兒留停放寬至子女未滿 9 歲；元旦仍在休舊制產假者也可能適用新制。津貼額外 3 個月須符合條件。</p>
+        <p className="mt-2">工具未判定跨年適用、實際年資或新制給付資格，流產假也僅作簡化估算。請勿將結果當作 2027 年的應有天數或給付。詳見 <a href="/articles/maternity-leave-guide" className="underline">新舊制完整指南</a> 與 <a href="https://www.mol.gov.tw/1607/28162/28166/90735/100097/post" className="underline">勞動部新制 Q&amp;A</a>。</p>
+      </aside>
       <MaternityCalculator />
 
       <AdBanner slot="tool-result" />

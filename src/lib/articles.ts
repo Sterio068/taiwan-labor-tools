@@ -112,11 +112,11 @@ const RAW_ARTICLES: ArticleMeta[] = [
     slug: "maternity-leave-guide",
     title: "產假、陪產假、育嬰假一次搞懂",
     description:
-      "產假 8 週、陪產檢及陪產假 7 天、育嬰留職停薪最長 2 年，各假別天數、薪資、申請方式全解析。",
+      "2027 年元旦起產假 14 週、陪產檢及陪產假 14 日、育兒留停放寬至未滿 9 歲；比較新舊制及跨年適用情形。",
     category: "leave",
     keywords: ["產假", "陪產假", "育嬰假", "育嬰留停", "生育給付"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-22",
     readingMinutes: 7,
   },
   {
