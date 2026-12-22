@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildPageMetadata, webApplicationSchema, faqSchema, howToSchema, breadcrumbSchema, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ToolExplainer } from "@/components/tools/ToolExplainer";
@@ -62,7 +63,7 @@ export default function MaternityPage() {
       <aside aria-label="2027 新制提醒" className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-slate-800">
         <p className="font-bold mb-2">重要：目前計算機僅為 2026 舊制簡化試算</p>
         <p>2027 年 1 月 1 日起，產假增為 14 週、陪產檢及陪產假增為 14 日、育兒留停放寬至子女未滿 9 歲；元旦仍在休舊制產假者也可能適用新制。津貼額外 3 個月須符合條件。</p>
-        <p className="mt-2">工具未判定跨年適用、實際年資或新制給付資格，流產假也僅作簡化估算。請勿將結果當作 2027 年的應有天數或給付。詳見 <a href="/articles/maternity-leave-guide" className="underline">新舊制完整指南</a> 與 <a href="https://www.mol.gov.tw/1607/28162/28166/90735/100097/post" className="underline">勞動部新制 Q&amp;A</a>。</p>
+        <p className="mt-2">工具未判定跨年適用、實際年資或新制給付資格，流產假也僅作簡化估算。請勿將結果當作 2027 年的應有天數或給付。詳見 <Link href="/articles/maternity-leave-guide" className="underline">新舊制完整指南</Link> 與 <a href="https://www.mol.gov.tw/1607/28162/28166/90735/100097/post" className="underline">勞動部新制 Q&amp;A</a>。</p>
       </aside>
       <MaternityCalculator />
 
