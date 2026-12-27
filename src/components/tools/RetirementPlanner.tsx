@@ -233,7 +233,9 @@ export function RetirementPlanner() {
                   </div>
                   {result.adjustmentRate !== 0 && (
                     <p className="text-xs text-slate-500 pb-2 border-b border-slate-100">
-                      {`法定請領年齡 ${result.statutoryAge} 歲，提前請領每年減給 4%，已減 ${Math.round(Math.abs(result.adjustmentRate) * 100)}%。減給比例領了之後不會再變更，也可以等到法定年齡再領。`}
+                      {result.adjustmentRate < 0
+                        ? `法定請領年齡 ${result.statutoryAge} 歲，提前請領每年減給 4%，已減 ${Math.round(-result.adjustmentRate * 100)}%。減給比例領了之後不會再變更，也可以等到法定年齡再領。`
+                        : `法定請領年齡 ${result.statutoryAge} 歲，延後請領每年增給 4%，最多 20%，已加 ${Math.round(result.adjustmentRate * 100)}%。`}
                     </p>
                   )}
                   <div className="flex justify-between py-2">

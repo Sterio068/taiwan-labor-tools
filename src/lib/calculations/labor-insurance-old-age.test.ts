@@ -68,6 +68,21 @@ describe("提前請領老年年金的減給", () => {
   });
 });
 
+describe("延後請領老年年金的增給", () => {
+  it.each([
+    [66, 22_149],
+    [68, 23_853],
+    [70, 25_556],
+  ])("法定 65 歲、%s 歲請領，月領 %s 元", (claimAge, annuity) => {
+    expect(calculateLaborInsuranceOldAge(45_800, 30, claimAge, 65).annuity).toBe(annuity);
+  });
+
+  it("未滿 1 年依實際月數按比例，最多增 20%", () => {
+    expect(claimAdjustmentRate(65.5, 65)).toBeCloseTo(0.02, 10);
+    expect(claimAdjustmentRate(70, 63)).toBeCloseTo(0.2, 10);
+  });
+});
+
 describe("文章與指南的老年給付說法", () => {
   const payout = read("content/articles/labor-insurance-payout.mdx");
   const guide = read("app/guides/retirement/page.tsx");

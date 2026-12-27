@@ -1,7 +1,7 @@
 /** 老年年金需要的最低保險年資（勞工保險條例第 58 條） */
 export const OLD_AGE_ANNUITY_MIN_YEARS = 15;
 
-/** 提前請領每年減給 4%，最多 5 年（勞工保險條例第 58 條之 2） */
+/** 提前請領每年減給 4%、延後請領每年增給 4%，都最多 5 年（勞工保險條例第 58 條之 2） */
 export const CLAIM_ADJUSTMENT_PER_YEAR = 0.04;
 export const CLAIM_ADJUSTMENT_MAX_MONTHS = 60;
 
@@ -11,19 +11,19 @@ export function statutoryClaimAge(birthRocYear: number): number {
 }
 
 /**
- * 提前請領的減給比例（負數），例如提前 5 年是 -0.2。
+ * 提前請領的減給比例（負數）或延後請領的增給比例（正數），例如提前 5 年是 -0.2、延後 5 年是 0.2。
  * 未滿 1 年依實際月數按比例計算，所以 claimAge 可以帶小數，例如 62 歲 9 個月是 62.75。
  */
 export function claimAdjustmentRate(claimAge: number, statutoryAge: number): number {
   const months = Math.round((claimAge - statutoryAge) * 12);
-  const counted = Math.min(0, Math.max(-CLAIM_ADJUSTMENT_MAX_MONTHS, months));
+  const counted = Math.min(CLAIM_ADJUSTMENT_MAX_MONTHS, Math.max(-CLAIM_ADJUSTMENT_MAX_MONTHS, months));
   return (counted * CLAIM_ADJUSTMENT_PER_YEAR) / 12;
 }
 
 export interface LaborInsuranceOldAge {
-  /** 老年年金月領金額，已計入提前請領減給；年資未滿 15 年不能月領，為 0 */
+  /** 老年年金月領金額，已計入提前減給或延後增給；年資未滿 15 年不能月領，為 0 */
   annuity: number;
-  /** 減給比例，例如 -0.2；不適用時為 0 */
+  /** 減給或增給比例，例如 -0.2、0.2；不適用時為 0 */
   adjustmentRate: number;
   /** 老年一次金；年資滿 15 年不適用，為 null */
   lumpSum: number | null;
