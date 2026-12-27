@@ -2,7 +2,15 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { calculatePension, projectPension } from "./pension";
-import { calculateLaborInsuranceOldAge, claimAdjustmentRate, legacyLumpSumMonths, statutoryClaimAge } from "./labor-insurance-old-age";
+import {
+  annuityQualifyingAge,
+  calculateLaborInsuranceOldAge,
+  claimAdjustmentRate,
+  estimateBirthRocYear,
+  legacyLumpSumMonths,
+  lumpSumYears,
+  statutoryClaimAge,
+} from "./labor-insurance-old-age";
 
 const read = (file: string) => readFileSync(path.join(process.cwd(), "src", file), "utf8");
 
@@ -50,7 +58,8 @@ describe("提前請領老年年金的減給", () => {
 
   it("未滿 1 年依實際月數按比例，最多減 20%", () => {
     expect(claimAdjustmentRate(62.75, 65)).toBeCloseTo(-0.09, 10); // 提前 2 年 3 個月
-    expect(claimAdjustmentRate(65 - 1 / 12, 65)).toBeCloseTo(-0.04 / 12, 10); // 提前 1 個月
+    expect(claimAdjustmentRate(65 - 1 / 12, 65)).toBeCloseTo(-0.0032, 10); // 提前 1 個月，1/12 年取 0.08
+    expect(claimAdjustmentRate(65 + 2 / 12, 65)).toBeCloseTo(0.0068, 10); // 延後 2 個月，2/12 年取 0.17
     expect(claimAdjustmentRate(59, 65)).toBeCloseTo(-0.2, 10);
   });
 
@@ -80,6 +89,52 @@ describe("延後請領老年年金的增給", () => {
   it("未滿 1 年依實際月數按比例，最多增 20%", () => {
     expect(claimAdjustmentRate(65.5, 65)).toBeCloseTo(0.02, 10);
     expect(claimAdjustmentRate(70, 63)).toBeCloseTo(0.2, 10);
+  });
+});
+
+describe("延後增給從年齡與年資都符合起算", () => {
+  it("70 歲才滿 15 年，不增給", () => {
+    expect(annuityQualifyingAge(15, 70, 65)).toBe(70);
+    expect(calculateLaborInsuranceOldAge(45_800, 15, 70, 65)).toMatchObject({ annuity: 10_649, adjustmentRate: 0 });
+  });
+
+  it("69 歲滿 15 年、70 歲請領，只增給 1 年 4%", () => {
+    expect(calculateLaborInsuranceOldAge(45_800, 16, 70, 65).annuity).toBe(11_813);
+  });
+
+  it("提前請領仍看法定年齡，不受何時滿 15 年影響", () => {
+    expect(claimAdjustmentRate(60, 65)).toBeCloseTo(-0.2, 10);
+    expect(calculateLaborInsuranceOldAge(45_800, 15, 60, 65).annuity).toBe(8_519);
+  });
+});
+
+describe("老年一次金年資", () => {
+  it("60 歲後最多計 5 年", () => {
+    expect(lumpSumYears(14, 70)).toBe(9);
+    expect(calculateLaborInsuranceOldAge(45_800, 14, 70, 65).lumpSum).toBe(412_200);
+    expect(lumpSumYears(14, 65)).toBe(14);
+    expect(lumpSumYears(3, 70)).toBe(3);
+  });
+});
+
+describe("推算出生年次", () => {
+  it("用試算當天的年度", () => {
+    expect(estimateBirthRocYear(65, new Date(2026, 11, 27))).toBe(50);
+    expect(estimateBirthRocYear(65, new Date(2027, 0, 2))).toBe(51);
+  });
+});
+
+describe("退休規劃工具畫面", () => {
+  const planner = read("components/tools/RetirementPlanner.tsx");
+
+  it("年資留空才用預設，填 0 不會被當成沒填", () => {
+    expect(planner).toContain('insuranceYears.trim() === ""');
+    expect(planner).not.toContain("parseInt(insuranceYears) ||");
+  });
+
+  it("註明國保併計與勞退 15 年資格", () => {
+    expect(planner).toContain("沒有納入國保年資併計");
+    expect(planner).toContain("提繳年資滿 15 年才能選月退休金");
   });
 });
 

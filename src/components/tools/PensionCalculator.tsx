@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { calculatePension, projectPension } from "@/lib/calculations/pension";
+import { calculatePension, PENSION_MONTHLY_MIN_YEARS, projectPension } from "@/lib/calculations/pension";
 import { trackEvent } from "@/lib/analytics";
 import { formatMoney } from "@/lib/format";
 
@@ -114,6 +114,11 @@ export function PensionCalculator() {
               <p className="text-sm text-slate-500 mt-2">
                 以平均餘命 24 年（288 個月）概估，實際依退休時勞保局公告之平均餘命計算
               </p>
+              {result.projection.years < PENSION_MONTHLY_MIN_YEARS && (
+                <p className="text-sm text-slate-500 mt-2">
+                  這段提繳未滿 15 年。加上過去已提繳的年資仍未滿 15 年時，只能一次領，上面的金額是把帳戶餘額分攤到每月的估算。
+                </p>
+              )}
             </div>
 
             <div className="space-y-3 text-sm">

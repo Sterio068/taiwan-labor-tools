@@ -5,9 +5,8 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { projectPension } from "@/lib/calculations/pension";
-import { calculateLaborInsuranceOldAge, statutoryClaimAge } from "@/lib/calculations/labor-insurance-old-age";
-import { LABOR_CONSTANTS } from "@/data/constants";
+import { PENSION_MONTHLY_MIN_YEARS, projectPension } from "@/lib/calculations/pension";
+import { calculateLaborInsuranceOldAge, estimateBirthRocYear, statutoryClaimAge } from "@/lib/calculations/labor-insurance-old-age";
 import { findLaborInsuranceBracket } from "@/lib/calculations/bracket-lookup";
 import { formatMoney } from "@/lib/format";
 
@@ -17,6 +16,8 @@ interface RetirementResult {
   laborInsuranceAnnuity: number;
   statutoryAge: number;
   adjustmentRate: number;
+  statutoryAgeUncertain: boolean;
+  pensionYears: number;
   laborInsuranceLumpSum: number | null;
   laborInsuranceLegacyLumpSum: number | null;
   pensionMonthly: number;
@@ -57,7 +58,12 @@ export function RetirementPlanner() {
     setError("");
 
     const defaultYears = Math.max(0, age - 25);
-    const liYears = parseInt(insuranceYears) || defaultYears;
+    // 留空才用預設估算；填 0 就是 0 年
+    const liYears = insuranceYears.trim() === "" ? defaultYears : parseInt(insuranceYears);
+    if (!Number.isFinite(liYears) || liYears < 0) {
+      setError("投保年資須為 0 以上的數字");
+      return;
+    }
     const volRate = parseFloat(voluntaryRate) / 100;
 
     // 勞保投保級距
@@ -65,8 +71,9 @@ export function RetirementPlanner() {
 
     // 勞保老年給付：年資滿 15 年領年金，未滿 15 年領一次金
     const totalLiYears = liYears + (rAge - age);
-    // 用目前年齡推算出生年次，決定法定請領年齡
-    const statutoryAge = statutoryClaimAge(LABOR_CONSTANTS.year - 1911 - age);
+    // 用目前年齡推算出生年次，決定法定請領年齡；民國 46 到 51 年次附近可能差 1 歲
+    const birthRocYear = estimateBirthRocYear(age, new Date());
+    const statutoryAge = statutoryClaimAge(birthRocYear);
     const oldAge = calculateLaborInsuranceOldAge(liBracket, totalLiYears, rAge, statutoryAge);
     const laborInsuranceAnnuity = oldAge.annuity;
 
@@ -85,6 +92,8 @@ export function RetirementPlanner() {
       laborInsuranceAnnuity,
       statutoryAge,
       adjustmentRate: oldAge.adjustmentRate,
+      statutoryAgeUncertain: statutoryClaimAge(birthRocYear - 1) !== statutoryAge,
+      pensionYears: pension.years,
       laborInsuranceLumpSum: oldAge.lumpSum,
       laborInsuranceLegacyLumpSum: oldAge.legacyLumpSum,
       pensionMonthly: pension.monthlyPension,
@@ -228,14 +237,24 @@ export function RetirementPlanner() {
                     <span className="font-extrabold text-brand-600">
                       {result.laborInsuranceLumpSum === null
                         ? `$${formatMoney(result.laborInsuranceAnnuity)}/月`
-                        : "年資未滿 15 年，不能月領"}
+                        : "勞保年資未滿 15 年"}
                     </span>
                   </div>
                   {result.adjustmentRate !== 0 && (
                     <p className="text-xs text-slate-500 pb-2 border-b border-slate-100">
                       {result.adjustmentRate < 0
                         ? `法定請領年齡 ${result.statutoryAge} 歲，提前請領每年減給 4%，已減 ${Math.round(-result.adjustmentRate * 100)}%。減給比例領了之後不會再變更，也可以等到法定年齡再領。`
-                        : `法定請領年齡 ${result.statutoryAge} 歲，延後請領每年增給 4%，最多 20%，已加 ${Math.round(result.adjustmentRate * 100)}%。`}
+                        : `法定請領年齡 ${result.statutoryAge} 歲，從年齡和 15 年年資都符合後起算，延後請領每年增給 4%，最多 20%，已加 ${Math.round(result.adjustmentRate * 100)}%。`}
+                    </p>
+                  )}
+                  {result.statutoryAgeUncertain && (
+                    <p className="text-xs text-slate-500 pb-2 border-b border-slate-100">
+                      法定請領年齡是用目前年齡推算出生年次；今年生日還沒到的人可能差 1 歲，金額約差 4%，請以勞保局核定為準。
+                    </p>
+                  )}
+                  {result.laborInsuranceLumpSum !== null && (
+                    <p className="text-xs text-slate-500 pb-2 border-b border-slate-100">
+                      勞保年資未滿 15 年，但加上國民年金年資滿 15 年的人，65 歲時可以請領勞保老年年金。本工具沒有納入國保年資併計。
                     </p>
                   )}
                   <div className="flex justify-between py-2">
@@ -244,7 +263,7 @@ export function RetirementPlanner() {
                       <span className="text-xs text-slate-400 ml-1">
                         {result.laborInsuranceLumpSum === null
                           ? "(限 2009 年前已有勞保年資者)"
-                          : "(級距 x 年資)"}
+                          : "(級距 x 年資，60 歲後最多計 5 年)"}
                       </span>
                     </span>
                     <span className="font-semibold text-slate-700">
@@ -257,7 +276,7 @@ export function RetirementPlanner() {
               <div>
                 <h3 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-accent-500" />
-                  勞退新制月退
+                  勞退新制個人專戶
                 </h3>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between py-2 border-b border-slate-100">
@@ -279,7 +298,7 @@ export function RetirementPlanner() {
                   </div>
                   <div className="flex justify-between py-2">
                     <span className="text-slate-500">
-                      月退休金
+                      每月分攤估算
                       <span className="text-xs text-slate-400 ml-1">
                         (餘額 / 288 個月)
                       </span>
@@ -288,6 +307,11 @@ export function RetirementPlanner() {
                       ${formatMoney(result.pensionMonthly)}/月
                     </span>
                   </div>
+                  <p className="text-xs text-slate-500">
+                    {result.pensionYears < PENSION_MONTHLY_MIN_YEARS
+                      ? `提繳年資滿 15 年才能選月退休金。從現在到退休只有 ${result.pensionYears} 年，加上過去已提繳的年資仍未滿 15 年時，只能一次領，這裡是把餘額自行分攤到每月的估算。`
+                      : "提繳年資滿 15 年，可以選月退休金或一次領；實際月退金額依勞保局公告的平均餘命與利率計算。"}
+                  </p>
                 </div>
               </div>
             </div>
