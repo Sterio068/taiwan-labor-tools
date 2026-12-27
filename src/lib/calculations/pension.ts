@@ -9,9 +9,13 @@ export interface PensionResult {
   taxBenefit: number;
 }
 
+/** 勞退月退休金需要的最低提繳年資（勞工退休金條例第 24 條）；未滿只能一次領 */
+export const PENSION_MONTHLY_MIN_YEARS = 15;
+
 export interface PensionProjection {
   totalContribution: number;
   estimatedBalance: number;
+  /** 餘額平均分攤的每月金額，只是估算；能不能領月退要看提繳年資是否滿 15 年 */
   monthlyPension: number;
   years: number;
 }

@@ -10,14 +10,34 @@ export function statutoryClaimAge(birthRocYear: number): number {
   return Math.min(65, Math.max(60, 60 + birthRocYear - 46));
 }
 
+/** 依試算當年與目前年齡推算民國出生年次；今年生日還沒到的人，實際年次會早 1 年 */
+export function estimateBirthRocYear(age: number, today: Date): number {
+  return today.getFullYear() - 1911 - age;
+}
+
+/**
+ * 年齡和 15 年年資都符合、可以開始請領全額年金的年齡（假設到請領前都持續加保）。
+ * 延後增給要從這時起算，不是單看法定年齡。
+ */
+export function annuityQualifyingAge(insuredYears: number, claimAge: number, statutoryAge: number): number {
+  return Math.max(statutoryAge, claimAge - (insuredYears - OLD_AGE_ANNUITY_MIN_YEARS));
+}
+
+/** 老年一次金的年資：60 歲以後的保險年資最多計 5 年（勞工保險條例第 59 條） */
+export function lumpSumYears(insuredYears: number, claimAge: number): number {
+  const after60 = Math.min(insuredYears, Math.max(0, claimAge - 60));
+  return insuredYears - after60 + Math.min(5, after60);
+}
+
 /**
  * 提前請領的減給比例（負數）或延後請領的增給比例（正數），例如提前 5 年是 -0.2、延後 5 年是 0.2。
- * 未滿 1 年依實際月數按比例計算，所以 claimAge 可以帶小數，例如 62 歲 9 個月是 62.75。
+ * 未滿 1 年依實際月數按比例計算，年數取到小數第二位（勞工保險條例施行細則第 45、79 條），所以 claimAge 可以帶小數，例如 62 歲 9 個月是 62.75。
  */
-export function claimAdjustmentRate(claimAge: number, statutoryAge: number): number {
-  const months = Math.round((claimAge - statutoryAge) * 12);
+export function claimAdjustmentRate(claimAge: number, qualifyingAge: number): number {
+  const months = Math.round((claimAge - qualifyingAge) * 12);
   const counted = Math.min(CLAIM_ADJUSTMENT_MAX_MONTHS, Math.max(-CLAIM_ADJUSTMENT_MAX_MONTHS, months));
-  return (counted * CLAIM_ADJUSTMENT_PER_YEAR) / 12;
+  const years = (Math.sign(counted) * Math.round((Math.abs(counted) * 100) / 12)) / 100;
+  return years * CLAIM_ADJUSTMENT_PER_YEAR;
 }
 
 export interface LaborInsuranceOldAge {
@@ -48,9 +68,13 @@ export function calculateLaborInsuranceOldAge(
   statutoryAge = 65,
 ): LaborInsuranceOldAge {
   if (insuredYears < OLD_AGE_ANNUITY_MIN_YEARS) {
-    return { annuity: 0, adjustmentRate: 0, lumpSum: Math.round(insuredSalary * insuredYears), legacyLumpSum: null };
+    return { annuity: 0, adjustmentRate: 0, lumpSum: Math.round(insuredSalary * lumpSumYears(insuredYears, claimAge)), legacyLumpSum: null };
   }
-  const adjustmentRate = claimAdjustmentRate(claimAge, statutoryAge);
+  // 還沒到法定年齡就請領看提前多久；到了法定年齡後，從年齡與年資都符合起算延後多久
+  const adjustmentRate = claimAdjustmentRate(
+    claimAge,
+    claimAge < statutoryAge ? statutoryAge : annuityQualifyingAge(insuredYears, claimAge, statutoryAge),
+  );
   return {
     annuity: Math.round(insuredSalary * insuredYears * 0.0155 * (1 + adjustmentRate)),
     adjustmentRate,
