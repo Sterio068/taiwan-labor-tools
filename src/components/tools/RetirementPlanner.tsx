@@ -280,6 +280,11 @@ export function RetirementPlanner() {
                         : `法定請領年齡 ${result.statutoryAge} 歲，從年齡和 15 年年資都符合後起算，延後請領每年增給 4%，最多 20%，已加 ${Math.round(result.adjustmentRate * 100)}%。`}
                     </p>
                   )}
+                  {result.laborInsuranceLumpSum === null && result.retireAge > result.statutoryAge && (
+                    <p className="text-xs text-slate-500 pb-2 border-b border-slate-100">
+                      延後請領的加給比例假設你持續加保；曾中斷加保的人，實際加給可能較高，請以勞保局核定為準。
+                    </p>
+                  )}
                   {result.statutoryAgeUncertain && (
                     <p className="text-xs text-slate-500 pb-2 border-b border-slate-100">
                       法定請領年齡是用目前年齡推算出生年次；今年生日還沒到的人可能差 1 歲，金額約差 4%，請以勞保局核定為準。
