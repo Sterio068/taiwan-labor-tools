@@ -162,6 +162,11 @@ describe("退休規劃工具畫面", () => {
     expect(planner).toContain("parseInt(currentAge) > 60 && (");
   });
 
+  it("延後請領年金一律註明加給比例假設持續加保，不看有沒有填 60 歲後年資", () => {
+    expect(planner).toContain("延後請領的加給比例假設你持續加保");
+    expect(planner).toContain("{result.laborInsuranceLumpSum === null && result.retireAge > result.statutoryAge && (");
+  });
+
   it("勞退試算的主要結果和複製文字都叫每月分攤估算", () => {
     const pension = read("components/tools/PensionCalculator.tsx");
     expect(pension).not.toContain("預估每月退休金");
