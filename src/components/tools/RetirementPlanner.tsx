@@ -6,7 +6,8 @@ import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { projectPension } from "@/lib/calculations/pension";
-import { calculateLaborInsuranceOldAge } from "@/lib/calculations/labor-insurance-old-age";
+import { calculateLaborInsuranceOldAge, statutoryClaimAge } from "@/lib/calculations/labor-insurance-old-age";
+import { LABOR_CONSTANTS } from "@/data/constants";
 import { findLaborInsuranceBracket } from "@/lib/calculations/bracket-lookup";
 import { formatMoney } from "@/lib/format";
 
@@ -14,6 +15,8 @@ interface RetirementResult {
   laborInsuranceBracket: number;
   laborInsuranceYears: number;
   laborInsuranceAnnuity: number;
+  statutoryAge: number;
+  adjustmentRate: number;
   laborInsuranceLumpSum: number | null;
   laborInsuranceLegacyLumpSum: number | null;
   pensionMonthly: number;
@@ -62,7 +65,9 @@ export function RetirementPlanner() {
 
     // 勞保老年給付：年資滿 15 年領年金，未滿 15 年領一次金
     const totalLiYears = liYears + (rAge - age);
-    const oldAge = calculateLaborInsuranceOldAge(liBracket, totalLiYears, rAge);
+    // 用目前年齡推算出生年次，決定法定請領年齡
+    const statutoryAge = statutoryClaimAge(LABOR_CONSTANTS.year - 1911 - age);
+    const oldAge = calculateLaborInsuranceOldAge(liBracket, totalLiYears, rAge, statutoryAge);
     const laborInsuranceAnnuity = oldAge.annuity;
 
     // 勞退新制月退
@@ -78,6 +83,8 @@ export function RetirementPlanner() {
       laborInsuranceBracket: liBracket,
       laborInsuranceYears: totalLiYears,
       laborInsuranceAnnuity,
+      statutoryAge,
+      adjustmentRate: oldAge.adjustmentRate,
       laborInsuranceLumpSum: oldAge.lumpSum,
       laborInsuranceLegacyLumpSum: oldAge.legacyLumpSum,
       pensionMonthly: pension.monthlyPension,
@@ -224,6 +231,11 @@ export function RetirementPlanner() {
                         : "年資未滿 15 年，不能月領"}
                     </span>
                   </div>
+                  {result.adjustmentRate !== 0 && (
+                    <p className="text-xs text-slate-500 pb-2 border-b border-slate-100">
+                      {`法定請領年齡 ${result.statutoryAge} 歲，提前請領每年減給 4%，已減 ${Math.round(Math.abs(result.adjustmentRate) * 100)}%。減給比例領了之後不會再變更，也可以等到法定年齡再領。`}
+                    </p>
+                  )}
                   <div className="flex justify-between py-2">
                     <span className="text-slate-500">
                       {result.laborInsuranceLumpSum === null ? "一次請領老年給付" : "老年一次金"}
