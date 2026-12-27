@@ -107,7 +107,7 @@ export function PensionCalculator() {
         <>
           <Card>
             <div className="text-center mb-8 pb-6 border-b border-slate-100">
-              <p className="text-sm text-slate-500 mb-1">預估每月退休金</p>
+              <p className="text-sm text-slate-500 mb-1">每月分攤估算</p>
               <p className="text-4xl md:text-5xl font-extrabold text-brand-600">
                 ${formatMoney(result.projection.monthlyPension)}
               </p>
@@ -168,7 +168,7 @@ export function PensionCalculator() {
               <button
                 type="button"
                 onClick={() => {
-                  navigator.clipboard.writeText(`勞退退休金試算\n預估每月退休金: $${formatMoney(result.projection.monthlyPension)}\n退休時帳戶預估金額: $${formatMoney(result.projection.estimatedBalance)}`);
+                  navigator.clipboard.writeText(`勞退退休金試算\n每月分攤估算: $${formatMoney(result.projection.monthlyPension)}\n退休時帳戶預估金額: $${formatMoney(result.projection.estimatedBalance)}`);
                   trackEvent("tool_result_copied", { tool_id: "pension" });
                 }}
                 className="text-sm text-slate-500 hover:text-brand-600 transition-colors"

@@ -6,7 +6,7 @@ import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PENSION_MONTHLY_MIN_YEARS, projectPension } from "@/lib/calculations/pension";
-import { calculateLaborInsuranceOldAge, estimateBirthRocYear, statutoryClaimAge } from "@/lib/calculations/labor-insurance-old-age";
+import { calculateLaborInsuranceOldAge, estimateBirthRocYear, parseWholeYears, statutoryClaimAge } from "@/lib/calculations/labor-insurance-old-age";
 import { findLaborInsuranceBracket } from "@/lib/calculations/bracket-lookup";
 import { formatMoney } from "@/lib/format";
 
@@ -17,6 +17,7 @@ interface RetirementResult {
   statutoryAge: number;
   adjustmentRate: number;
   statutoryAgeUncertain: boolean;
+  assumesContinuousAfter60: boolean;
   pensionYears: number;
   laborInsuranceLumpSum: number | null;
   laborInsuranceLegacyLumpSum: number | null;
@@ -32,6 +33,7 @@ export function RetirementPlanner() {
   const [currentAge, setCurrentAge] = useState("");
   const [salary, setSalary] = useState("");
   const [insuranceYears, setInsuranceYears] = useState("");
+  const [yearsAfter60, setYearsAfter60] = useState("");
   const [voluntaryRate, setVoluntaryRate] = useState("0");
   const [retireAge, setRetireAge] = useState("65");
   const [result, setResult] = useState<RetirementResult | null>(null);
@@ -41,6 +43,9 @@ export function RetirementPlanner() {
     const age = parseInt(currentAge);
     const sal = parseInt(salary);
     const rAge = parseInt(retireAge);
+
+    // 先清掉上一次的結果，驗證沒過時才不會留著舊數字
+    setResult(null);
 
     if (!age || age < 18 || age > 70) {
       setError("年齡須介於 18 至 70 歲之間");
@@ -59,9 +64,16 @@ export function RetirementPlanner() {
 
     const defaultYears = Math.max(0, age - 25);
     // 留空才用預設估算；填 0 就是 0 年
-    const liYears = insuranceYears.trim() === "" ? defaultYears : parseInt(insuranceYears);
-    if (!Number.isFinite(liYears) || liYears < 0) {
-      setError("投保年資須為 0 以上的數字");
+    const liYears = insuranceYears.trim() === "" ? defaultYears : parseWholeYears(insuranceYears);
+    if (liYears === null) {
+      setError("投保年資請填 0 以上的整數年，未滿 1 年的部分不用填");
+      return;
+    }
+    // 滿 60 歲後曾中斷加保的人，實際年資會比年齡推算的少
+    const askAfter60 = age > 60 && yearsAfter60.trim() !== "";
+    const after60Now = askAfter60 ? parseWholeYears(yearsAfter60) : undefined;
+    if (after60Now === null || (after60Now !== undefined && after60Now > Math.min(liYears, age - 60))) {
+      setError(`60 歲後已加保年資請填 0 到 ${Math.min(liYears, age - 60)} 的整數年`);
       return;
     }
     const volRate = parseFloat(voluntaryRate) / 100;
@@ -74,7 +86,13 @@ export function RetirementPlanner() {
     // 用目前年齡推算出生年次，決定法定請領年齡；民國 46 到 51 年次附近可能差 1 歲
     const birthRocYear = estimateBirthRocYear(age, new Date());
     const statutoryAge = statutoryClaimAge(birthRocYear);
-    const oldAge = calculateLaborInsuranceOldAge(liBracket, totalLiYears, rAge, statutoryAge);
+    const oldAge = calculateLaborInsuranceOldAge(
+      liBracket,
+      totalLiYears,
+      rAge,
+      statutoryAge,
+      after60Now === undefined ? undefined : after60Now + (rAge - age),
+    );
     const laborInsuranceAnnuity = oldAge.annuity;
 
     // 勞退新制月退
@@ -93,6 +111,7 @@ export function RetirementPlanner() {
       statutoryAge,
       adjustmentRate: oldAge.adjustmentRate,
       statutoryAgeUncertain: statutoryClaimAge(birthRocYear - 1) !== statutoryAge,
+      assumesContinuousAfter60: age > 60 && after60Now === undefined,
       pensionYears: pension.years,
       laborInsuranceLumpSum: oldAge.lumpSum,
       laborInsuranceLegacyLumpSum: oldAge.legacyLumpSum,
@@ -151,8 +170,22 @@ export function RetirementPlanner() {
             value={insuranceYears}
             onChange={(e) => setInsuranceYears(e.target.value)}
             min="0"
-            hint="留空則以（目前年齡 - 25）估算"
+            step="1"
+            hint="只填整年，留空則以（目前年齡 - 25）估算"
           />
+          {parseInt(currentAge) > 60 && (
+            <Input
+              label="60 歲後已加保年資（選填）"
+              type="number"
+              placeholder="例：1"
+              suffix="年"
+              value={yearsAfter60}
+              onChange={(e) => setYearsAfter60(e.target.value)}
+              min="0"
+              step="1"
+              hint="60 歲後曾中斷加保才需要填，只填整年；留空則假設 60 歲後都持續加保"
+            />
+          )}
           <Select
             label="勞退自提比例"
             options={[
@@ -255,6 +288,11 @@ export function RetirementPlanner() {
                   {result.laborInsuranceLumpSum !== null && (
                     <p className="text-xs text-slate-500 pb-2 border-b border-slate-100">
                       勞保年資未滿 15 年，但加上國民年金年資滿 15 年的人，65 歲時可以請領勞保老年年金。本工具沒有納入國保年資併計。
+                    </p>
+                  )}
+                  {result.assumesContinuousAfter60 && (
+                    <p className="text-xs text-slate-500 pb-2 border-b border-slate-100">
+                      下面的一次領金額假設 60 歲後都持續加保；曾中斷的人請填「60 歲後已加保年資」再試算。
                     </p>
                   )}
                   <div className="flex justify-between py-2">
