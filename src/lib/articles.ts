@@ -53,7 +53,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "insurance",
     keywords: ["勞保", "國保", "農保", "社會保險", "投保資格", "保險比較"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-27",
     readingMinutes: 7,
   },
   {
@@ -255,6 +255,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "pension",
     keywords: ["舊制勞退", "新制勞退", "退休金比較", "勞退制度", "退休金怎麼算"],
     publishedAt: "2026-04-07",
+    updatedAt: "2026-12-27",
     readingMinutes: 7,
   },
   {
@@ -348,6 +349,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "severance",
     keywords: ["資遣費退職金", "退職金差別", "離職金", "資遣費退職金比較"],
     publishedAt: "2026-04-09",
+    updatedAt: "2026-12-27",
     readingMinutes: 6,
   },
   {

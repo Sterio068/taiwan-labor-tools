@@ -59,7 +59,7 @@ export default function YearEndBonusTaxPage() {
       </h1>
       <p className="text-slate-500 mb-8">
         輸入年終獎金、健保投保金額與今年已領獎金，試算預扣所得稅與二代健保補充保費後的實際入帳金額。
-        {`所得稅起扣點依財政部公告，目前採 ${LABOR_CONSTANTS.nonFixedSalaryWithholdingThresholdYear - 1911} 年度 ${formatMoney(LABOR_CONSTANTS.nonFixedSalaryWithholdingThreshold)} 元（財政部公告新年度數字後更新）。`}
+        {`所得稅起扣點依財政部公告，目前採 ${LABOR_CONSTANTS.nonFixedSalaryWithholdingThresholdYear - 1911} 年度 ${formatMoney(LABOR_CONSTANTS.nonFixedSalaryWithholdingThreshold)} 元。`}
       </p>
 
       <YearEndBonusTaxCalculator />

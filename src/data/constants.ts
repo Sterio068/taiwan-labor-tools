@@ -87,10 +87,10 @@ export const LABOR_CONSTANTS = {
 
   // 非每月給付之薪資（年終、三節獎金）扣繳：薪資所得扣繳辦法第 6、7 條
   // 單次給付達「薪資所得扣繳稅額表」無配偶及受扶養親屬者之起扣點，按給付額扣取 5%
-  // 起扣點每年由財政部公告；116 年度數字尚未查得官方公告，暫用 115 年度 90,501 元
+  // 起扣點每年由財政部公告；116 年度表（賦稅署 2026-12-09 公布）為 90,501 元，與 115 年度相同
   nonFixedSalaryWithholdingRate: 0.05,
   nonFixedSalaryWithholdingThreshold: 90_501,
-  nonFixedSalaryWithholdingThresholdYear: 2026,
+  nonFixedSalaryWithholdingThresholdYear: 2027,
 
   // 就業保險失業給付（就業保險法第 16 條、第 19 條之 1）
   unemploymentBenefitRate: 0.6,
