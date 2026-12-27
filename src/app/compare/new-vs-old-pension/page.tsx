@@ -9,7 +9,7 @@ import { PAGE_SOURCES } from "@/data/page-sources";
 import { buildPageMetadata, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "勞退新制 vs 舊制：差在哪？該怎麼選？2026 最新對照",
+  title: "勞退新制 vs 舊制：差在哪？該怎麼選？2027 最新對照",
   description:
     "勞退新制與舊制差在哪裡？2005 年 7 月 1 日上路的新制與舊制有什麼不同？從適用對象、提繳方式、可攜性、年資累積到領取條件，一次看懂兩種勞退制度的完整差異。",
   keywords: [
@@ -161,7 +161,7 @@ export default function NewVsOldPensionPage() {
       <p className="text-lg text-slate-600 leading-relaxed mb-10">
         台灣勞工退休金制度以 <strong>2005 年 7 月 1 日</strong> 為分水嶺：之前是「勞基法舊制」，之後改採「勞退新制」。
         兩者在適用對象、提繳方式、可攜性、請領條件上差異巨大，有人還可能同時擁有兩種制度。
-        這份 2026 最新對照表幫你看懂每一項差異。
+        這份 2027 最新對照表幫你看懂每一項差異。
       </p>
 
       {/* 比較表 */}

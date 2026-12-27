@@ -13,9 +13,9 @@ import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
 import { RateYearNotice } from "@/components/tools/RateYearNotice";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "投保級距查詢 — 2026 勞保/健保/勞退級距表",
+  title: "投保級距查詢 — 2027 勞保/健保/勞退級距表",
   description:
-    "輸入月薪，一次查出勞保投保級距、健保投保級距與勞退提繳級距。附完整級距對照表，2026 最新資料。",
+    "輸入月薪，一次查出勞保投保級距、健保投保級距與勞退提繳級距。附完整級距對照表，2027 最新資料。",
   keywords: ["勞保級距表", "投保級距", "健保級距", "勞退級距", "投保薪資分級表"],
   path: "/tools/insurance-bracket",
 });

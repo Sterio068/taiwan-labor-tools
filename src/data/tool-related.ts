@@ -11,9 +11,9 @@ export interface RelatedLink {
 
 export const TOOL_RELATED_ARTICLES: Record<string, RelatedLink[]> = {
   salary: [
-    { label: "2026 薪資單完全解讀：每一項扣款是什麼？", href: "/articles/salary-slip-explained" },
-    { label: "月薪 42,000 實領多少？2026 級距與扣款試算", href: "/articles/insurance-deduction-examples" },
-    { label: "2026 薪資報稅完全指南：稅級表、扣除額、節稅方法", href: "/articles/salary-tax-guide-2026" },
+    { label: "2027 薪資單完全解讀：每一項扣款是什麼？", href: "/articles/salary-slip-explained" },
+    { label: "月薪 42,000 實領多少？2027 級距與扣款試算", href: "/articles/insurance-deduction-examples" },
+    { label: "2027 薪資報稅完全指南：稅級表、扣除額、節稅方法", href: "/articles/salary-tax-guide-2026" },
     { label: "最低工資 30,900：2027 新制影響", href: "/minimum-wage" },
   ],
   overtime: [
@@ -30,12 +30,12 @@ export const TOOL_RELATED_ARTICLES: Record<string, RelatedLink[]> = {
     { label: "離職要提前幾天？預告期完整規定", href: "/articles/resignation-notice" },
   ],
   "annual-leave": [
-    { label: "2026 特休假完整攻略：年資對照＋未休折算", href: "/articles/annual-leave-2026" },
+    { label: "2027 特休假完整攻略：年資對照＋未休折算", href: "/articles/annual-leave-2026" },
     { label: "病假扣薪合法嗎？各假別薪資規定", href: "/articles/sick-leave-pay" },
   ],
   "insurance-premium": [
     { label: "勞保 vs 國保 vs 農保：差在哪一次搞懂", href: "/articles/labor-insurance-comparison" },
-    { label: "2026 勞保投保級距怎麼看？投保薪資低報檢查", href: "/articles/labor-nhi-bracket-guide" },
+    { label: "2027 勞保投保級距怎麼看？投保薪資低報檢查", href: "/articles/labor-nhi-bracket-guide" },
     { label: "沒幫我保勞保怎麼辦？檢舉管道與自救", href: "/articles/no-labor-insurance" },
     { label: "二代健保補充保費完全攻略", href: "/articles/nhi-supplement-premium" },
   ],
@@ -55,13 +55,13 @@ export const TOOL_RELATED_ARTICLES: Record<string, RelatedLink[]> = {
     { label: "過勞認定標準與職災申請", href: "/articles/overwork-karoshi" },
   ],
   "insurance-bracket": [
-    { label: "2026 勞保投保級距怎麼看？投保薪資低報檢查", href: "/articles/labor-nhi-bracket-guide" },
+    { label: "2027 勞保投保級距怎麼看？投保薪資低報檢查", href: "/articles/labor-nhi-bracket-guide" },
     { label: "沒幫我保勞保怎麼辦？檢舉管道與自救", href: "/articles/no-labor-insurance" },
     { label: "自由接案者怎麼保勞保？工會投保指南", href: "/articles/freelancer-insurance" },
   ],
   bonus: [
     { label: "年終獎金是法定的嗎？", href: "/articles/year-end-bonus" },
-    { label: "2026 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
+    { label: "2027 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
   ],
   "notice-period": [
     { label: "離職要提前幾天？預告期完整規定", href: "/articles/resignation-notice" },
@@ -73,7 +73,7 @@ export const TOOL_RELATED_ARTICLES: Record<string, RelatedLink[]> = {
     { label: "試用期的 5 個法律真相", href: "/articles/probation-rights" },
   ],
   "salary-compare": [
-    { label: "2026 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
+    { label: "2027 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
     { label: "競業禁止條款合法嗎？", href: "/articles/non-compete-clause" },
   ],
   "dispute-checker": [
@@ -92,12 +92,12 @@ export const TOOL_RELATED_ARTICLES: Record<string, RelatedLink[]> = {
   "nhi-supplement": [
     { label: "二代健保補充保費完全攻略", href: "/articles/nhi-supplement-premium" },
     { label: "年終獎金是法定的嗎？", href: "/articles/year-end-bonus" },
-    { label: "2026 勞保投保級距怎麼看？投保薪資低報檢查", href: "/articles/labor-nhi-bracket-guide" },
+    { label: "2027 勞保投保級距怎麼看？投保薪資低報檢查", href: "/articles/labor-nhi-bracket-guide" },
   ],
   "year-end-bonus-tax": [
     { label: "年終獎金是法定的嗎？", href: "/articles/year-end-bonus" },
     { label: "二代健保補充保費完全攻略", href: "/articles/nhi-supplement-premium" },
-    { label: "2026 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
+    { label: "2027 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
   ],
   "unemployment-benefit": [
     { label: "失業給付怎麼領？資格金額期限全解析", href: "/articles/unemployment-benefits" },

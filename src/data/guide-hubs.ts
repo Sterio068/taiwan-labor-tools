@@ -21,7 +21,7 @@ export interface GuideHub {
 export const GUIDE_HUBS: GuideHub[] = [
   {
     slug: "salary",
-    title: "台灣薪資完全指南 2026",
+    title: "台灣薪資完全指南 2027",
     shortTitle: "薪資與實領",
     description: "實領薪水、薪資單、最低工資、勞健保扣款與報稅一次整理。",
     emoji: "💰",
@@ -34,13 +34,13 @@ export const GUIDE_HUBS: GuideHub[] = [
       { title: "投保級距查詢", href: "/tools/insurance-bracket", description: "查勞保、健保、勞退級距" },
     ],
     articles: [
-      { title: "2026 薪資單完全解讀", href: "/articles/salary-slip-explained" },
+      { title: "2027 薪資單完全解讀", href: "/articles/salary-slip-explained" },
       { title: "最低工資 30,900：2027 新制影響", href: "/minimum-wage" },
       { title: "勞健保自付額與實領速查表（月薪 30,900～60,000）", href: "/articles/insurance-deduction-examples" },
-      { title: "2026 勞健保投保級距對照", href: "/articles/labor-nhi-bracket-guide" },
+      { title: "2027 勞健保投保級距對照", href: "/articles/labor-nhi-bracket-guide" },
       { title: "勞退自提 6% 值得嗎？", href: "/articles/pension-voluntary" },
       { title: "減薪合法嗎？", href: "/articles/salary-cut-rights" },
-      { title: "2026 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
+      { title: "2027 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
     ],
     steps: ["先確認月薪與固定津貼", "查投保級距", "核對勞健保扣款", "確認勞退 6% 沒被扣薪", "保存薪資單與轉帳紀錄"],
     faqs: [
@@ -50,7 +50,7 @@ export const GUIDE_HUBS: GuideHub[] = [
   },
   {
     slug: "overtime",
-    title: "加班費與工時指南 2026",
+    title: "加班費與工時指南 2027",
     shortTitle: "加班費與工時",
     description: "平日、休息日、國定假日、責任制與工時上限完整整理。",
     emoji: "⏱️",
@@ -79,7 +79,7 @@ export const GUIDE_HUBS: GuideHub[] = [
   },
   {
     slug: "severance",
-    title: "離職資遣指南 2026",
+    title: "離職資遣指南 2027",
     shortTitle: "資遣與離職",
     description: "資遣費、預告期、非自願離職證明、失業給付與自救流程。",
     emoji: "📋",
@@ -108,7 +108,7 @@ export const GUIDE_HUBS: GuideHub[] = [
   },
   {
     slug: "leave",
-    title: "特休與請假指南 2026",
+    title: "特休與請假指南 2027",
     shortTitle: "特休與請假",
     description: "特休、病假、事假、產假、育嬰留停與未休折現。",
     emoji: "🏖️",
@@ -121,7 +121,7 @@ export const GUIDE_HUBS: GuideHub[] = [
       { title: "薪資明細計算機", href: "/tools/salary" },
     ],
     articles: [
-      { title: "2026 特休假完整攻略", href: "/articles/annual-leave-2026" },
+      { title: "2027 特休假完整攻略", href: "/articles/annual-leave-2026" },
 
       { title: "公司拒絕特休怎麼辦？", href: "/articles/annual-leave-refused" },
       { title: "病假扣薪合法嗎？", href: "/articles/sick-leave-pay" },
@@ -138,7 +138,7 @@ export const GUIDE_HUBS: GuideHub[] = [
   },
   {
     slug: "insurance",
-    title: "勞健保與勞退攻略 2026",
+    title: "勞健保與勞退攻略 2027",
     shortTitle: "勞健保與勞退",
     description: "勞保、健保、勞退、投保級距、補充保費與低報檢查。",
     emoji: "🛡️",
@@ -152,7 +152,7 @@ export const GUIDE_HUBS: GuideHub[] = [
     ],
     articles: [
       { title: "勞保 vs 國保 vs 農保", href: "/articles/labor-insurance-comparison" },
-      { title: "2026 勞保投保級距怎麼看？", href: "/articles/labor-nhi-bracket-guide" },
+      { title: "2027 勞保投保級距怎麼看？", href: "/articles/labor-nhi-bracket-guide" },
       { title: "勞退 6% 是什麼？", href: "/articles/pension-voluntary" },
       { title: "沒幫我保勞保怎麼辦？", href: "/articles/no-labor-insurance" },
       { title: "二代健保補充保費完全攻略", href: "/articles/nhi-supplement-premium" },
@@ -167,7 +167,7 @@ export const GUIDE_HUBS: GuideHub[] = [
   },
   {
     slug: "disputes",
-    title: "勞資爭議與申訴指南 2026",
+    title: "勞資爭議與申訴指南 2027",
     shortTitle: "勞資爭議",
     description: "欠薪、違法加班、未投保、霸凌、調解與勞動檢查流程。",
     emoji: "⚖️",

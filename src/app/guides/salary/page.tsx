@@ -11,12 +11,12 @@ import { LABOR_CONSTANTS } from "@/data/constants";
 import { formatMoney } from "@/lib/format";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "台灣薪資完全指南 2026｜實領計算、扣款、報稅、年終一次搞懂",
+  title: "台灣薪資完全指南 2027｜實領計算、扣款、報稅、年終一次搞懂",
   description:
     "從月薪如何算實領、勞健保扣多少、薪資所得稅計算、年終獎金到加班費規則，台灣上班族薪資相關知識完整整理，含免費計算工具與法規解析。",
   keywords: [
     "薪資指南", "薪水計算", "實領薪水", "月薪計算", "薪資所得稅", "勞健保扣款",
-    "2026薪資", "台灣薪資", "薪水明細", "加班費"
+    "2027薪資", "台灣薪資", "薪水明細", "加班費"
   ],
   path: "/guides/salary",
 });
@@ -59,10 +59,10 @@ const SALARY_TOOLS = [
 ];
 
 const SALARY_ARTICLES = [
-  { title: "2026 薪資單完全解讀", href: "/articles/salary-slip-explained" },
+  { title: "2027 薪資單完全解讀", href: "/articles/salary-slip-explained" },
   { title: "實領速查表：月薪 30,900～60,000 各扣多少", href: "/articles/insurance-deduction-examples" },
-  { title: "2026 勞健保投保級距對照表", href: "/articles/labor-nhi-bracket-guide" },
-  { title: "2026 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
+  { title: "2027 勞健保投保級距對照表", href: "/articles/labor-nhi-bracket-guide" },
+  { title: "2027 薪資報稅完全指南", href: "/articles/salary-tax-guide-2026" },
   { title: "最低工資 30,900：2027 新制影響", href: "/minimum-wage" },
   { title: "加班費速查表：平日、休息日、國定假日", href: "/articles/overtime-pay-guide" },
   { title: "責任制加班合法嗎？", href: "/articles/exempt-employee" },
@@ -99,22 +99,22 @@ export default function SalaryGuidePage() {
 
       <header className="mb-10">
         <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 leading-tight">
-          台灣薪資完全指南 2026
+          台灣薪資完全指南 2027
         </h1>
         <p className="text-lg text-slate-600 leading-relaxed">
           從月薪實領到報稅、加班費、年終，一次搞懂台灣上班族的薪資知識。
-          6 個免費計算工具與精選深度文章，依據 2026 年勞基法、勞保局與健保署公告的費率。
+          6 個免費計算工具與精選深度文章，依據 2027 年適用的勞基法、勞保局與健保署公告的費率。
         </p>
       </header>
 
       {/* 核心數字區塊 */}
       <section className="grid grid-cols-3 gap-3 md:gap-6 mb-10">
         <div className="bg-brand-50 rounded-[12px] p-4 md:p-6 text-center">
-          <div className="text-xs md:text-sm text-brand-700 mb-1">2026 月薪基本工資</div>
+          <div className="text-xs md:text-sm text-brand-700 mb-1">2027 月薪最低工資</div>
           <div className="text-xl md:text-3xl font-extrabold text-brand-900">${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)}</div>
         </div>
         <div className="bg-brand-50 rounded-[12px] p-4 md:p-6 text-center">
-          <div className="text-xs md:text-sm text-brand-700 mb-1">2026 時薪基本工資</div>
+          <div className="text-xs md:text-sm text-brand-700 mb-1">2027 時薪最低工資</div>
           <div className="text-xl md:text-3xl font-extrabold text-brand-900">${LABOR_CONSTANTS.minimumHourlyWage}</div>
         </div>
         <div className="bg-brand-50 rounded-[12px] p-4 md:p-6 text-center">

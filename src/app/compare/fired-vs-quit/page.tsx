@@ -9,7 +9,7 @@ import { PAGE_SOURCES } from "@/data/page-sources";
 import { buildPageMetadata, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "被資遣 vs 自願離職：差別與影響完整比較｜2026 勞工權益",
+  title: "被資遣 vs 自願離職：差別與影響完整比較｜2027 勞工權益",
   description:
     "被資遣跟自願離職差在哪？資遣費、預告期、失業給付、非自願離職證明怎麼算？一次看懂兩種離職方式的法律差異，避開老闆誘你自己寫辭職書的陷阱。",
   keywords: [

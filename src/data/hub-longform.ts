@@ -100,7 +100,7 @@ export const HUB_LONGFORM: Record<string, GuideLongform> = {
   "/questions": {
     sections: [
       {
-        heading: "最常被查的 2026 數字",
+        heading: "最常被查的 2027 數字",
         paragraphs: ["下面是熱門問題背後最常用到的數字，每一項都可以點進文章或工具看完整算法："],
         bullets: [
           "最低工資：2027 年 1 月 1 日起月薪 30,900 元、時薪 205 元（行政院 115 年 10 月 1 日院會通過）。",

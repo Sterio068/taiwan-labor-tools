@@ -214,7 +214,7 @@ const annualLeave: ToolExplainerContent = {
     "薪資單上每年特休未休天數與折發金額的紀錄（勞基法第 38 條第 5 項要求雇主書面通知）。",
   ],
   readNext: [
-    { label: "2026 特休天數表與排休規則", href: "/articles/annual-leave-2026" },
+    { label: "2027 特休天數表與排休規則", href: "/articles/annual-leave-2026" },
     { label: "特休被拒怎麼辦", href: "/articles/annual-leave-refused" },
     { label: "請假與特休完整指南", href: "/guides/leave" },
   ],

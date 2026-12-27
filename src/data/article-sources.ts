@@ -94,6 +94,12 @@ const articleSourceOverrides: Record<string, ArticleSource[]> = {
     { label: "勞工保險投保薪資分級表", url: "https://www.bli.gov.tw/0100493.html", description: "勞保投保薪資級距與保費計算基礎。" },
     { label: "健保投保金額分級表", url: "https://www.nhi.gov.tw/ch/cp-19421-f9533-2569-1.html", description: "健保投保金額級距與一般保費計算基礎。" },
   ],
+  "salary-tax-guide-2026": [
+    { label: "財政部臺北國稅局：綜合所得稅適用稅率", url: "https://www.ntbt.gov.tw/multiplehtml/1b82b380e1a34de9afd204d39b007db2", description: "115 至 116 年度的課稅級距、稅率與累進差額。" },
+    { label: "財政部臺北國稅局：未成年子女免稅額與社會保險費新規定", url: "https://www.ntbt.gov.tw/singlehtml/41ae3594197f4f69b47753ce08188516?cntId=87c980537570418490d94eddfaa830f3", description: "115 年度起未成年子女免稅額 151,500 元，勞保等社會保險費不受 24,000 元列舉上限限制。" },
+    { label: "財政部稅務入口網：房屋租金支出特別扣除", url: "https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/exemption-scope/filling/mMbJabb", description: "每戶 180,000 元的適用條件與排富規定。" },
+    { label: "財政部稅務入口網：長期照顧特別扣除", url: "https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/exemption-scope/filling/Q93kjbx", description: "每人 180,000 元的適用條件與排富規定。" },
+  ],
   "annual-leave-2026": [
     { label: "勞動基準法第 38 條", url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=38", description: "特休天數、由勞工排定、遞延與未休工資的發給。" },
     { label: "勞動基準法施行細則第 24 條", url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&flno=24", description: "特休的年資計算與雇主告知義務。" },

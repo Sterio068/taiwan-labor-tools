@@ -10,12 +10,12 @@ import { buildPageMetadata, faqSchema, SITE_URL, SITE_NAME } from "@/lib/seo";
 import { formatMoney } from "@/lib/format";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "勞健保完全攻略 2026｜費率、級距、給付、眷屬加保一次搞懂",
+  title: "勞健保完全攻略 2027｜費率、級距、給付、眷屬加保一次搞懂",
   description:
     "台灣勞健保制度完整說明：費率 13% 與 5.17%、投保級距計算原理、各項給付項目、眷屬加保策略、雇主低報檢舉管道，含免費保費試算工具。",
   keywords: [
     "勞健保", "勞保費率", "健保費率", "投保級距", "二代健保",
-    "眷屬加保", "勞保給付", "2026勞健保", "勞保級距表", "健保補充保費",
+    "眷屬加保", "勞保給付", "2027勞健保", "勞保級距表", "健保補充保費",
   ],
   path: "/guides/insurance",
 });
@@ -56,7 +56,7 @@ const INSURANCE_TOOLS = [
 
 const INSURANCE_ARTICLES = [
   { title: "勞保 vs 國保 vs 農保差在哪？", href: "/articles/labor-insurance-comparison" },
-  { title: "2026 勞保投保級距怎麼看？", href: "/articles/labor-nhi-bracket-guide" },
+  { title: "2027 勞保投保級距怎麼看？", href: "/articles/labor-nhi-bracket-guide" },
   { title: "勞退 6% 可以從薪水扣嗎？", href: "/articles/pension-voluntary" },
   { title: "沒幫我保勞保怎麼辦？檢舉流程", href: "/articles/no-labor-insurance" },
   { title: "二代健保補充保費完全攻略", href: "/articles/nhi-supplement-premium" },
@@ -93,11 +93,11 @@ export default function InsuranceGuidePage() {
 
       <header className="mb-10">
         <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 leading-tight">
-          勞健保完全攻略 2026
+          勞健保完全攻略 2027
         </h1>
         <p className="text-lg text-slate-600 leading-relaxed">
           從勞保、健保、勞退三層保障，到投保級距原理、各項給付資格、眷屬加保策略，
-          一次搞懂台灣社會保險制度。3 個免費工具 + 11 篇深度文章，依 2026 最新費率。
+          一次搞懂台灣社會保險制度。3 個免費工具 + 11 篇深度文章，依 2027 最新費率。
         </p>
       </header>
 

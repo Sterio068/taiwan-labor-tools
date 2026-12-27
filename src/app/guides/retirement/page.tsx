@@ -9,12 +9,12 @@ import { PAGE_SOURCES } from "@/data/page-sources";
 import { buildPageMetadata, faqSchema, SITE_URL, SITE_NAME } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "勞工退休金完全規劃 2026｜新制舊制、自提試算、月領一次領比較",
+  title: "勞工退休金完全規劃 2027｜新制舊制、自提試算、月領一次領比較",
   description:
     "從勞退新制舊制差異、雇主 6% 提繳、勞工自提節稅、領取資格到勞保老年給付，台灣勞工退休規劃完整指南，含退休金試算工具與節稅技巧。",
   keywords: [
     "勞退", "勞工退休金", "勞退新制", "勞退自提", "退休金計算",
-    "勞保老年給付", "月領退休金", "退休規劃", "2026勞退", "勞退節稅",
+    "勞保老年給付", "月領退休金", "退休規劃", "2027勞退", "勞退節稅",
   ],
   path: "/guides/retirement",
 });
@@ -85,12 +85,12 @@ export default function RetirementGuidePage() {
 
       <header className="mb-10">
         <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 leading-tight">
-          勞工退休金完全規劃 2026
+          勞工退休金完全規劃 2027
         </h1>
         <p className="text-lg text-slate-600 leading-relaxed">
           從勞退新舊制差異、自提 6% 節稅策略、月領一次領比較、勞保老年給付，
           到綜合退休規劃，一次搞懂台灣勞工的退休保障。
-          2 個免費工具 + 3 篇深度文章，依 2026 最新勞工退休金條例。
+          2 個免費工具 + 3 篇深度文章，依最新勞工退休金條例與 2027 年提繳分級表。
         </p>
       </header>
 

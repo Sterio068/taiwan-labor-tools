@@ -4,12 +4,13 @@ import { contentStatus, getConsolidatedArticle, isIndexableArticle } from "@/lib
 const RAW_ARTICLES: ArticleMeta[] = [
   {
     slug: "salary-slip-explained",
-    title: "2026 薪資單完全解讀：每一項扣款是什麼？",
+    title: "2027 薪資單完全解讀：每一項扣款是什麼？",
     description:
       "看不懂薪資單？逐項解析勞保、健保、勞退自提、所得稅預扣等常見扣款項目，讓你清楚每一筆錢的去向。",
     category: "salary",
     keywords: ["薪資單", "薪水條", "扣款", "勞保扣款", "健保扣款", "實領薪資"],
     publishedAt: "2026-04-07",
+    updatedAt: "2026-12-27",
     readingMinutes: 7,
   },
   {
@@ -20,7 +21,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "overtime",
     keywords: ["加班費", "加班費計算", "休息日加班", "國定假日加班", "加班補休", "勞基法第24條"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-27",
     readingMinutes: 12,
   },
   {
@@ -35,13 +36,13 @@ const RAW_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: "annual-leave-2026",
-    title: "2026 特休怎麼算：年資天數、週年制與曆年制、未休折發",
+    title: "2027 特休怎麼算：年資天數、週年制與曆年制、未休折發",
     description:
       "依勞基法第 38 條，滿 6 個月 3 天、滿 1 年 7 天起的特休天數表，說明新人滿半年的實務問題、週年制與曆年制、誰決定休假日期，以及未休特休與離職時的折發算法。",
     category: "leave",
     keywords: ["特休", "特休天數", "滿6個月特休", "曆年制", "未休特休", "勞基法第38條"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-11-17",
+    updatedAt: "2026-12-27",
     readingMinutes: 9,
   },
   {
@@ -59,11 +60,11 @@ const RAW_ARTICLES: ArticleMeta[] = [
     slug: "pension-voluntary",
     title: "勞退 6%：雇主提繳不能扣薪，自提要不要？",
     description:
-      "雇主提繳的 6% 由雇主負擔、不得扣薪；勞工自提 0～6% 才會扣薪並可免計入所得。附 2026 提繳級距表、違法扣薪的處理方式，以及不同月薪與稅率的自提節稅試算。",
+      "雇主提繳的 6% 由雇主負擔、不得扣薪；勞工自提 0～6% 才會扣薪並可免計入所得。附 2027 提繳級距表、違法扣薪的處理方式，以及不同月薪與稅率的自提節稅試算。",
     category: "pension",
     keywords: ["勞退6%", "勞退自提", "自願提繳", "勞退扣薪", "節稅", "勞退提繳級距"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-27",
     readingMinutes: 10,
   },
   {
@@ -215,12 +216,13 @@ const RAW_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: "salary-tax-guide-2026",
-    title: "2026 薪資報稅完全指南：稅級表、扣除額、節稅方法",
+    title: "2027 薪資報稅完全指南：稅級表、扣除額、節稅方法",
     description:
-      "薪資所得稅怎麼算？2026 年綜所稅級距表、標準扣除額、特別扣除額完整說明，上班族報稅一次搞懂。",
+      "2027 年 5 月申報 2026 年所得（115 年度）適用的綜所稅級距表、免稅額、標準與特別扣除額，含未成年子女免稅額加成與社會保險費全額列舉的新規定。",
     category: "salary",
     keywords: ["報稅", "薪資所得稅", "綜合所得稅", "稅級表", "扣除額", "節稅"],
     publishedAt: "2026-04-07",
+    updatedAt: "2026-12-27",
     readingMinutes: 8,
   },
   {
@@ -263,7 +265,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "freelance",
     keywords: ["副業報稅", "兼職", "斜槓", "副業勞保", "兼職所得稅"],
     publishedAt: "2026-04-07",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-27",
     readingMinutes: 7,
   },
   {
@@ -379,13 +381,13 @@ const RAW_ARTICLES: ArticleMeta[] = [
   },
   {
     slug: "holiday-overtime-complete",
-    title: "國定假日加班費怎麼算？2026 放假日清單與計算表",
+    title: "國定假日加班費怎麼算？2027 放假日清單與計算表",
     description:
-      "依勞基法第 37、39 條與紀念日及節日實施條例，整理國定假日清單、月薪制 8 小時內加給 1 日工資的算法、超過 8 小時與調移規定。",
+      "依勞基法第 37、39 條與紀念日及節日實施條例，整理 2027 年國定假日日期、月薪制 8 小時內加給 1 日工資的算法、超過 8 小時與調移規定。",
     category: "overtime",
     keywords: ["國定假日加班", "過年加班費", "國慶日加班", "勞動節加班", "假日加班工資"],
     publishedAt: "2026-04-10",
-    updatedAt: "2026-10-19",
+    updatedAt: "2026-12-27",
     readingMinutes: 7,
   },
   {

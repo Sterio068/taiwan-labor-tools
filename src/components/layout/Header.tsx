@@ -28,7 +28,7 @@ export function Header() {
                 勞工權益站
               </span>
               <span className="block text-xs font-semibold text-slate-500">
-                2026 法規工具
+                2027 法規工具
               </span>
             </span>
           </Link>

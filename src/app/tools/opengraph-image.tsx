@@ -49,7 +49,7 @@ export default async function OG() {
             lineHeight: 1.4,
           }}
         >
-          <div>依據 2026 勞基法最新費率</div>
+          <div>依據 2027 勞基法最新費率</div>
           <div>薪資、加班費、資遣費一秒算清楚</div>
         </div>
         <div

@@ -179,7 +179,7 @@ const insurancePremium: ToolExplainerContent = {
   ],
   prepare: ["薪資單上的勞保、健保扣款與投保金額。", "健保依附眷屬人數。", "勞保局 e 化服務系統或健保快易通 App 的投保紀錄。"],
   readNext: [
-    { label: "2026 勞保投保級距表", href: "/articles/labor-nhi-bracket-guide" },
+    { label: "2027 勞保投保級距表", href: "/articles/labor-nhi-bracket-guide" },
     { label: "沒保勞保怎麼辦", href: "/articles/no-labor-insurance" },
     { label: "勞健保完整攻略", href: "/guides/insurance" },
   ],
@@ -258,7 +258,7 @@ const insuranceBracket: ToolExplainerContent = {
   ],
   prepare: ["薪資單上的本薪與固定津貼。", "勞保局 e 化服務系統的投保薪資紀錄。", "健保快易通 App 的投保金額。"],
   readNext: [
-    { label: "2026 勞保級距表", href: "/articles/labor-nhi-bracket-guide" },
+    { label: "2027 勞保級距表", href: "/articles/labor-nhi-bracket-guide" },
     { label: "被低報怎麼更正與檢舉", href: "/articles/no-labor-insurance" },
   ],
   checkedAt: CHECKED_AT,

@@ -79,7 +79,7 @@ export default function HomePage() {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
             <div className="max-w-3xl">
               <p className="mb-4 inline-flex rounded-full border border-brand-200 bg-surface px-3 py-1 text-xs font-bold text-brand-700">
-                2026 台灣勞工權益搜尋入口
+                2027 台灣勞工權益搜尋入口
               </p>
               <h1 className="text-[2.55rem] font-extrabold leading-[1.12] tracking-normal text-slate-950 md:text-6xl">
                 <span className="block">先確認權益，</span>

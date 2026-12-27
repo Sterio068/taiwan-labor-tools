@@ -12,7 +12,7 @@ type Tool = (typeof TOOLS)[number];
 export const metadata: Metadata = buildPageMetadata({
   title: "勞工權益計算工具",
   description:
-    "免費勞工計算工具：薪資明細、加班費、資遣費、特休天數、勞健保保費、退休金試算。依據 2026 最新勞基法。",
+    "免費勞工計算工具：薪資明細、加班費、資遣費、特休天數、勞健保保費、退休金試算。依據 2027 適用的勞基法與費率。",
   keywords: [
     "勞工權益計算工具",
     "薪資計算",

@@ -15,7 +15,7 @@ import { RateYearNotice } from "@/components/tools/RateYearNotice";
 export const metadata: Metadata = buildPageMetadata({
   title: "時薪月薪換算器 — 2027 最低工資即時檢核",
   description:
-    "月薪換算時薪、時薪估算月薪。依勞基法月薪÷30÷8公式計算，自動檢查是否低於2026基本工資。",
+    "月薪換算時薪、時薪估算月薪。依勞基法月薪÷30÷8公式計算，自動檢查是否低於2027最低工資。",
   keywords: ["時薪換算月薪", "月薪換時薪", "打工薪水", "時薪計算", "基本工資"],
   path: "/tools/hourly-monthly",
 });

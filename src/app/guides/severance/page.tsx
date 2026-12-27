@@ -9,12 +9,12 @@ import { PAGE_SOURCES } from "@/data/page-sources";
 import { buildPageMetadata, faqSchema, SITE_URL, SITE_NAME } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "離職資遣完整指南 2026｜資遣費、失業給付、預告期、自願離職全攻略",
+  title: "離職資遣完整指南 2027｜資遣費、失業給付、預告期、自願離職全攻略",
   description:
     "從被資遣怎麼辦、資遣費新舊制怎麼算、非自願離職證明、失業給付資格到離職預告期，台灣勞工離職資遣完整權益說明，含免費計算工具與申辦流程。",
   keywords: [
     "離職資遣", "資遣費計算", "失業給付", "非自願離職", "預告期",
-    "自願離職", "勞基法資遣", "2026資遣費", "資遣新制", "離職證明",
+    "自願離職", "勞基法資遣", "2027資遣費", "資遣新制", "離職證明",
   ],
   path: "/guides/severance",
 });
@@ -93,12 +93,12 @@ export default function SeveranceGuidePage() {
 
       <header className="mb-10">
         <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 leading-tight">
-          離職資遣完整指南 2026
+          離職資遣完整指南 2027
         </h1>
         <p className="text-lg text-slate-600 leading-relaxed">
           被資遣了怎麼辦？資遣費怎麼算？失業給付能領多少？
           從離職原因判定到資遣費試算、非自願離職證明、失業給付申辦流程，一次說清楚。
-          3 個免費工具 + 15 篇深度文章，依據 2026 最新勞基法與就業保險法。
+          3 個免費工具 + 15 篇深度文章，依據 2027 適用的勞基法與就業保險法。
         </p>
       </header>
 

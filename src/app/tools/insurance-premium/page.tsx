@@ -9,7 +9,7 @@ import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
 import { RateYearNotice } from "@/components/tools/RateYearNotice";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "勞健保保費計算機：2026 最新費率",
+  title: "勞健保保費計算機：2027 最新費率",
   description:
     "輸入月薪與眷屬人數，依 2027 年 1 月起投保級距與勞保 12% 加就保 1%、健保 5.17% 計算勞工自付額、雇主負擔與政府補助，附級距規則與勞保局、健保署來源。",
   keywords: ["勞保自付額", "健保費計算", "勞保費率", "健保費率", "投保級距"],

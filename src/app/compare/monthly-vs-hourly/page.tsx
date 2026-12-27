@@ -9,7 +9,7 @@ import { PAGE_SOURCES } from "@/data/page-sources";
 import { buildPageMetadata, faqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "月薪 vs 時薪：哪個比較划算？2026 完整比較表｜台灣勞工權益",
+  title: "月薪 vs 時薪：哪個比較划算？2027 完整比較表｜台灣勞工權益",
   description:
     "月薪制和時薪制差在哪？勞健保、加班費、特休、資遣費怎麼算？用 2027 最低工資 $30,900 vs 時薪 $205 為基準，一次比較兩種僱用型態的優缺點與適合對象。",
   keywords: [
@@ -18,8 +18,8 @@ export const metadata: Metadata = buildPageMetadata({
     "時薪制",
     "月薪制",
     "哪個划算",
-    "2026基本工資",
-    "時薪196",
+    "2027最低工資",
+    "時薪205",
     "月薪30900",
     "部分工時",
     "勞健保時薪",
@@ -29,7 +29,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQS = [
   {
-    question: "時薪 $196 換算成月薪是多少？",
+    question: "時薪 $205 換算成月薪是多少？",
     answer:
       "以全職每月工作 174 小時（每週 40 小時 × 4.35 週）計算，時薪 $205 × 174 小時 ≈ $35,670，已高於月薪最低工資 $30,900。但時薪制勞工通常不會穩定排到 174 小時，實際月收入多為 $20,000~$30,000。",
   },
@@ -68,7 +68,7 @@ const ROWS: Array<{
   {
     label: "2027 最低工資",
     monthly: "月薪 $30,900（底線）",
-    hourly: "時薪 $196（底線）",
+    hourly: "時薪 $205（底線）",
   },
   {
     label: "勞健保適用",
@@ -77,7 +77,7 @@ const ROWS: Array<{
   },
   {
     label: "加班費倍率",
-    monthly: "時薪基數 = 月薪 ÷ 30 ÷ 8，約 $123",
+    monthly: "時薪基數 = 月薪 ÷ 30 ÷ 8，最低工資約 $129",
     hourly: "直接以時薪 × 4/3 或 5/3 倍",
   },
   {
@@ -119,7 +119,7 @@ const SCENARIOS: Array<{ title: string; body: string }> = [
   },
   {
     title: "你是學生或需要時間彈性",
-    body: "選時薪制。時薪制可依課表、家庭狀況自由排班，時薪 $196 也已高於月薪換算的時薪 $123，實際每小時工資反而更高。",
+    body: "選時薪制。時薪制可依課表、家庭狀況自由排班，時薪 $205 也已高於月薪最低工資換算的時薪 $129，實際每小時工資反而更高。",
   },
   {
     title: "你想同時兼多份工作",
@@ -236,7 +236,7 @@ export default function MonthlyVsHourlyPage() {
         <div className="bg-slate-50 p-6 rounded-[16px]">
           <h3 className="font-bold text-xl mb-4 text-slate-900">時薪制的優點</h3>
           <ul className="space-y-2 text-slate-700">
-            <li>實際時薪單價較高（$196 vs $123）</li>
+            <li>實際時薪單價較高（$205 vs $129）</li>
             <li>工時彈性，適合兼職、副業</li>
             <li>加班認定明確，超時必算加班費</li>
             <li>可同時接多份工作，分散風險</li>
