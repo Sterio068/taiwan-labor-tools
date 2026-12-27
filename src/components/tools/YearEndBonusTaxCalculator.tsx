@@ -64,7 +64,7 @@ export function YearEndBonusTaxCalculator() {
           />
         </div>
         <p className="mt-4 text-xs text-slate-500">
-          {`所得稅起扣點採財政部公告的 ${THRESHOLD_ROC_YEAR} 年度數字 ${formatMoney(LABOR_CONSTANTS.nonFixedSalaryWithholdingThreshold)} 元；新年度數字公告後會更新。`}
+          {`所得稅起扣點採財政部公告的 ${THRESHOLD_ROC_YEAR} 年度數字 ${formatMoney(LABOR_CONSTANTS.nonFixedSalaryWithholdingThreshold)} 元。`}
         </p>
         <div className="mt-6">
           <Button onClick={handleCalculate} size="lg" className="w-full md:w-auto">

@@ -5,7 +5,6 @@ import { GUIDE_HUBS } from "@/data/guide-hubs";
 import { SITE_URL } from "@/lib/seo";
 import { EN_SITEMAP_PATHS, EN_ZH_PAIRS } from "@/data/en-nav";
 
-const UPDATED_2026_05_10 = "2026-05-10";
 const UPDATED_2026_04_30 = "2026-04-30";
 const UPDATED_2026_10_19 = "2026-10-19";
 const UPDATED_2026_12_11 = "2026-12-11";
@@ -51,7 +50,8 @@ const TOOL_LASTMOD: Record<string, string> = {
   "/tools/hourly-monthly": UPDATED_2026_12_27,
   "/tools/work-injury": UPDATED_2026_12_27,
   "/tools/nhi-supplement": UPDATED_2026_12_11,
-  "/tools/year-end-bonus-tax": UPDATED_2026_12_11,
+  "/tools/year-end-bonus-tax": UPDATED_2026_12_27,
+  "/tools/retirement-planner": UPDATED_2026_12_27,
   "/tools/unemployment-benefit": UPDATED_2026_12_11,
 };
 

@@ -103,9 +103,9 @@ describe("二代健保補充保費", () => {
 });
 
 describe("年終獎金扣繳試算", () => {
-  it("uses the 115 年度 withholding threshold of 90,501", () => {
+  it("uses the 116 年度 withholding threshold of 90,501", () => {
     expect(LABOR_CONSTANTS.nonFixedSalaryWithholdingThreshold).toBe(90_501);
-    expect(LABOR_CONSTANTS.nonFixedSalaryWithholdingThresholdYear).toBe(2026);
+    expect(LABOR_CONSTANTS.nonFixedSalaryWithholdingThresholdYear).toBe(2027);
     expect(nonFixedSalaryWithholding(90_500)).toBe(0);
     expect(nonFixedSalaryWithholding(90_501)).toBe(4_525); // 4,525.05，元以下不計
   });

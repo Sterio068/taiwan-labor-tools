@@ -6,6 +6,7 @@ import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { projectPension } from "@/lib/calculations/pension";
+import { calculateLaborInsuranceOldAge } from "@/lib/calculations/labor-insurance-old-age";
 import { findLaborInsuranceBracket } from "@/lib/calculations/bracket-lookup";
 import { formatMoney } from "@/lib/format";
 
@@ -13,7 +14,8 @@ interface RetirementResult {
   laborInsuranceBracket: number;
   laborInsuranceYears: number;
   laborInsuranceAnnuity: number;
-  laborInsuranceLumpSum: number;
+  laborInsuranceLumpSum: number | null;
+  laborInsuranceLegacyLumpSum: number | null;
   pensionMonthly: number;
   pensionBalance: number;
   pensionTotalContribution: number;
@@ -58,14 +60,10 @@ export function RetirementPlanner() {
     // 勞保投保級距
     const liBracket = findLaborInsuranceBracket(sal);
 
-    // 勞保老年年金（投保薪資 x 年資 x 1.55%）
+    // 勞保老年給付：年資滿 15 年領年金，未滿 15 年領一次金
     const totalLiYears = liYears + (rAge - age);
-    const laborInsuranceAnnuity = Math.round(
-      liBracket * totalLiYears * 0.0155
-    );
-
-    // 勞保老年一次金（投保薪資 x 年資）
-    const laborInsuranceLumpSum = liBracket * totalLiYears;
+    const oldAge = calculateLaborInsuranceOldAge(liBracket, totalLiYears, rAge);
+    const laborInsuranceAnnuity = oldAge.annuity;
 
     // 勞退新制月退
     const pension = projectPension(sal, age, rAge, 0.03, volRate);
@@ -80,7 +78,8 @@ export function RetirementPlanner() {
       laborInsuranceBracket: liBracket,
       laborInsuranceYears: totalLiYears,
       laborInsuranceAnnuity,
-      laborInsuranceLumpSum,
+      laborInsuranceLumpSum: oldAge.lumpSum,
+      laborInsuranceLegacyLumpSum: oldAge.legacyLumpSum,
       pensionMonthly: pension.monthlyPension,
       pensionBalance: pension.estimatedBalance,
       pensionTotalContribution: pension.totalContribution,
@@ -220,18 +219,22 @@ export function RetirementPlanner() {
                       </span>
                     </span>
                     <span className="font-extrabold text-brand-600">
-                      ${formatMoney(result.laborInsuranceAnnuity)}/月
+                      {result.laborInsuranceLumpSum === null
+                        ? `$${formatMoney(result.laborInsuranceAnnuity)}/月`
+                        : "年資未滿 15 年，不能月領"}
                     </span>
                   </div>
                   <div className="flex justify-between py-2">
                     <span className="text-slate-500">
-                      一次領
+                      {result.laborInsuranceLumpSum === null ? "一次請領老年給付" : "老年一次金"}
                       <span className="text-xs text-slate-400 ml-1">
-                        (級距 x 年資)
+                        {result.laborInsuranceLumpSum === null
+                          ? "(限 2009 年前已有勞保年資者)"
+                          : "(級距 x 年資)"}
                       </span>
                     </span>
                     <span className="font-semibold text-slate-700">
-                      ${formatMoney(result.laborInsuranceLumpSum)}
+                      ${formatMoney(result.laborInsuranceLumpSum ?? result.laborInsuranceLegacyLumpSum ?? 0)}
                     </span>
                   </div>
                 </div>

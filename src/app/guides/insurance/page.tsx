@@ -187,7 +187,7 @@ export default function InsuranceGuidePage() {
         <h3 className="text-xl font-bold text-slate-900 mt-8 mb-3">勞保各項給付項目</h3>
         <p className="text-slate-700 leading-relaxed my-4">
           勞工保險是多功能的社會保險，主要給付包含：
-          (1) <strong>老年給付</strong>：達請領年齡後可選月領或一次領，年資愈長給付比例愈高；
+          (1) <strong>老年給付</strong>：達請領年齡後，年資滿 15 年領月領年金，未滿 15 年領一次金；2009 年前就有勞保年資的人，符合條件可改選一次請領；
           (2) <strong>失能給付</strong>：因傷病無法工作時一次發給或按月發給；
           (3) <strong>職災醫療與傷病給付</strong>：因公受傷期間前 6 個月每月可領 70% 投保薪資、後續領 50%；
           (4) <strong>生育給付</strong>：分娩或早產可一次請領 2 個月投保薪資；

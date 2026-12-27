@@ -112,7 +112,7 @@ const bigBonus = calculateYearEndBonusWithholding({ bonus: 200_000, nhiInsuredAm
 const yearEndBonusTax: ToolExplainerContent = {
   heading: "年終獎金扣繳試算算的是什麼",
   intro: [
-    `年終、三節獎金屬於「非每月給付之薪資」。依薪資所得扣繳辦法，單次給付金額達財政部公告的「薪資所得扣繳稅額表」無配偶及受扶養親屬者起扣點時，公司要按給付額預扣 5%；未達起扣點免扣。財政部公告的最新起扣點是 ${thresholdRocYear} 年度 ${taxThreshold} 元，新年度數字公告後本站會更新。`,
+    `年終、三節獎金屬於「非每月給付之薪資」。依薪資所得扣繳辦法，單次給付金額達財政部公告的「薪資所得扣繳稅額表」無配偶及受扶養親屬者起扣點時，公司要按給付額預扣 5%；未達起扣點免扣。財政部公告的最新起扣點是 ${thresholdRocYear} 年度 ${taxThreshold} 元。`,
     "這 5% 是預扣，不是最後要繳的稅。隔年 5 月申報綜合所得稅時，年終會併入全年薪資計算，扣繳稅額可以抵繳應納稅額，多退少補。",
     `同一筆年終也要看二代健保：同一投保單位全年累計獎金超過發放當月健保投保金額 4 倍的部分，要扣 ${rate} 補充保費。計算機把兩項扣款一起算，得出實際入帳金額。`,
   ],
@@ -123,7 +123,7 @@ const yearEndBonusTax: ToolExplainerContent = {
       url: SALARY_WITHHOLDING_RULES_URL,
     },
     {
-      label: `財政部：年終獎金，領多少要先扣稅？（${thresholdRocYear} 年度起扣點 ${taxThreshold} 元）`,
+      label: "財政部：年終獎金，領多少要先扣稅？",
       text: "當次發放金額達起扣標準者按 5% 扣繳，次月 10 日前繳庫；未達起扣標準免扣，但仍要列單申報。",
       url: MOF_YEAR_END_BONUS_URL,
     },
