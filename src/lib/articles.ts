@@ -317,6 +317,7 @@ const RAW_ARTICLES: ArticleMeta[] = [
     category: "pension",
     keywords: ["勞保老年給付", "勞保退休金", "勞保年金", "一次領月領"],
     publishedAt: "2026-04-09",
+    updatedAt: "2026-12-27",
     readingMinutes: 8,
   },
   {

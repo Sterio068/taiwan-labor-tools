@@ -88,6 +88,11 @@ const articleSourceOverrides: Record<string, ArticleSource[]> = {
     { label: "勞工退休金條例第 24 條", url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030020&flno=24", description: "年滿 60 歲請領，年資滿 15 年可選月領。" },
     { label: "勞保局勞工退休金業務", url: "https://www.bli.gov.tw/0012967.html", description: "勞退提繳、自願提繳與月提繳工資分級表。" },
   ],
+  "labor-insurance-payout": [
+    { label: "勞工保險條例第 58 條", url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0050001&flno=58", description: "老年給付請領條件，請領年齡逐步提高至 65 歲。" },
+    { label: "勞工保險條例第 58 條之 1", url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0050001&flno=58-1", description: "老年年金兩種公式擇優發給。" },
+    { label: "勞保局：老年給付請領資格", url: "https://www.bli.gov.tw/0004856.html", description: "出生年次與法定請領年齡、減給及展延年金對照表。" },
+  ],
   "labor-nhi-bracket-guide": [
     { label: "勞工保險條例第 14 條", url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0050001&flno=14", description: "投保薪資依月薪資總額申報。" },
     { label: "勞工保險條例第 72 條", url: "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0050001&flno=72", description: "投保薪資以多報少的罰則與勞工損失賠償。" },

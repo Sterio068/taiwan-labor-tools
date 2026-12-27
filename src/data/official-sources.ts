@@ -246,8 +246,8 @@ export const DATA_UPDATE_LOG: UpdateRecord[] = [
     date: "2026-12-27",
     title: "標題與內容更新到 2027 年",
     summary:
-      "指南、比較頁、工具與文章標題改為 2027；報稅指南改用 115 年度（2027 年 5 月申報）的級距、免稅額與扣除額，加入未成年子女免稅額加成五成、社會保險費不受 24,000 元上限等新規定；國定假日文章加入 2027 年日期表；月薪與時薪比較頁、勞退提繳表清除 2026 年舊數字；薪資單範例更正所得稅預扣。國民年金 2027 年費率尚未公告，相關頁面維持標示 2026 年。",
-    affectedPages: ["/guides/*", "/compare/*", "/tools/*", "/articles/salary-tax-guide-2026", "/articles/holiday-overtime-complete", "/articles/pension-voluntary", "/articles/salary-slip-explained"],
+      "指南、比較頁、工具與文章標題改為 2027；報稅指南改用 115 年度（2027 年 5 月申報）的級距、免稅額與扣除額，加入未成年子女免稅額加成五成、社會保險費不受 24,000 元上限等新規定；國定假日文章加入 2027 年日期表；月薪與時薪比較頁、勞退提繳表清除 2026 年舊數字；薪資單範例更正所得稅預扣。勞保老年年金的請領年齡表原本晚了 4 年，依勞保局公布的出生年次對照表更正。國民年金 2027 年費率尚未公告，相關頁面維持標示 2026 年。",
+    affectedPages: ["/guides/*", "/compare/*", "/tools/*", "/articles/salary-tax-guide-2026", "/articles/holiday-overtime-complete", "/articles/pension-voluntary", "/articles/salary-slip-explained", "/articles/labor-insurance-payout"],
   },
   {
     date: "2026-12-12",
