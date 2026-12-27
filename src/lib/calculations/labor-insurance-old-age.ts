@@ -23,9 +23,19 @@ export function annuityQualifyingAge(insuredYears: number, claimAge: number, sta
   return Math.max(statutoryAge, claimAge - (insuredYears - OLD_AGE_ANNUITY_MIN_YEARS));
 }
 
+/** 只收 0 以上的整數年資；小數、負數或其他文字回傳 null */
+export function parseWholeYears(text: string): number | null {
+  return /^\d+$/.test(text.trim()) ? Number(text.trim()) : null;
+}
+
+/** 60 歲以後的保險年資；沒有指定時，假設 60 歲到請領前都持續加保 */
+function insuredYearsAfter60(insuredYears: number, claimAge: number, yearsAfter60?: number): number {
+  return Math.min(insuredYears, Math.max(0, yearsAfter60 ?? claimAge - 60));
+}
+
 /** 老年一次金的年資：60 歲以後的保險年資最多計 5 年（勞工保險條例第 59 條） */
-export function lumpSumYears(insuredYears: number, claimAge: number): number {
-  const after60 = Math.min(insuredYears, Math.max(0, claimAge - 60));
+export function lumpSumYears(insuredYears: number, claimAge: number, yearsAfter60?: number): number {
+  const after60 = insuredYearsAfter60(insuredYears, claimAge, yearsAfter60);
   return insuredYears - after60 + Math.min(5, after60);
 }
 
@@ -52,23 +62,24 @@ export interface LaborInsuranceOldAge {
 }
 
 /** 一次請領老年給付的月數：前 15 年每年 1 個月、之後每年 2 個月，上限 45；60 歲後年資最多再計 5 年，合計上限 50 */
-export function legacyLumpSumMonths(insuredYears: number, claimAge: number): number {
+export function legacyLumpSumMonths(insuredYears: number, claimAge: number, yearsAfter60?: number): number {
   const months = (years: number) => (years <= 15 ? years : 15 + (years - 15) * 2);
-  const after60 = Math.min(insuredYears, Math.max(0, claimAge - 60));
+  const after60 = insuredYearsAfter60(insuredYears, claimAge, yearsAfter60);
   const before60 = insuredYears - after60;
   const counted60 = Math.min(5, after60);
   return Math.min(50, Math.min(45, months(before60)) + months(before60 + counted60) - months(before60));
 }
 
-/** 勞保老年給付：依年資決定領年金或一次金。insuredSalary 為平均月投保薪資。 */
+/** 勞保老年給付：依年資決定領年金或一次金。insuredSalary 為平均月投保薪資，yearsAfter60 是到請領時 60 歲以後的保險年資。 */
 export function calculateLaborInsuranceOldAge(
   insuredSalary: number,
   insuredYears: number,
   claimAge: number,
   statutoryAge = 65,
+  yearsAfter60?: number,
 ): LaborInsuranceOldAge {
   if (insuredYears < OLD_AGE_ANNUITY_MIN_YEARS) {
-    return { annuity: 0, adjustmentRate: 0, lumpSum: Math.round(insuredSalary * lumpSumYears(insuredYears, claimAge)), legacyLumpSum: null };
+    return { annuity: 0, adjustmentRate: 0, lumpSum: Math.round(insuredSalary * lumpSumYears(insuredYears, claimAge, yearsAfter60)), legacyLumpSum: null };
   }
   // 還沒到法定年齡就請領看提前多久；到了法定年齡後，從年齡與年資都符合起算延後多久
   const adjustmentRate = claimAdjustmentRate(
@@ -79,6 +90,6 @@ export function calculateLaborInsuranceOldAge(
     annuity: Math.round(insuredSalary * insuredYears * 0.0155 * (1 + adjustmentRate)),
     adjustmentRate,
     lumpSum: null,
-    legacyLumpSum: Math.round(insuredSalary * legacyLumpSumMonths(insuredYears, claimAge)),
+    legacyLumpSum: Math.round(insuredSalary * legacyLumpSumMonths(insuredYears, claimAge, yearsAfter60)),
   };
 }

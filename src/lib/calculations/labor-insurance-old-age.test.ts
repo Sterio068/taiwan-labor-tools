@@ -9,6 +9,7 @@ import {
   estimateBirthRocYear,
   legacyLumpSumMonths,
   lumpSumYears,
+  parseWholeYears,
   statutoryClaimAge,
 } from "./labor-insurance-old-age";
 
@@ -117,6 +118,29 @@ describe("老年一次金年資", () => {
   });
 });
 
+describe("60 歲後曾中斷加保", () => {
+  it("一次金用實際的 60 歲後年資", () => {
+    // 64 歲已有 10 年（60 歲後 1 年），68 歲請領：60 歲後共 5 年，14 年全計
+    expect(calculateLaborInsuranceOldAge(45_800, 14, 68, 65, 5).lumpSum).toBe(641_200);
+    expect(calculateLaborInsuranceOldAge(45_800, 14, 68, 65).lumpSum).toBe(503_800);
+    expect(lumpSumYears(14, 68, 7)).toBe(12);
+    expect(lumpSumYears(14, 68, 0)).toBe(14);
+  });
+
+  it("一次請領老年給付也用實際的 60 歲後年資", () => {
+    expect(legacyLumpSumMonths(30, 70, 0)).toBe(45);
+    expect(legacyLumpSumMonths(30, 70, 10)).toBe(legacyLumpSumMonths(30, 70));
+  });
+});
+
+describe("年資輸入", () => {
+  it("只收 0 以上的整數年", () => {
+    expect(parseWholeYears("0")).toBe(0);
+    expect(parseWholeYears(" 13 ")).toBe(13);
+    for (const text of ["13.5", "-1", "1e1", "abc", ""]) expect(parseWholeYears(text)).toBeNull();
+  });
+});
+
 describe("推算出生年次", () => {
   it("用試算當天的年度", () => {
     expect(estimateBirthRocYear(65, new Date(2026, 11, 27))).toBe(50);
@@ -130,6 +154,18 @@ describe("退休規劃工具畫面", () => {
   it("年資留空才用預設，填 0 不會被當成沒填", () => {
     expect(planner).toContain('insuranceYears.trim() === ""');
     expect(planner).not.toContain("parseInt(insuranceYears) ||");
+  });
+
+  it("驗證前先清掉舊結果，滿 60 歲才問 60 歲後年資", () => {
+    expect(planner.indexOf("setResult(null)")).toBeGreaterThan(-1);
+    expect(planner.indexOf("setResult(null)")).toBeLessThan(planner.indexOf('setError("年齡須'));
+    expect(planner).toContain("parseInt(currentAge) > 60 && (");
+  });
+
+  it("勞退試算的主要結果和複製文字都叫每月分攤估算", () => {
+    const pension = read("components/tools/PensionCalculator.tsx");
+    expect(pension).not.toContain("預估每月退休金");
+    expect(pension.split("每月分攤估算").length).toBe(3);
   });
 
   it("註明國保併計與勞退 15 年資格", () => {
