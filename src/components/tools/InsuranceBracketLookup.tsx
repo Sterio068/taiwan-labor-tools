@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
   findLaborInsuranceBracket,
+  findEmploymentInsuranceBracket,
   findNhiBracket,
   findPensionBracket,
 } from "@/lib/calculations/bracket-lookup";
@@ -14,6 +15,7 @@ import { formatMoney } from "@/lib/format";
 
 interface BracketResult {
   laborInsurance: number;
+  employmentInsurance: number;
   nhi: number;
   pension: number;
 }
@@ -27,6 +29,7 @@ export function InsuranceBracketLookup() {
     if (!s || s < 0) return;
     setResult({
       laborInsurance: findLaborInsuranceBracket(s),
+      employmentInsurance: findEmploymentInsuranceBracket(s),
       nhi: findNhiBracket(s),
       pension: findPensionBracket(s),
     });
@@ -55,21 +58,25 @@ export function InsuranceBracketLookup() {
       {result && (
         <>
           <div className="p-4 bg-brand-50 border border-brand-200 rounded-[12px] text-sm text-brand-700 mb-6">
-            <p className="font-semibold mb-1">為什麼三個級距不同？</p>
-            <p>勞保、健保、勞退各有獨立的投保級距表。你的月薪會分別對照三張表格，找到大於等於你月薪的最近一級。級距不同是因為三個制度的上下限不同：勞保上限 $45,800、健保上限 $313,000、勞退上限 $150,000。</p>
+            <p className="font-semibold mb-1">為什麼各制度的級距不同？</p>
+            <p>一般全時受僱者的勞保、就保、健保、勞退各有獨立級距表。2027 年起勞保上限 $45,800、就保上限 $50,600、健保上限 $313,000、勞退上限 $150,000。部分工時及庇護性就業另有級距規則。</p>
           </div>
 
           {parseInt(salary) > 45800 && (
             <p className="text-xs text-warning-600 mt-2">你的月薪超過勞保投保上限 $45,800，勞保以最高級距計算。</p>
           )}
 
-          {/* 三張結果卡 */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* 各制度結果卡 */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Card className="bg-brand-50 border border-brand-200">
               <p className="text-sm text-brand-600 font-medium mb-1">勞保投保級距</p>
               <p className="text-3xl font-extrabold text-brand-700">
                 ${formatMoney(result.laborInsurance)}
               </p>
+            </Card>
+            <Card className="bg-brand-50 border border-brand-200">
+              <p className="text-sm text-brand-600 font-medium mb-1">就保投保級距</p>
+              <p className="text-3xl font-extrabold text-brand-700">${formatMoney(result.employmentInsurance)}</p>
             </Card>
             <Card className="bg-accent-50 border border-accent-200">
               <p className="text-sm text-accent-600 font-medium mb-1">健保投保級距</p>
@@ -87,7 +94,8 @@ export function InsuranceBracketLookup() {
 
           {/* 勞保級距表 */}
           <Card>
-            <h3 className="text-lg font-bold text-slate-900 mb-4">勞保投保薪資級距表</h3>
+            <h3 className="text-lg font-bold text-slate-900 mb-4">普通勞保投保薪資級距表</h3>
+            <p className="text-sm text-slate-500 mb-4">一般全時就保沿用前 10 級，另有第 11 級 48,200 元（45,801–48,200 元）與第 12 級 50,600 元（48,201 元以上）。<a className="underline" href="https://www.bli.gov.tw/Files/26857">就保官方分級表</a></p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>

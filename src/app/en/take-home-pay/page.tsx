@@ -26,7 +26,7 @@ const FAQ = [
   {
     question: "Why is my labor insurance lower than my Taiwanese colleague's?",
     answer:
-      "Most foreigners are not covered by employment insurance, which is 1% of the insured salary. Without it the labor insurance rate is 12% instead of 13% (from 1 January 2027), and you pay 20% of that. From 2026, foreign professionals with permanent residency and foreigners married to Taiwanese nationals do pay employment insurance.",
+      "Most foreigners are not covered by employment insurance, which is 1% of the insured salary. From 1 January 2027 ordinary labor insurance is 12% on a capped NT$45,800 basis; covered workers also pay employment insurance at 1% on its separate basis capped at NT$50,600. You pay 20% of each applicable premium. From 2026, foreign professionals with permanent residency and foreigners married to Taiwanese nationals do pay employment insurance.",
   },
   {
     question: "Does my employer have to pay into a pension for me?",
@@ -58,13 +58,13 @@ export default function TakeHomePayPage() {
         updated={EN_LAST_CHECKED}
         facts={[
           { label: "Minimum wage 2027", value: `${ntd(LABOR_CONSTANTS.minimumMonthlyWage)} / month` },
-          { label: "Labor insurance, you pay", value: "20% of 12% or 13%" },
+          { label: "Labor insurance, you pay", value: "20% of 12%; plus EI if covered" },
           { label: "NHI, you pay", value: "30% of 5.17%" },
           { label: "Non-resident tax", value: "6% or 18%" },
         ]}
         tool={<TakeHomePayCalculator />}
         faq={FAQ}
-        sources={[S.laborInsuranceRate2027, S.employmentInsuranceForeign, S.employmentInsurancePr2026, S.pensionForeignProfessionals, S.nhiEmployees, S.alienTax, S.minimumWage2027]}
+        sources={[S.laborInsuranceRate2027, S.employmentInsuranceBrackets2027, S.employmentInsuranceRounding, S.employmentInsuranceForeign, S.employmentInsurancePr2026, S.pensionForeignProfessionals, S.nhiEmployees, S.alienTax, S.minimumWage2027]}
         related={[
           { href: "/en/labor-insurance", label: "Labor insurance, NHI and pension explained" },
           { href: "/en/income-tax", label: "Income tax for foreigners" },
@@ -88,9 +88,9 @@ export default function TakeHomePayPage() {
         <h3>Labor insurance</h3>
         <p>
           Every employee of a company with five or more workers must be enrolled, foreigners included. The premium is
-          charged on an insured salary bracket, capped at {ntd(45_800)} a month. From 1 January 2027 the full rate is 13%, which includes 1%
-          for employment insurance (it was 12.5% in 2026). Most foreigners are not eligible for employment insurance, so their rate is 12%.
-          You pay 20% of the premium, your employer 70% and the government 10%.
+          charged at 12% on the ordinary labor insurance bracket, capped at {ntd(45_800)} a month from 1 January 2027 (11.5% in 2026).
+          Eligible workers also pay employment insurance at 1% on its separate bracket, capped at {ntd(50_600)} from 2027.
+          You pay 20% of each applicable premium, your employer 70% and the government 10%. Each employee and employer share is rounded separately.
         </p>
         <h3>National Health Insurance</h3>
         <p>
@@ -115,7 +115,7 @@ export default function TakeHomePayPage() {
 
         <h2>A worked example</h2>
         <p>
-          A foreign software engineer earning {ntd(60_000)} a month, a tax resident, no dependants. Labor insurance is
+          A foreign software engineer not covered by employment insurance, earning {ntd(60_000)} a month, a tax resident, no dependants. Labor insurance is
           charged on the top bracket of {ntd(45_800)}: 12% × 20% gives {ntd(1_099)}. NHI on the {ntd(60_800)} bracket:
           5.17% × 30% gives {ntd(943)}. A single resident earning {ntd(720_000)} a year has {ntd(256_000)} left after the
           exemption, standard deduction and salary deduction, taxed at 5%: {ntd(12_800)} a year, about {ntd(1_067)} a

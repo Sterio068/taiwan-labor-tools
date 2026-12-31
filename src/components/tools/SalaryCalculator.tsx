@@ -162,6 +162,7 @@ function SalaryCalculatorInner() {
             </button>
           ))}
         </div>
+        <p className="mt-3 text-xs text-slate-500">一般全時受僱、同時參加勞保及就保的整月估算；部分工時級距另有規定。</p>
         <p className="mt-5 text-sm text-slate-500" aria-live="polite">
           {result ? "結果已依你的輸入即時更新。" : "輸入月薪後，下方會即時顯示實領金額與扣款明細。"}
         </p>
@@ -196,13 +197,18 @@ function SalaryCalculatorInner() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 text-slate-700">勞保自付</td>
+                  <td className="py-2.5 text-slate-700">勞保自付（普通事故）</td>
                   <td className="py-2.5 text-right text-slate-500">
                     ${formatMoney(result.laborInsuranceBracket)}
                   </td>
                   <td className="py-2.5 text-right font-semibold text-danger-600">
-                    -${formatMoney(result.laborInsurance)}
+                    -${formatMoney(result.laborInsuranceOrdinary)}
                   </td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 text-slate-700">就保自付</td>
+                  <td className="py-2.5 text-right text-slate-500">${formatMoney(result.employmentInsuranceBracket)}</td>
+                  <td className="py-2.5 text-right font-semibold text-danger-600">-${formatMoney(result.employmentInsurance)}</td>
                 </tr>
                 <tr>
                   <td className="py-2.5 text-slate-700">
@@ -245,7 +251,7 @@ function SalaryCalculatorInner() {
                 ${formatMoney(result.employerCost)}
               </span>
               <span className="text-sm text-slate-500">
-                （含勞保雇主 + 健保雇主 + 勞退 6% 提繳 ${formatMoney(result.pensionEmployer)}）
+                （含勞保及就保雇主 + 健保雇主 + 勞退 6% 提繳 ${formatMoney(result.pensionEmployer)}）
               </span>
             </div>
           </div>
@@ -279,7 +285,8 @@ function SalaryCalculatorInner() {
               rows: [
                 ["項目", "投保級距", "金額（元）"],
                 ["月薪（稅前）", "", String(result.grossSalary)],
-                ["勞保自付（含就保）", String(result.laborInsuranceBracket), String(-result.laborInsurance)],
+                ["勞保自付（普通事故）", String(result.laborInsuranceBracket), String(-result.laborInsuranceOrdinary)],
+                ["就保自付", String(result.employmentInsuranceBracket), String(-result.employmentInsurance)],
                 [
                   result.nhiDependents > 0 ? `健保自付（含 ${result.nhiDependents} 眷屬）` : "健保自付",
                   String(result.nhiBracket),
@@ -296,7 +303,8 @@ function SalaryCalculatorInner() {
             summary={[
               "薪資明細試算",
               `月薪: $${formatMoney(result.grossSalary)}`,
-              `勞保: -$${formatMoney(result.laborInsurance)}`,
+              `勞保: -$${formatMoney(result.laborInsuranceOrdinary)}`,
+              `就保: -$${formatMoney(result.employmentInsurance)}`,
               `健保: -$${formatMoney(result.nhi)}`,
               `實領: $${formatMoney(result.netSalary)}`,
               `雇主成本: $${formatMoney(result.employerCost)}`,

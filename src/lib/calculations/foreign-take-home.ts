@@ -26,6 +26,9 @@ export interface ForeignTakeHomeResult {
   grossSalary: number;
   laborInsurance: number;
   laborInsuranceBracket: number;
+  laborInsuranceOrdinary: number;
+  employmentInsurance: number;
+  employmentInsuranceBracket: number | null;
   laborInsuranceRate: number;
   nhi: number;
   nhiBracket: number;
@@ -74,9 +77,12 @@ export function calculateForeignTakeHome({
     grossSalary: salary,
     laborInsurance: li.workerShare,
     laborInsuranceBracket: li.bracket,
+    laborInsuranceOrdinary: li.labor.workerShare,
+    employmentInsurance: li.employment?.workerShare ?? 0,
+    employmentInsuranceBracket: li.employment?.bracket ?? null,
     laborInsuranceRate: employmentInsurance
       ? LABOR_CONSTANTS.laborInsuranceRate
-      : (LABOR_CONSTANTS.laborInsuranceRate * 1000 - LABOR_CONSTANTS.employmentInsuranceRate * 1000) / 1000,
+      : LABOR_CONSTANTS.laborInsuranceOrdinaryRate,
     nhi: nhi.workerShareWithDependents,
     nhiBracket: nhi.bracket,
     pensionVoluntary,

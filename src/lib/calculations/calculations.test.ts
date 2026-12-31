@@ -35,15 +35,15 @@ describe("labor calculation regressions", () => {
     expect(result).toMatchObject({
       grossSalary: 30_900,
       laborInsuranceBracket: 30_900,
-      laborInsurance: 803,
+      laborInsurance: 804,
       nhiBracket: 30_900,
       nhi: 958,
       nhiDependents: 1,
       pensionBracket: 30_900,
       pensionEmployer: 1_854,
       pensionWorker: 1_854,
-      totalDeductions: 3_615,
-      netSalary: 27_285,
+      totalDeductions: 3_616,
+      netSalary: 27_284,
       employerCost: 37_061,
     });
   });

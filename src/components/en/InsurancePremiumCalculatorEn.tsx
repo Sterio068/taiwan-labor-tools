@@ -28,7 +28,8 @@ export function InsurancePremiumCalculatorEn() {
     const nhi = calculateNhi(s, 0);
     const pension = calculatePension(s, 0);
     return [
-      { name: coverage.employmentInsurance ? "Labor + employment insurance (13%)" : "Labor insurance, ordinary accidents (12%)", basis: li.bracket, you: li.workerShare, employer: li.employerShare },
+      { name: "Labor insurance, ordinary accidents (12%)", basis: li.bracket, you: li.labor.workerShare, employer: li.labor.employerShare },
+      ...(li.employment ? [{ name: "Employment insurance (1%)", basis: li.employment.bracket, you: li.employment.workerShare, employer: li.employment.employerShare }] : []),
       { name: "National Health Insurance (5.17%)", basis: nhi.bracket, you: nhi.workerShare, employer: nhi.employerShare },
       {
         name: coverage.pensionAccount
@@ -45,6 +46,7 @@ export function InsurancePremiumCalculatorEn() {
 
   return (
     <div className="space-y-6">
+      <p className="text-sm text-slate-500">Full-month estimate for regular employees using brackets from 1 January 2027; earlier periods and special part-time brackets may differ.</p>
       <Card>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <EnInput id="ins-salary" label="Monthly salary (NT$)" type="number" inputMode="numeric" min={0} value={salary} onChange={(e) => setSalary(e.target.value)} />

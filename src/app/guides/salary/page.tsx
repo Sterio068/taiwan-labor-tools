@@ -35,7 +35,7 @@ const FAQS = [
   {
     question: "勞保和健保費率分別是多少？",
     answer:
-      "2027 年 1 月 1 日起勞保費率 13%（含就保 1%，2026 年為 12.5%），勞工負擔 20%、雇主 70%、政府 10%。健保費率 5.17%，一般受僱者負擔 30%、雇主 60%、政府 10%。",
+      "2027 年 1 月 1 日起勞保 12%、就保 1%（2026 年為 11.5% 與 1%），各自級距及負擔額分開計算，勞工負擔 20%、雇主 70%、政府 10%。健保費率 5.17%，一般受僱者負擔 30%、雇主 60%、政府 10%。",
   },
   {
     question: "勞退 6% 是從薪水扣嗎？",
@@ -118,8 +118,8 @@ export default function SalaryGuidePage() {
           <div className="text-xl md:text-3xl font-extrabold text-brand-900">${LABOR_CONSTANTS.minimumHourlyWage}</div>
         </div>
         <div className="bg-brand-50 rounded-[12px] p-4 md:p-6 text-center">
-          <div className="text-xs md:text-sm text-brand-700 mb-1">勞保費率</div>
-          <div className="text-xl md:text-3xl font-extrabold text-brand-900">13%</div>
+          <div className="text-xs md:text-sm text-brand-700 mb-1">勞保／就保費率</div>
+          <div className="text-xl md:text-3xl font-extrabold text-brand-900">12%／1%</div>
         </div>
       </section>
 
@@ -197,8 +197,8 @@ export default function SalaryGuidePage() {
         <h3 className="text-xl font-bold text-slate-900 mt-8 mb-3">常見月薪的實領對照</h3>
         <p className="text-slate-700 leading-relaxed my-4">
           以 2027 年 1 月起的投保級距、現行費率、沒有眷屬加保、沒有勞退自提計算：月薪 $30,900 實領約 $29,618；月薪 $35,000 實領約 $33,493；
-          月薪 $40,000 實領約 $38,335；月薪 $45,000 實領約 $43,099；月薪 $50,000 實領約 $48,024；月薪 $60,000 實領約 $57,866。
-          月薪超過 $45,800 後勞保停在上限，扣款增加主要來自健保。每多加保一位眷屬，就多一份與本人相同的健保費，最多計 3 口。
+          月薪 $40,000 實領約 $38,336；月薪 $45,000 實領約 $43,099；月薪 $50,000 實領約 $48,015；月薪 $60,000 實領約 $57,857。
+          月薪超過 $45,800 後普通勞保停在上限；2027 年起就保上限為 $50,600，健保仍依自身級距增加。每多加保一位眷屬，就多一份與本人相同的健保費，最多計 3 口。
           完整的級距與眷屬保費表見<Link href="/articles/insurance-deduction-examples" className="text-brand-600 underline-offset-2 hover:underline">勞健保自付額速查表</Link>。
         </p>
 

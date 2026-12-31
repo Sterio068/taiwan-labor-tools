@@ -7,7 +7,7 @@ import { LABOR_CONSTANTS } from "@/data/constants";
  * 退保時年滿 45 歲或領有身心障礙證明者，最長 9 個月。
  * 第 19 條之 1：每 1 名無工作收入之受扶養眷屬加給 10%，最多計至 20%。
  * 平均月投保薪資 = 最近 6 個月月投保薪資合計 ÷ 6（勞保局失業給付試算說明）。
- * 月投保薪資依勞工保險投保薪資分級表申報，最高一級為上限。
+ * 月投保薪資依就業保險投保薪資分級表申報（2027 年起最高 50,600 元）。實際平均保留各月原級距。
  */
 
 export interface UnemploymentBenefitInput {
@@ -33,9 +33,9 @@ export interface UnemploymentBenefitResult {
   maxTotal: number;
 }
 
-/** 就業保險月投保薪資上限（勞工保險投保薪資分級表最高一級） */
+/** 2027 年就業保險月投保薪資上限；並非每個離職者都適用此平均。 */
 export const EMPLOYMENT_INSURANCE_MAX_INSURED_SALARY =
-  LABOR_CONSTANTS.laborInsuranceBrackets[LABOR_CONSTANTS.laborInsuranceBrackets.length - 1];
+  LABOR_CONSTANTS.employmentInsuranceBrackets[LABOR_CONSTANTS.employmentInsuranceBrackets.length - 1];
 
 /** 6 個月月投保薪資合計 ÷ 6 */
 export function averageInsuredSalary(monthlyInsuredSalaries: readonly number[]): number {

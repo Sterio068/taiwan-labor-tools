@@ -16,8 +16,8 @@ const NHI_SUPPLEMENT_HANDBOOK_URL =
 const MOF_YEAR_END_BONUS_URL =
   "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1d6facbaae674fb7b1e15161df56768e";
 const SALARY_WITHHOLDING_RULES_URL = "https://law-out.mof.gov.tw/LawContent.aspx?id=FL005945";
-const BLI_UNEMPLOYMENT_STANDARD_URL = "https://www.bli.gov.tw/0005071.html";
-const BLI_INSURED_SALARY_TABLE_URL = "https://www.bli.gov.tw/0100493.html";
+const BLI_UNEMPLOYMENT_STANDARD_URL = "https://www.bli.gov.tw/0006460.html";
+const BLI_INSURED_SALARY_TABLE_URL = "https://www.bli.gov.tw/Files/26857";
 
 const nhiAct = (article: string) => lawArticleUrl(PCODE.nhi, article);
 const employmentAct = (article: string) => lawArticleUrl(PCODE.employmentInsurance, article);
@@ -171,7 +171,7 @@ const yearEndBonusTax: ToolExplainerContent = {
 // ── 失業給付 ────────────────────────────────────────────────
 const youngWorker = calculateUnemploymentBenefit({ averageInsuredSalary: 36_300, ageAtSeparation: 32 });
 const seniorWorker = calculateUnemploymentBenefit({
-  averageInsuredSalary: 45_800,
+  averageInsuredSalary: EMPLOYMENT_INSURANCE_MAX_INSURED_SALARY,
   ageAtSeparation: 48,
   dependents: 2,
 });
@@ -186,7 +186,7 @@ const unemploymentBenefit: ToolExplainerContent = {
   intro: [
     "失業給付是就業保險的給付。依就業保險法第 16 條，按申請人離職退保當月起前 6 個月的平均月投保薪資 60% 按月發給，最長 6 個月；退保時已年滿 45 歲，或領有身心障礙證明者，最長 9 個月。",
     "第 19 條之 1 另有眷屬加給：請領期間有無工作收入的配偶、父母、未成年子女或身心障礙子女受扶養，每 1 人加給平均月投保薪資 10%，最多加到 20%，也就是最高領 80%。",
-    `平均月投保薪資是最近 6 個月就業保險月投保薪資合計除以 6。月投保薪資依勞工保險投保薪資分級表申報，最高一級 ${maxInsured} 元，所以月薪再高，基本給付每月最多 ${maxBaseMonthly} 元。實際資格、金額與月數以勞動部勞動力發展署及勞保局核定為準。`,
+    `平均月投保薪資是最近 6 個月就業保險月投保薪資合計除以 6。2027 年起依就業保險專用分級表，最高一級 ${maxInsured} 元；實際六個月平均達該金額時，基本給付每月 ${maxBaseMonthly} 元。2026 年最高一級仍為 45,800 元；跨年逐月依實際投保紀錄，不回溯重算。實際資格、金額與月數以勞動部勞動力發展署及勞保局核定為準。`,
   ],
   legalBasis: [
     {
@@ -206,11 +206,11 @@ const unemploymentBenefit: ToolExplainerContent = {
     },
     {
       label: "勞工保險局：失業給付給付標準及期限",
-      text: "失業給付自求職登記第 15 日起算，按平均月投保薪資 60% 發給，眷屬加給最多 20%。",
+      text: "失業給付按實際平均月投保薪資 60% 發給，眷屬加給最多 20%；2026 年舊制等待 14 日、2027 年新制等待 7 日，跨年適用規則以勞保局核定為準。",
       url: BLI_UNEMPLOYMENT_STANDARD_URL,
     },
     {
-      label: "勞工保險局：勞工保險投保薪資分級表（116 年 1 月 1 日起適用）",
+      label: "勞工保險局：就業保險投保薪資分級表（116 年 1 月 1 日起適用）",
       text: `最高一級月投保薪資 ${maxInsured} 元；就業保險依此表申報月投保薪資。`,
       url: BLI_INSURED_SALARY_TABLE_URL,
     },
@@ -227,7 +227,7 @@ const unemploymentBenefit: ToolExplainerContent = {
     },
     {
       title: `試算範例：投保薪資 ${maxInsured} 元，48 歲、扶養 2 人`,
-      scenario: "阿華月薪 60,000 元、投保在最高一級，48 歲被資遣，配偶與未成年子女都沒有工作收入。",
+      scenario: "阿華實際六個月就保月投保薪資均為 50,600 元，48 歲被資遣，配偶與未成年子女都沒有工作收入。此非所有 2027 年初離職者適用情境。",
       steps: [
         `平均月投保薪資以 ${maxInsured} 元計。`,
         `給付比例 60% + 2 × 10% = ${seniorWorker.ratePercent}%，每月 ${formatMoney(seniorWorker.monthlyBenefit)} 元。`,
@@ -256,7 +256,7 @@ const unemploymentBenefit: ToolExplainerContent = {
     { label: "資遣費計算機", href: "/tools/severance" },
     { label: "非自願離職證明拿不到怎麼辦？", href: "/articles/involuntary-separation-certificate" },
   ],
-  checkedAt: YEAR_END_CHECKED_AT,
+  checkedAt: "2026-12-31",
 };
 
 export const YEAR_END_EXPLAINERS: Record<string, ToolExplainerContent> = {

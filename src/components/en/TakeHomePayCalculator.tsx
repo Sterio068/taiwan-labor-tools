@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
-import { EnInput, EnSelect, ntd, pct } from "@/components/en/fields";
+import { EnInput, EnSelect, ntd } from "@/components/en/fields";
 import { calculateForeignTakeHome } from "@/lib/calculations/foreign-take-home";
 import type { TaxResidency } from "@/lib/calculations/foreign-income-tax";
 import { nonResidentReducedRateThreshold } from "@/data/foreign-workers";
@@ -50,6 +50,7 @@ export function TakeHomePayCalculator() {
 
   return (
     <div className="space-y-6">
+      <p className="text-sm text-slate-500">Full-month estimate for regular employees using brackets from 1 January 2027; earlier periods and special part-time brackets may differ.</p>
       <Card>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <EnInput
@@ -136,10 +137,17 @@ export function TakeHomePayCalculator() {
                   <td className="py-2.5 text-right font-semibold text-slate-900">{ntd(result.grossSalary)}</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 text-slate-700">Labor insurance ({pct(result.laborInsuranceRate)} × 20%)</td>
+                  <td className="py-2.5 text-slate-700">Labor insurance (12% × 20%)</td>
                   <td className="py-2.5 text-right text-slate-500">{ntd(result.laborInsuranceBracket)}</td>
-                  <td className="py-2.5 text-right font-semibold text-danger-600">−{ntd(result.laborInsurance)}</td>
+                  <td className="py-2.5 text-right font-semibold text-danger-600">−{ntd(result.laborInsuranceOrdinary)}</td>
                 </tr>
+                {result.employmentInsuranceBracket !== null && (
+                  <tr>
+                    <td className="py-2.5 text-slate-700">Employment insurance (1% × 20%)</td>
+                    <td className="py-2.5 text-right text-slate-500">{ntd(result.employmentInsuranceBracket)}</td>
+                    <td className="py-2.5 text-right font-semibold text-danger-600">−{ntd(result.employmentInsurance)}</td>
+                  </tr>
+                )}
                 <tr>
                   <td className="py-2.5 text-slate-700">National Health Insurance</td>
                   <td className="py-2.5 text-right text-slate-500">{ntd(result.nhiBracket)}</td>

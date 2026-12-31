@@ -17,7 +17,7 @@ import { calculateSalaryBreakdown } from "@/lib/calculations/salary-breakdown";
 // 改成標題寫對年份、首段先給一個可核對的答案，再說明點進來能做什麼（即時試算、對照表、分享與下載）。
 const { year } = LABOR_CONSTANTS;
 const example = calculateSalaryBreakdown(45_000, 0, 0);
-const answerLead = `${year} 年 1 月起，月薪 45,000 元（無健保眷屬、不自提勞退）每月實領約 ${formatMoney(example.netSalary)} 元：勞保自付 ${formatMoney(example.laborInsurance)} 元、健保自付 ${formatMoney(example.nhi)} 元，未含所得稅預扣。`;
+const answerLead = `${year} 年 1 月起，月薪 45,000 元（無健保眷屬、不自提勞退）每月實領約 ${formatMoney(example.netSalary)} 元：勞保及就保自付合計 ${formatMoney(example.laborInsurance)} 元、健保自付 ${formatMoney(example.nhi)} 元，未含所得稅預扣。`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: `薪資計算機：${year} 實領薪水、勞健保扣多少即時算`,

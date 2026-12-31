@@ -1,7 +1,7 @@
 import { LABOR_CONSTANTS } from "@/data/constants";
-import { findLaborInsuranceBracket } from "./bracket-lookup";
+import { findEmploymentInsuranceBracket, findLaborInsuranceBracket } from "./bracket-lookup";
 
-export interface LaborInsuranceResult {
+interface InsurancePremium {
   bracket: number;
   total: number;
   workerShare: number;
@@ -9,32 +9,46 @@ export interface LaborInsuranceResult {
   govShare: number;
 }
 
+export interface LaborInsuranceResult extends InsurancePremium {
+  /** 普通事故勞保（bracket 亦保留普通勞保級距以相容原用途）。 */
+  labor: InsurancePremium;
+  /** 未參加就保時為 null。 */
+  employment: InsurancePremium | null;
+}
+
 export interface LaborInsuranceOptions {
-  /**
-   * 是否加保就業保險（預設 true）。
-   * 未與國人結婚、也非永居外國專業人才的外籍勞工不參加就保，只繳普通事故保險費（13% − 1%）。
-   */
+  /** 是否加保就業保險（預設 true）；未參加就保者只繳普通事故保險費。 */
   includeEmploymentInsurance?: boolean;
 }
 
-/**
- * 勞保保費計算
- * 公式：投保薪資 × 費率 × 負擔比例
+/** 一般受僱者整月估算：各保險的員工與雇主負擔分別四捨五入後再合計。
+ * 依勞保局 https://www.bli.gov.tw/0006443.html；政府金額為保費扣除雙方負擔的估計餘額。
+ * 用整數百分比計算，避免浮點誤差造成半元進位錯誤。
  */
+function premium(bracket: number, rate: number): InsurancePremium {
+  const ratePercent = Math.round(rate * 100);
+  const total = Math.round(bracket * ratePercent / 100);
+  const workerShare = Math.round(bracket * ratePercent * Math.round(LABOR_CONSTANTS.laborInsuranceWorkerShare * 100) / 10_000);
+  const employerShare = Math.round(bracket * ratePercent * Math.round(LABOR_CONSTANTS.laborInsuranceEmployerShare * 100) / 10_000);
+  return { bracket, total, workerShare, employerShare, govShare: total - workerShare - employerShare };
+}
+
+/** 2027 年起普通勞保與就保依各自級距、費率計算。 */
 export function calculateLaborInsurance(
   monthlySalary: number,
   options: LaborInsuranceOptions = {},
 ): LaborInsuranceResult {
-  const bracket = findLaborInsuranceBracket(monthlySalary);
-  const rate =
-    options.includeEmploymentInsurance === false
-      ? // 以千分比相減，避免 0.13 − 0.01 的浮點誤差影響四捨五入
-        (LABOR_CONSTANTS.laborInsuranceRate * 1000 - LABOR_CONSTANTS.employmentInsuranceRate * 1000) / 1000
-      : LABOR_CONSTANTS.laborInsuranceRate;
-  const total = Math.round(bracket * rate);
-  const workerShare = Math.round(total * LABOR_CONSTANTS.laborInsuranceWorkerShare);
-  const employerShare = Math.round(total * LABOR_CONSTANTS.laborInsuranceEmployerShare);
-  const govShare = total - workerShare - employerShare;
-
-  return { bracket, total, workerShare, employerShare, govShare };
+  const labor = premium(findLaborInsuranceBracket(monthlySalary), LABOR_CONSTANTS.laborInsuranceOrdinaryRate);
+  const employment = options.includeEmploymentInsurance === false
+    ? null
+    : premium(findEmploymentInsuranceBracket(monthlySalary), LABOR_CONSTANTS.employmentInsuranceRate);
+  return {
+    bracket: labor.bracket,
+    total: labor.total + (employment?.total ?? 0),
+    workerShare: labor.workerShare + (employment?.workerShare ?? 0),
+    employerShare: labor.employerShare + (employment?.employerShare ?? 0),
+    govShare: labor.govShare + (employment?.govShare ?? 0),
+    labor,
+    employment,
+  };
 }
