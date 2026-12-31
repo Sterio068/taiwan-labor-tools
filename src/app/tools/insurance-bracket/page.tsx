@@ -13,9 +13,9 @@ import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
 import { RateYearNotice } from "@/components/tools/RateYearNotice";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "投保級距查詢 — 2027 勞保/健保/勞退級距表",
+  title: "投保級距查詢 — 2027 勞保/就保/健保/勞退級距表",
   description:
-    "輸入月薪，一次查出勞保投保級距、健保投保級距與勞退提繳級距。附完整級距對照表，2027 最新資料。",
+    "輸入月薪，一次查出勞保、就保、健保投保級距與勞退提繳級距。附完整級距對照表，2027 最新資料。",
   keywords: ["勞保級距表", "投保級距", "健保級距", "勞退級距", "投保薪資分級表"],
   path: "/tools/insurance-bracket",
 });
@@ -26,7 +26,7 @@ export default function InsuranceBracketPage() {
       <JsonLd
         data={webApplicationSchema({
           name: "投保級距查詢",
-          description: "輸入月薪，查出勞保、健保與勞退投保級距",
+          description: "輸入月薪，查出勞保、就保、健保與勞退投保級距",
           path: "/tools/insurance-bracket",
         })}
       />
@@ -37,8 +37,8 @@ export default function InsuranceBracketPage() {
         totalTime: "PT1M",
         steps: [
           { name: "輸入月薪", text: "填入你的月薪（底薪加各項固定津貼）" },
-          { name: "查看投保薪資級距", text: "系統自動找到對應的勞保、健保、勞退投保薪資級距" },
-          { name: "對照實際扣款金額", text: "顯示三種保險的級距金額與對應的勞工自付保費" },
+          { name: "查看投保薪資級距", text: "系統自動找到對應的勞保、就保、健保、勞退投保薪資級距" },
+          { name: "對照實際扣款金額", text: "顯示四種制度的級距金額" },
         ],
       })} />
       <JsonLd data={breadcrumbSchema([
@@ -57,7 +57,7 @@ export default function InsuranceBracketPage() {
         投保級距查詢
       </h1>
       <p className="text-slate-500 mb-8">
-        輸入每月薪資，一次查出勞保、健保、勞退三種投保級距，並提供完整級距對照表。已更新為 2027 年 1 月 1 日起的級距。
+        輸入每月薪資，一次查出勞保、就保、健保、勞退四種級距，並提供完整級距對照表。已更新為 2027 年 1 月 1 日起的級距。
       </p>
 
       <RateYearNotice />

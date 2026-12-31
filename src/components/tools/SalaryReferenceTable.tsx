@@ -36,7 +36,7 @@ export function SalaryReferenceTable() {
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50">
               <th scope="col" className="px-3 py-2.5 text-left font-semibold text-slate-600">月薪</th>
-              <th scope="col" className="px-3 py-2.5 text-right font-semibold text-slate-600">勞保自付</th>
+              <th scope="col" className="px-3 py-2.5 text-right font-semibold text-slate-600">勞保＋就保自付</th>
               <th scope="col" className="px-3 py-2.5 text-right font-semibold text-slate-600">健保自付</th>
               <th scope="col" className="px-3 py-2.5 text-right font-semibold text-slate-600">每月實領</th>
               <th scope="col" className="px-3 py-2.5 text-right font-semibold text-slate-600">雇主成本</th>
@@ -67,7 +67,7 @@ export function SalaryReferenceTable() {
         </table>
       </div>
       <p className="mt-2 text-xs leading-5 text-slate-500">
-        月薪 {formatMoney(LABOR_CONSTANTS.laborInsuranceBrackets[LABOR_CONSTANTS.laborInsuranceBrackets.length - 1])} 元以上勞保已達投保上限，勞保自付額不再增加；健保依級距繼續上升。
+        月薪 {formatMoney(LABOR_CONSTANTS.laborInsuranceBrackets[LABOR_CONSTANTS.laborInsuranceBrackets.length - 1])} 元以上普通勞保已達投保上限；就保仍依級距增加至 50,600 元，健保依自身級距繼續上升。
       </p>
     </section>
   );

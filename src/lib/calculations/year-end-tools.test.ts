@@ -187,9 +187,9 @@ describe("失業給付試算", () => {
     expect(calculateUnemploymentBenefit({ averageInsuredSalary: 30_900, ageAtSeparation: 44 }).maxMonths).toBe(6);
 
     const capped = calculateUnemploymentBenefit({ averageInsuredSalary: 60_000, ageAtSeparation: 30 });
-    expect(capped.cappedAverage).toBe(45_800);
+    expect(capped.cappedAverage).toBe(50_600);
     expect(capped.isCapped).toBe(true);
-    expect(capped.monthlyBenefit).toBe(27_480);
+    expect(capped.monthlyBenefit).toBe(30_360);
   });
 
   it("averages six monthly insured salaries", () => {

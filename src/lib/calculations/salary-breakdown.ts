@@ -6,6 +6,9 @@ export interface SalaryBreakdownResult {
   grossSalary: number;
   laborInsurance: number;
   laborInsuranceBracket: number;
+  laborInsuranceOrdinary: number;
+  employmentInsurance: number;
+  employmentInsuranceBracket: number;
   nhi: number;
   nhiBracket: number;
   nhiDependents: number;
@@ -41,6 +44,9 @@ export function calculateSalaryBreakdown(
     grossSalary: monthlySalary,
     laborInsurance: li.workerShare,
     laborInsuranceBracket: li.bracket,
+    laborInsuranceOrdinary: li.labor.workerShare,
+    employmentInsurance: li.employment!.workerShare,
+    employmentInsuranceBracket: li.employment!.bracket,
     nhi: nhi.workerShareWithDependents,
     nhiBracket: nhi.bracket,
     nhiDependents: nhi.dependents,

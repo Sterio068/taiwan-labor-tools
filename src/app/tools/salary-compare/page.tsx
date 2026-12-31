@@ -7,6 +7,7 @@ import { AdBanner } from "@/components/ads/AdBanner";
 import { FaqSection } from "@/components/seo/FaqSection";
 import { RelatedLinks } from "@/components/seo/RelatedLinks";
 import { ShareButtons } from "@/components/seo/ShareButtons";
+import { RateYearNotice } from "@/components/tools/RateYearNotice";
 import { SalaryComparer } from "@/components/tools/SalaryComparer";
 import { TOOL_FAQS } from "@/data/tool-faqs";
 import { TOOL_RELATED_ARTICLES, TOOL_RELATED_TOOLS } from "@/data/tool-related";
@@ -67,6 +68,7 @@ export default function SalaryComparePage() {
         並排比較兩份工作的薪資條件，從月薪、年終到實領金額一目了然。
       </p>
 
+      <RateYearNotice />
       <SalaryComparer />
 
       <AdBanner slot="tool-result" />

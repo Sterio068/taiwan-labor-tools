@@ -41,7 +41,9 @@ export const PAGE_SOURCES: Record<string, OfficialSourceLink[]> = {
   "guides/salary": [
     { label: "勞動基準法第 22、23、26 條", url: lsa("22"), note: "工資全額直接給付、每月至少發給 2 次並提供明細、不得預扣工資作違約金。" },
     { label: "最低工資法第 5 條", url: lawArticleUrl(PCODE.minimumWage, "5"), note: "約定工資低於最低工資者，以最低工資為準。" },
-    { label: "勞工保險局：116 年保險費率調整", url: BLI_RATE_2027, note: "116 年起勞保 12%、就保 1%，合計 13%，受僱勞工自付 20%。" },
+    { label: "勞工保險局：116 年保險費率調整", url: BLI_RATE_2027, note: "116 年起勞保 12%、就保 1%，受僱勞工自付 20%。" },
+    { label: "勞保局：116 年就保分級表", url: "https://www.bli.gov.tw/Files/26857", note: "上限 50,600 元，普通勞保仍為 45,800 元。" },
+    { label: "勞保局：保費進位", url: "https://www.bli.gov.tw/0006443.html", note: "勞保與就保依各自級距、分別四捨五入再合計。" },
     { label: "全民健康保險法第 27 條", url: lawArticleUrl(PCODE.nhi, "27"), note: "受僱者自付 30%、投保單位 60%、政府 10%。" },
   ],
   "guides/insurance": [

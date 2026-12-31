@@ -57,14 +57,14 @@ export default function LaborInsurancePage() {
         zhHref="/tools/insurance-premium"
         updated={EN_LAST_CHECKED}
         facts={[
-          { label: "Labor insurance rate", value: "12% (13% with EI) from 2027" },
+          { label: "Labor insurance rate", value: "12% + separate 1% EI if covered" },
           { label: "Your share", value: "20%" },
           { label: "NHI rate, your share", value: "5.17%, 30%" },
           { label: "Employer pension", value: "at least 6%" },
         ]}
         tool={<InsurancePremiumCalculatorEn />}
         faq={FAQ}
-        sources={[S.laborInsuranceRate2027, S.employmentInsuranceForeign, S.employmentInsurancePr2026, S.pensionForeignProfessionals, S.nhiForeigners, S.nhiEmployees, S.laborPensionAct]}
+        sources={[S.laborInsuranceRate2027, S.employmentInsuranceBrackets2027, S.employmentInsuranceRounding, S.employmentInsuranceForeign, S.employmentInsurancePr2026, S.pensionForeignProfessionals, S.nhiForeigners, S.nhiEmployees, S.laborPensionAct]}
         related={[
           { href: "/en/take-home-pay", label: "Take-home pay calculator" },
           { href: "/en/severance", label: "Severance pay and the pension scheme" },
@@ -106,9 +106,7 @@ export default function LaborInsurancePage() {
         <h2>Labor insurance</h2>
         <p>
           Labor insurance pays for maternity, injury, disability, old age and death benefits. From 1 January 2027 the ordinary accident rate is
-          12% of your insured salary (11.5% in 2026). Employment insurance adds 1% for those it covers, so the combined
-          13% figure only applies to them. The insured salary is set by bracket and stops at {ntd(45_800)}, so above that the
-          premium no longer rises with pay. You pay 20%, your employer 70% and the government 10%. Your employer also pays
+          12% of your insured salary (11.5% in 2026), on its own bracket capped at {ntd(45_800)}. Covered workers also pay 1% employment insurance on a separate bracket capped at {ntd(50_600)} from 1 January 2027. Each premium is rounded separately for the worker and employer. You pay 20%, your employer 70% and the government 10%. Your employer also pays
           occupational accident insurance in full.
         </p>
 
@@ -117,7 +115,7 @@ export default function LaborInsurancePage() {
           Employment insurance funds unemployment benefits, parental leave pay and job training allowances. It has long
           covered Taiwanese nationals and foreigners married to Taiwanese nationals who hold a residence permit. From 1
           January 2026 it also covers foreign professionals, specialist professionals and senior professionals who hold
-          permanent residency. Other foreign employees are not enrolled and their premium is 1% lower.
+          permanent residency. Other foreign employees are not enrolled and do not pay the employment insurance premium.
         </p>
 
         <h2>National Health Insurance</h2>

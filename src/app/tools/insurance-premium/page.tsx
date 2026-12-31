@@ -49,7 +49,7 @@ export default function InsurancePremiumPage() {
         description="輸入月薪與眷屬人數，查投保級距、勞保自付額、健保自付額、雇主負擔與勞退提繳。"
         breadcrumbLabel="勞健保保費計算"
         facts={[
-          { label: "勞保費率", value: "13%" },
+          { label: "勞保 / 就保費率", value: "12% / 1%" },
           { label: "健保費率", value: "5.17%" },
           { label: "雇主勞退", value: "6%" },
         ]}

@@ -28,11 +28,12 @@ export const LABOR_CONSTANTS = {
   monthlyWorkHours: 240, // 30 天 × 8 小時（勞基法施行細則第 7 條）
 
   // 勞保費率（含就保 1%）：116 年 1 月 1 日起 13%（115 年為 12.5%）
-  laborInsuranceRate: 0.13,
+  laborInsuranceRate: 0.13, // 名目合計費率；兩種保費分開計算
+  laborInsuranceOrdinaryRate: 0.12,
   laborInsuranceWorkerShare: 0.2,
   laborInsuranceEmployerShare: 0.7,
   laborInsuranceGovShare: 0.1,
-  employmentInsuranceRate: 0.01, // 就保費率（內含於勞保費率）
+  employmentInsuranceRate: 0.01, // 就保另計
 
   // 健保費率
   nhiRate: 0.0517,
@@ -104,6 +105,15 @@ export const LABOR_CONSTANTS = {
   laborInsuranceBrackets: [
     30_900, 31_800, 33_300, 34_800,
     36_300, 38_200, 40_100, 42_000, 43_900, 45_800,
+  ],
+
+  // 就業保險一般全時受僱者級距（勞動部 1150102990 號令，116 年 1 月 1 日起）
+  // https://www.bli.gov.tw/Files/26857
+  employmentInsuranceEffectiveDate: "2027-01-01",
+  employmentInsuranceBrackets: [
+    30_900, 31_800, 33_300, 34_800,
+    36_300, 38_200, 40_100, 42_000, 43_900, 45_800,
+    48_200, 50_600,
   ],
 
   // 勞退月提繳分級表（勞保局公告，116 年 1 月 1 日起，共 62 級）

@@ -99,6 +99,18 @@ export const FOREIGN_WORKER_SOURCES = {
     url: "https://www.bli.gov.tw/0110324.html",
     checked: "2026-12-13",
   },
+  employmentInsuranceBrackets2027: {
+    label: "Employment insurance salary brackets from 1 January 2027 (Chinese)",
+    publisher: "Bureau of Labor Insurance, Ministry of Labor",
+    url: "https://www.bli.gov.tw/Files/26857",
+    checked: "2026-12-31",
+  },
+  employmentInsuranceRounding: {
+    label: "Employment insurance premium calculation and separate rounding (Chinese)",
+    publisher: "Bureau of Labor Insurance, Ministry of Labor",
+    url: "https://www.bli.gov.tw/0006443.html",
+    checked: "2026-12-31",
+  },
   minimumWage2027: {
     label: "Minimum wage rises to NT$30,900 a month and NT$205 an hour from 1 January 2027 (Chinese)",
     publisher: "Ministry of Labor",

@@ -6,7 +6,7 @@ import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { formatMoney } from "@/lib/format";
-import { findLaborInsuranceBracket } from "@/lib/calculations/bracket-lookup";
+import { findEmploymentInsuranceBracket } from "@/lib/calculations/bracket-lookup";
 import {
   calculateUnemploymentBenefit,
   EMPLOYMENT_INSURANCE_MAX_INSURED_SALARY,
@@ -27,7 +27,7 @@ export function UnemploymentBenefitCalculator() {
     const amount = Number(salary);
     const ageValue = Number(age);
     if (!amount || amount < 0 || !ageValue || ageValue < 15) return;
-    const averageInsuredSalary = mode === "wage" ? findLaborInsuranceBracket(amount) : amount;
+    const averageInsuredSalary = mode === "wage" ? findEmploymentInsuranceBracket(amount) : amount;
     setResult(
       calculateUnemploymentBenefit({
         averageInsuredSalary,
@@ -46,7 +46,7 @@ export function UnemploymentBenefitCalculator() {
             label="薪資資料"
             options={[
               { value: "insured", label: "我知道離職前 6 個月平均月投保薪資" },
-              { value: "wage", label: "只知道月薪（依投保薪資分級表換算）" },
+              { value: "wage", label: "只知道月薪（依 2027 年就保級距估算）" },
             ]}
             value={mode}
             onChange={(e) => {
@@ -61,8 +61,8 @@ export function UnemploymentBenefitCalculator() {
             suffix="元"
             hint={
               mode === "insured"
-                ? "最近 6 個月就保月投保薪資合計 ÷ 6，可在勞保局 e 化服務查詢"
-                : "假設 6 個月月薪相同、公司依實際薪資投保"
+                ? "最近 6 個月實際就保月投保薪資合計 ÷ 6（跨年不重算舊月份），可在勞保局 e 化服務查詢"
+                : "假設 6 個月均適用 2027 年就保級距、月薪相同且覈實投保。跨年或薪資變動請改用實際平均。"
             }
             value={salary}
             onChange={(e) => setSalary(e.target.value)}

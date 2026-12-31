@@ -197,7 +197,7 @@ export function SalaryComparer() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-3 text-slate-700">勞保自付額</td>
+                  <td className="py-3 text-slate-700">勞保＋就保自付額</td>
                   <td className={`py-3 text-right font-semibold ${lowerClass(results[0].breakdown.laborInsurance, results[1].breakdown.laborInsurance, 0)}`}>
                     ${formatMoney(results[0].breakdown.laborInsurance)}
                   </td>

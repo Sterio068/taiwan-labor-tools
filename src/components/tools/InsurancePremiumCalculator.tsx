@@ -67,25 +67,30 @@ export function InsurancePremiumCalculator() {
 
       {result && (
         <>
-          {/* 勞保 */}
+          {/* 勞保與就保各自計算 */}
           <Card>
-            <h3 className="text-lg font-bold text-slate-900 mb-1">勞工保險</h3>
+            <h3 className="text-lg font-bold text-slate-900 mb-1">勞工保險 ＋ 就業保險</h3>
             <p className="text-sm text-slate-500 mb-4">
-              投保級距 ${formatMoney(result.li.bracket)} · 費率 13%
+              普通勞保級距 ${formatMoney(result.li.bracket)} · 費率 12%；就保級距 ${formatMoney(result.li.employment!.bracket)} · 費率 1%。各自計算、四捨五入後合計。
             </p>
+            <p className="text-xs text-slate-500 mb-3">一般全時受僱、兩保險均加保之整月估算（政府補助為推估餘額）。</p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-200">
                     <th className="text-left py-2 text-slate-500 font-medium">負擔者</th>
                     <th className="text-right py-2 text-slate-500 font-medium">比例</th>
-                    <th className="text-right py-2 text-slate-500 font-medium">金額</th>
+                    <th className="text-right py-2 text-slate-500 font-medium">勞保</th>
+                    <th className="text-right py-2 text-slate-500 font-medium">就保</th>
+                    <th className="text-right py-2 text-slate-500 font-medium">合計</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   <tr className="bg-brand-50">
                     <td className="py-2.5 font-semibold text-brand-700">勞工自付</td>
                     <td className="py-2.5 text-right text-brand-600">20%</td>
+                    <td className="py-2.5 text-right text-slate-700">${formatMoney(result.li.labor.workerShare)}</td>
+                    <td className="py-2.5 text-right text-slate-700">${formatMoney(result.li.employment!.workerShare)}</td>
                     <td className="py-2.5 text-right font-bold text-brand-700">
                       ${formatMoney(result.li.workerShare)}
                     </td>
@@ -93,6 +98,8 @@ export function InsurancePremiumCalculator() {
                   <tr>
                     <td className="py-2.5 text-slate-700">雇主負擔</td>
                     <td className="py-2.5 text-right text-slate-500">70%</td>
+                    <td className="py-2.5 text-right text-slate-700">${formatMoney(result.li.labor.employerShare)}</td>
+                    <td className="py-2.5 text-right text-slate-700">${formatMoney(result.li.employment!.employerShare)}</td>
                     <td className="py-2.5 text-right font-semibold text-slate-900">
                       ${formatMoney(result.li.employerShare)}
                     </td>
@@ -100,6 +107,8 @@ export function InsurancePremiumCalculator() {
                   <tr>
                     <td className="py-2.5 text-slate-700">政府補助</td>
                     <td className="py-2.5 text-right text-slate-500">10%</td>
+                    <td className="py-2.5 text-right text-slate-700">${formatMoney(result.li.labor.govShare)}</td>
+                    <td className="py-2.5 text-right text-slate-700">${formatMoney(result.li.employment!.govShare)}</td>
                     <td className="py-2.5 text-right font-semibold text-slate-900">
                       ${formatMoney(result.li.govShare)}
                     </td>
@@ -161,7 +170,7 @@ export function InsurancePremiumCalculator() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-brand-600 font-medium">每月勞健保自付合計</p>
-                <p className="text-xs text-brand-500 mt-0.5">勞保 + 健保（含眷屬）</p>
+                <p className="text-xs text-brand-500 mt-0.5">勞保 + 就保 + 健保（含眷屬）</p>
               </div>
               <p className="text-3xl font-extrabold text-brand-700">
                 ${formatMoney(result.li.workerShare + result.nhi.workerShareWithDependents)}
@@ -171,7 +180,7 @@ export function InsurancePremiumCalculator() {
               <button
                 type="button"
                 onClick={() => {
-                  navigator.clipboard.writeText(`勞健保保費試算\n勞保自付: $${formatMoney(result.li.workerShare)}\n健保自付: $${formatMoney(result.nhi.workerShareWithDependents)}\n合計: $${formatMoney(result.li.workerShare + result.nhi.workerShareWithDependents)}`);
+                  navigator.clipboard.writeText(`勞健保保費試算\n勞保自付: $${formatMoney(result.li.labor.workerShare)}\n就保自付: $${formatMoney(result.li.employment!.workerShare)}\n健保自付: $${formatMoney(result.nhi.workerShareWithDependents)}\n合計: $${formatMoney(result.li.workerShare + result.nhi.workerShareWithDependents)}`);
                   trackEvent("tool_result_copied", { tool_id: "insurance-premium" });
                 }}
                 className="text-sm text-brand-700 hover:text-brand-800 transition-colors"

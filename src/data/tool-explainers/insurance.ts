@@ -1,5 +1,5 @@
 import { LABOR_CONSTANTS } from "@/data/constants";
-import { findLaborInsuranceBracket, findNhiBracket, findPensionBracket } from "@/lib/calculations/bracket-lookup";
+import { findEmploymentInsuranceBracket, findLaborInsuranceBracket, findNhiBracket, findPensionBracket } from "@/lib/calculations/bracket-lookup";
 import { calculateLaborInsurance } from "@/lib/calculations/labor-insurance";
 import { calculateNhi } from "@/lib/calculations/nhi";
 import { calculatePension, projectPension } from "@/lib/calculations/pension";
@@ -21,7 +21,7 @@ const BLI_PENSION_BRACKET_URL = "https://www.bli.gov.tw/0013083.html";
 const BLI_BIRTH_SUBSIDY_URL = "https://www.bli.gov.tw/0109618.html";
 
 const pct = (value: number) => `${Math.round(value * 10_000) / 100}%`;
-const liRate = pct(LABOR_CONSTANTS.laborInsuranceRate);
+const employmentMax = LABOR_CONSTANTS.employmentInsuranceBrackets.at(-1)!;
 const nhiRate = pct(LABOR_CONSTANTS.nhiRate);
 const liMax = LABOR_CONSTANTS.laborInsuranceBrackets[LABOR_CONSTANTS.laborInsuranceBrackets.length - 1];
 const nhiMax = LABOR_CONSTANTS.nhiBrackets[LABOR_CONSTANTS.nhiBrackets.length - 1];
@@ -34,7 +34,7 @@ const salary: ToolExplainerContent = {
   heading: "薪資明細計算機算的是什麼",
   intro: [
     "輸入稅前月薪、健保眷屬人數與勞退自提比例，計算機會依 2027 年 1 月起的投保級距與現行費率，拆出勞保、就業保險、健保自付額與勞退自提，算出每月實際入帳金額，同時列出雇主為你負擔的保險費與 6% 勞退，讓你看懂公司的人事成本。",
-    `勞保與就保合計費率 ${liRate}（普通事故保險 12% 加就業保險 1%，2027 年 1 月 1 日起），一般受僱勞工自付 20%、雇主 70%、政府 10%；健保費率 ${nhiRate}，本人與每位眷屬各自付 30%，眷屬超過 3 口以 3 口計。這些保費不是用實際月薪直接相乘，而是先對照投保薪資分級表，找到大於或等於月薪的最近一級。`,
+    `普通勞保費率 12%、就保 1%（2027 年 1 月 1 日起，依各自級距分別計算及四捨五入），一般受僱勞工自付 20%、雇主 70%、政府 10%；健保費率 ${nhiRate}，本人與每位眷屬各自付 30%，眷屬超過 3 口以 3 口計。這些保費不是用實際月薪直接相乘，而是先對照投保薪資分級表，找到大於或等於月薪的最近一級。`,
     "雇主每月另依勞退月提繳分級表提繳 6% 到你的勞退個人專戶，這筆錢不從薪水扣；你也可以自願提繳 0% 至 6%，自提金額不計入當年度薪資所得課稅。所得稅預扣、補充保費、福利金、借支等項目因人而異，計算機沒有納入。",
   ],
   legalBasis: [
@@ -45,9 +45,10 @@ const salary: ToolExplainerContent = {
     },
     {
       label: "勞工保險局：就業保險保險費",
-      text: "就業保險保險費按月投保薪資 1% 計收，負擔比例與勞保相同。",
+      text: "就保按獨立月投保薪資分級表（上限 50,600 元）1% 計收，負擔比例與勞保相同；勞工、雇主的兩項負擔分別四捨五入至元再合計。",
       url: BLI_EMPLOYMENT_INSURANCE_URL,
     },
+    { label: "就保投保薪資分級表", text: "116 年 1 月 1 日起適用，12 級、上限 50,600 元。", url: "https://www.bli.gov.tw/Files/26857" },
     {
       label: "勞工保險條例第 14 條",
       text: "月投保薪資由投保單位按勞工的月薪資總額，依投保薪資分級表申報。",
@@ -69,7 +70,7 @@ const salary: ToolExplainerContent = {
       title: "試算範例一：月薪 45,000 元、健保加保 1 位眷屬",
       scenario: "小吳月薪 45,000 元（含固定津貼），健保依附 1 位無工作的配偶，沒有勞退自提。",
       steps: [
-        `勞保級距 ${formatMoney(salary45k.laborInsuranceBracket)} 元：${formatMoney(salary45k.laborInsuranceBracket)} × ${liRate} × 20% ≈ ${formatMoney(salary45k.laborInsurance)} 元。`,
+        `普通勞保級距 ${formatMoney(salary45k.laborInsuranceBracket)} 元 × 12% × 20%，另就保級距 ${formatMoney(salary45k.employmentInsuranceBracket)} 元 × 1% × 20%，分別四捨五入後合計 ${formatMoney(salary45k.laborInsurance)} 元。`,
         `健保級距 ${formatMoney(salary45k.nhiBracket)} 元：${formatMoney(salary45k.nhiBracket)} × ${nhiRate} × 30% × (本人 + 1 位眷屬) ≈ ${formatMoney(salary45k.nhi)} 元。`,
         `扣款合計 ${formatMoney(salary45k.totalDeductions)} 元。`,
         `雇主另外負擔勞保、健保與 6% 勞退 ${formatMoney(salary45k.pensionEmployer)} 元，總人事成本約 ${formatMoney(salary45k.employerCost)} 元。`,
@@ -80,7 +81,7 @@ const salary: ToolExplainerContent = {
       title: "試算範例二：月薪 60,000 元、勞退自提 6%",
       scenario: "想知道自提 6% 後每月少領多少。",
       steps: [
-        `勞保已達投保上限 ${formatMoney(liMax)} 元，自付 ${formatMoney(salary60k.laborInsurance)} 元。`,
+        `普通勞保上限 ${formatMoney(liMax)} 元，自付 ${formatMoney(salary60k.laborInsuranceOrdinary)} 元；就保上限 ${formatMoney(employmentMax)} 元，自付 ${formatMoney(salary60k.employmentInsurance)} 元。`,
         `健保級距 ${formatMoney(salary60k.nhiBracket)} 元，本人自付 ${formatMoney(salary60k.nhi)} 元。`,
         `勞退級距 ${formatMoney(salary60k.pensionBracket)} 元，自提 6% = ${formatMoney(salary60k.pensionWorker)} 元，與雇主提繳的 ${formatMoney(salary60k.pensionEmployer)} 元一起進入個人專戶。`,
       ],
@@ -112,7 +113,7 @@ const salary: ToolExplainerContent = {
     { label: "勞退自提 6% 值得嗎", href: "/articles/pension-voluntary" },
     { label: "薪資完整指南", href: "/guides/salary" },
   ],
-  checkedAt: CHECKED_AT,
+  checkedAt: "2026-12-31",
 };
 
 const premium38k = { li: calculateLaborInsurance(38_000), nhi: calculateNhi(38_000, 2) };
@@ -121,7 +122,7 @@ const insurancePremium: ToolExplainerContent = {
   heading: "勞健保保費計算機算的是什麼",
   intro: [
     "這個工具把勞保（含就業保險）與健保拆開計算，同時列出勞工、雇主與政府各負擔多少。適合核對薪資單扣款、估算眷屬加保後的變化，或是在談薪時了解公司的實際保費成本。",
-    `2027 年起勞保投保薪資最低一級為 ${formatMoney(LABOR_CONSTANTS.laborInsuranceBrackets[0])} 元、最高 ${formatMoney(liMax)} 元；健保投保金額最高 ${formatMoney(nhiMax)} 元。月薪超過勞保上限時，勞保費固定在上限計算，但健保仍會隨薪資級距往上調。`,
+    `2027 年起勞保投保薪資最低一級為 ${formatMoney(LABOR_CONSTANTS.laborInsuranceBrackets[0])} 元、最高 ${formatMoney(liMax)} 元；健保投保金額最高 ${formatMoney(nhiMax)} 元。月薪超過普通勞保上限時，普通勞保費固定在上限，就保可至 50,600 元，健保仍依自身級距往上調。`,
     `雇主的健保負擔不是按你實際的眷屬人數計算，而是乘上健保署公告的平均眷口數（目前為 ${LABOR_CONSTANTS.nhiAverageDependentCount}）。職業災害保險費則全部由雇主負擔，費率依行業別不同，這個工具沒有列入勞工自付額。`,
   ],
   legalBasis: [
@@ -132,14 +133,16 @@ const insurancePremium: ToolExplainerContent = {
     },
     {
       label: "勞工保險局：保險費費率及負擔比例",
-      text: "自 116 年 1 月 1 日起勞工保險保險費率實收 12%，就業保險另計 1%，合計 13%。",
+      text: "自 116 年 1 月 1 日起普通勞保實收 12%，就保另計 1%，依不同級距分別四捨五入至元後合計。",
       url: BLI_RATE_2027_URL,
     },
     {
       label: "勞工保險局：投保薪資分級表",
-      text: "116 年 1 月 1 日起適用的勞保、就保投保薪資級距。",
+      text: "116 年 1 月 1 日起適用的普通勞保投保薪資級距，上限 45,800 元。",
       url: BLI_BRACKET_URL,
     },
+    { label: "就保投保薪資分級表", text: "116 年 1 月 1 日起適用，12 級、上限 50,600 元。", url: "https://www.bli.gov.tw/Files/26857" },
+    { label: "勞保局：保費計算與進位", text: "普通勞保、就保的勞工及雇主負擔額各自進位再加總。", url: BLI_EMPLOYMENT_INSURANCE_URL },
     {
       label: "全民健康保險法第 18 條、第 27 條",
       text: "眷屬保費由被保險人繳納、超過 3 口以 3 口計；受僱者自付 30%、投保單位 60%、政府 10%。",
@@ -156,7 +159,7 @@ const insurancePremium: ToolExplainerContent = {
       title: "試算範例：月薪 38,000 元、健保加保 2 位眷屬",
       scenario: "小鄭月薪 38,000 元，配偶與一名子女依附健保。",
       steps: [
-        `勞保（含就保）級距 ${formatMoney(premium38k.li.bracket)} 元，總保費 ${formatMoney(premium38k.li.total)} 元：勞工 ${formatMoney(premium38k.li.workerShare)} 元、雇主 ${formatMoney(premium38k.li.employerShare)} 元、政府 ${formatMoney(premium38k.li.govShare)} 元。`,
+        `勞保級距 ${formatMoney(premium38k.li.bracket)} 元、就保級距 ${formatMoney(premium38k.li.employment!.bracket)} 元，總保費 ${formatMoney(premium38k.li.total)} 元：勞工 ${formatMoney(premium38k.li.workerShare)} 元、雇主 ${formatMoney(premium38k.li.employerShare)} 元、政府 ${formatMoney(premium38k.li.govShare)} 元。`,
         `健保級距 ${formatMoney(premium38k.nhi.bracket)} 元，每人自付 ${formatMoney(premium38k.nhi.workerShare)} 元，本人加 2 位眷屬共 ${formatMoney(premium38k.nhi.workerShareWithDependents)} 元。`,
         `雇主健保負擔 = ${formatMoney(premium38k.nhi.bracket)} × ${nhiRate} × 60% × (1 + ${LABOR_CONSTANTS.nhiAverageDependentCount}) ≈ ${formatMoney(premium38k.nhi.employerShare)} 元。`,
       ],
@@ -170,7 +173,7 @@ const insurancePremium: ToolExplainerContent = {
     },
     {
       title: "只看勞保、忽略健保上限較高",
-      body: `勞保上限 ${formatMoney(liMax)} 元，但健保上限到 ${formatMoney(nhiMax)} 元。高薪者的勞保費不會再增加，健保費仍會隨級距上升。`,
+      body: `勞保上限 ${formatMoney(liMax)} 元，但健保上限到 ${formatMoney(nhiMax)} 元。高薪者普通勞保費不再增加，但就保上限為 50,600 元，健保費仍會隨級距上升。`,
     },
     {
       title: "調薪後級距沒有跟著調整",
@@ -183,7 +186,7 @@ const insurancePremium: ToolExplainerContent = {
     { label: "沒保勞保怎麼辦", href: "/articles/no-labor-insurance" },
     { label: "勞健保完整攻略", href: "/guides/insurance" },
   ],
-  checkedAt: CHECKED_AT,
+  checkedAt: "2026-12-31",
 };
 
 const bracketSample = 41_000;
@@ -191,8 +194,8 @@ const bracketSample = 41_000;
 const insuranceBracket: ToolExplainerContent = {
   heading: "投保級距查詢工具算的是什麼",
   intro: [
-    "輸入月薪，工具會同時找出勞保（含就保）、健保與勞退三種分級表中對應的級距。三張表的級距與上限不同，所以同一份薪水在三種保險可能落在不同金額。",
-    `級距的規則是「找到大於或等於月薪的最近一級」。2027 年勞保最高 ${formatMoney(liMax)} 元、健保最高 ${formatMoney(nhiMax)} 元、勞退月提繳工資最高 ${formatMoney(pensionMax)} 元。最低一級與最低工資 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元連動，全時勞工不能低於這一級。`,
+    "輸入月薪，工具會找出一般全時受僱者的勞保、就保、健保、勞退四張分級表中對應的級距。四張表的上限不同。部分工時及庇護性就業另有規則。",
+    `級距的規則是「找到大於或等於月薪的最近一級」。2027 年普通勞保最高 ${formatMoney(liMax)} 元、就保最高 ${formatMoney(employmentMax)} 元、健保最高 ${formatMoney(nhiMax)} 元、勞退月提繳工資最高 ${formatMoney(pensionMax)} 元。最低一級與最低工資 ${formatMoney(LABOR_CONSTANTS.minimumMonthlyWage)} 元連動，全時勞工不能低於這一級。`,
     "月薪資總額包含本薪與每月經常性給付的津貼、加給。查到的級距若明顯低於薪資單上的實際薪資，就要留意是否有低報投保薪資的情形。每年 1 月最低工資調整時，最低級距也會跟著調整，原本投保在最低級距的人，公司應一併辦理調整。",
   ],
   legalBasis: [
@@ -206,6 +209,7 @@ const insuranceBracket: ToolExplainerContent = {
       text: "116 年 1 月 1 日起適用之勞工保險投保薪資級距。",
       url: BLI_BRACKET_URL,
     },
+    { label: "就保投保薪資分級表", text: "116 年 1 月 1 日起適用，12 級、上限 50,600 元。", url: "https://www.bli.gov.tw/Files/26857" },
     {
       label: "健保署：投保金額分級表",
       text: "115 年 1 月 1 日生效之健保投保金額級距。",
@@ -223,11 +227,11 @@ const insuranceBracket: ToolExplainerContent = {
       scenario: "本薪 38,000 元加上每月固定的職務加給 3,000 元。",
       steps: [
         `月薪資總額：38,000 + 3,000 = ${formatMoney(bracketSample)} 元。`,
-        `勞保／就保：大於等於 ${formatMoney(bracketSample)} 的最近一級是 ${formatMoney(findLaborInsuranceBracket(bracketSample))} 元。`,
+        `勞保：${formatMoney(findLaborInsuranceBracket(bracketSample))} 元；就保：${formatMoney(findEmploymentInsuranceBracket(bracketSample))} 元。`,
         `健保：${formatMoney(findNhiBracket(bracketSample))} 元；勞退：${formatMoney(findPensionBracket(bracketSample))} 元。`,
         "若公司只用本薪 38,000 元申報，勞保級距會落在 38,200 元，屬於少報。",
       ],
-      result: `三種保險都應以 ${formatMoney(findLaborInsuranceBracket(bracketSample))} 元左右的級距投保，而不是只看本薪。`,
+      result: `四種制度在此例均以 ${formatMoney(findLaborInsuranceBracket(bracketSample))} 元左右的級距投保，而不是只看本薪。`,
     },
   ],
   mistakes: [
@@ -236,8 +240,8 @@ const insuranceBracket: ToolExplainerContent = {
       body: "固定津貼、職務加給屬於月薪資總額的一部分，應一併申報。只用本薪申報會讓你未來的各項給付變少。",
     },
     {
-      title: "以為三種保險級距一定相同",
-      body: "勞保有上限、健保與勞退的級距更細，上限也不同。例如月薪 60,000 元，勞保仍是上限級距，健保與勞退則是 60,800 元。",
+      title: "以為四種級距一定相同",
+      body: "勞保有上限、健保與勞退的級距更細，上限也不同。例如月薪 60,000 元，普通勞保 45,800 元、就保 50,600 元，健保與勞退則是 60,800 元。",
     },
     {
       title: "兼職或試用期投保最低級距",
@@ -261,7 +265,7 @@ const insuranceBracket: ToolExplainerContent = {
     { label: "2027 勞保級距表", href: "/articles/labor-nhi-bracket-guide" },
     { label: "被低報怎麼更正與檢舉", href: "/articles/no-labor-insurance" },
   ],
-  checkedAt: CHECKED_AT,
+  checkedAt: "2026-12-31",
 };
 
 const pension45k = calculatePension(45_000, 0.06);
